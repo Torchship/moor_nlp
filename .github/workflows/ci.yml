@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: fetch model
+        run: scripts/fetch-model.sh
+      - name: nlp-core
+        run: cargo test --release -p nlp-core
+      - name: nlp-embed
+        run: cargo test --release -p nlp-embed
+      - name: native library in a mooR kernel
+        run: cargo build --release -p moor-nlp && cargo test --release -p harness

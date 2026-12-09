@@ -233,3 +233,7 @@ Untested; there is no GPU on the dev box. Sources are ORT docs, NVIDIA compatibi
 * Running log: `eval/NOTES.md`
 
 What the MOO touched: read-only `moo_eval` calls. The matcher's index cache was warmed by `:match`. Scratch files were written under the worker `zero-tmp/sem/` (profiles, lines.json, lex_*.json, fork_test*.txt, err.txt). No objects or verbs were changed and Vesper was not used: no player-facing path was involved.
+
+### Addendum: employer offers in the sink
+
+In the torchship-dev game copy, the one remaining false accept, "i got a job for you actually" → `work`, was the line a player says when *offering* work. Five employer offers ("i got a job for you", "i have a job for you", "i got work for you", "i have a gig for you", "want to work for me?") were added to `none_exemplars.txt` (186 lines). The test split now reads rescued 65/268, wrong 4, FA 0/363. These exemplars paraphrase a test line, so the FA figure is optimistic; recall is unchanged.

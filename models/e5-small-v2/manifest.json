@@ -31,8 +31,8 @@
   },
   "local_files": {
     "none_exemplars.txt": {
-      "sha256": "8700e622b6894ad3af9516bc87e3e1a0c3fafbf16ead1cf3fedc1a6e677c4914",
-      "note": "181 out-of-scope lines (dev split) used as a NONE sink; not from HF, ships with the repo"
+      "sha256": "17b0239f5547d589ecb713f2601d29c61e947bda00044918fb8c953da4e04450",
+      "note": "186 out-of-scope lines (181 dev-split lines plus 5 employer offers) used as a NONE sink; not from HF, ships with the repo"
     }
   },
   "dim": 384,

@@ -1,10 +1,26 @@
 [package]
 name = "moor-nlp"
+description = "mooR native verb library: Torchship's NPC speech matcher ($intent_matcher) with a sentence-embedding rescue."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+
 [lib]
+name = "moor_nlp"
 crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["cpu"]
+# ONNX Runtime linked in statically (CPU only); nothing else to install
+cpu = ["nlp-embed/download-binaries"]
+# ONNX Runtime with the CUDA provider (CUDA 12, cuDNN 9; the provider .so files sit beside the library); falls back to CPU
+gpu = ["nlp-embed/download-binaries", "nlp-embed/cuda"]
+
 [dependencies]
+nlp-core = { path = "../nlp-core" }
+nlp-embed = { path = "../nlp-embed", default-features = false }
+parking_lot = "0.12"
+# the daemon's native verb interface, pinned to the commit Torchship's daemon runs (ABI 1)
+moor-native-verb = { git = "https://github.com/timbran-project/moor", rev = "28e34c553a8968fc0502b49c2b792695f6528326" }

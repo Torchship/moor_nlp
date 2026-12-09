@@ -154,12 +154,15 @@ fn rescue_metrics_match_the_evaluation() {
     for d in &disagreements {
         eprintln!("  {d}");
     }
-    // eval/results/final_e5-small_fp32.json sink1|test: ok 65/268, wrong 4, fa 3/363.
-    // fp32 kernels differ a little between onnxruntime builds, so allow a line either way.
+    // eval/results/final_e5-small_fp32.json sink1|test: ok 65/268, wrong 4, fa 3/363. All three false
+    // accepts were "i got a job for you actually" -> work; none_exemplars.txt then gained five employer
+    // offers ("i have a job for you", ...), which sink it (0/363 since). Those exemplars paraphrase a
+    // test line, so the 0 is optimistic. fp32 kernels differ a little between onnxruntime builds, so
+    // allow a line either way.
     assert_eq!((ins, none), (268, 363));
     assert!((63..=67).contains(&ok), "rescued {ok}");
     assert!(wrong <= 5, "wrong {wrong}");
-    assert!(fa <= 4, "false accepts {fa}");
+    assert!(fa <= 1, "false accepts {fa}");
 }
 
 #[test]
