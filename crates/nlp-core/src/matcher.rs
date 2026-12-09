@@ -73,11 +73,36 @@ impl<T> Lru<T> {
     }
 }
 
+/// The answer of a semantic rescuer for one line.
+#[derive(Debug, Clone)]
+pub struct Rescue {
+    /// the nearest intent (or "NONE" when the out-of-scope sink won)
+    pub intent: String,
+    /// its cosine, and the runner-up's
+    pub score: f64,
+    pub second: f64,
+    /// the authored phrase that was nearest
+    pub phrase: String,
+    /// whether it passed the thresholds (and the side-effect rules)
+    pub accepted: bool,
+    /// why not, when it did not
+    pub reason: String,
+    pub ms: f64,
+}
+
+/// A second opinion for lines the lexical matcher could not place (implemented by
+/// `nlp-embed`). It must never block for long: return None to stay lexical.
+pub trait Rescuer: Send + Sync {
+    fn rescue(&self, line: &str, full: &VMap, negated: bool, cfg: &Config) -> Option<Rescue>;
+}
+
 /// The matcher: a config and its caches. Cheap to share between threads.
 pub struct Matcher {
     pub cfg: Arc<Config>,
     indexes: Mutex<Lru<Index>>,
     lexicons: Mutex<Lru<Lexicon>>,
+    /// the semantic stage; None gives the MOO matcher's answers exactly
+    pub rescuer: Option<Arc<dyn Rescuer>>,
 }
 
 pub fn hash_val(v: &Val) -> u64 {
@@ -109,7 +134,18 @@ fn row(intent: &str, score: f64, phrase: &str, act: Val, topic: Val) -> VMap {
 impl Matcher {
     pub fn new(cfg: Config) -> Matcher {
         let max = cfg.cache_max;
-        Matcher { cfg: Arc::new(cfg), indexes: Mutex::new(Lru::new(max)), lexicons: Mutex::new(Lru::new(max)) }
+        Matcher {
+            cfg: Arc::new(cfg),
+            indexes: Mutex::new(Lru::new(max)),
+            lexicons: Mutex::new(Lru::new(max)),
+            rescuer: None,
+        }
+    }
+
+    /// The same matcher with a semantic stage after the lexical one.
+    pub fn with_rescuer(mut self, r: Arc<dyn Rescuer>) -> Matcher {
+        self.rescuer = Some(r);
+        self
     }
 
     /// `:index_for(full)`.
@@ -405,6 +441,32 @@ impl Matcher {
             reason = "request turned down".into();
             clarify = 0;
         }
+        // Semantic rescue: only a lexical NONE/AMBIGUOUS that no rule decided, never over a MATCH.
+        let mut semantic: Option<Rescue> = None;
+        if status != "MATCH" && forced.is_empty() && reason != "request turned down" && !content.is_empty() {
+            if let (Some(r), Some(line)) = (&self.rescuer, speech_str) {
+                semantic = r.rescue(line, &full, negated, cfg);
+            }
+        }
+        if let Some(s) = &semantic {
+            if s.accepted {
+                status = "MATCH";
+                reason = "semantic".into();
+                clarify = 1;
+                let mut r = row(
+                    &s.intent,
+                    s.score,
+                    &s.phrase,
+                    act_of(&s.intent).unwrap_or(Val::str("")),
+                    topic_of(&s.intent),
+                );
+                r.set("semantic", 1i64);
+                rows.retain(|x| !eq_ci(x.get_str("intent").and_then(Val::as_str).unwrap_or(""), &s.intent));
+                rows.insert(0, r.clone());
+                best = r;
+            }
+        }
+        let best_intent = get_s(&best, "intent");
         let mut result = VMap::new();
         result.set("status", status);
         result.set("intent", if status == "MATCH" { best_intent.as_str() } else { "NONE" });
@@ -422,7 +484,18 @@ impl Matcher {
         result.set("items", Val::List(item_vals));
         result.set("negated", Val::Int(i64::from(negated)));
         result.set("clarify", Val::Int(clarify));
-        result.set("matcher", "v2");
+        result.set("matcher", if semantic.as_ref().is_some_and(|s| s.accepted) { "v2+semantic" } else { "v2" });
+        if let Some(s) = &semantic {
+            let mut m = VMap::new();
+            m.set("intent", s.intent.as_str());
+            m.set("score", s.score);
+            m.set("second", s.second);
+            m.set("phrase", s.phrase.as_str());
+            m.set("accepted", i64::from(s.accepted));
+            m.set("reason", s.reason.as_str());
+            m.set("ms", s.ms);
+            result.set("semantic", Val::Map(m));
+        }
         result.set("version", cfg.version.as_str());
         if forced == "repeat" {
             result.set("items", Val::List(order.unwrap_or_default()));

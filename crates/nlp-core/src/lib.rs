@@ -18,7 +18,7 @@ pub mod text;
 pub mod val;
 
 pub use config::Config;
-pub use matcher::{Env, Matcher, Outcome, Scoped};
+pub use matcher::{Env, Matcher, Outcome, Rescue, Rescuer, Scoped};
 pub use val::{Val, VMap};
 
 /// What can go wrong, by the MOO error the native layer raises for it.
