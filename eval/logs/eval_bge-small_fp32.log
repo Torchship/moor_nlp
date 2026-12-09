@@ -1,0 +1,7 @@
+nohup: ignoring input
+bge-small/fp32           word      sink=0 cal={'tau': 0.78, 'margin': 0.06, 'tau_side_effect': 0.78} test ok 60/268 wrong 4 noneFA 7/363
+bge-small/fp32           word      sink=1 cal={'tau': 0.78, 'margin': 0.06, 'tau_side_effect': 0.78} test ok 60/268 wrong 4 noneFA 7/363
+bge-small/fp32           something sink=0 cal={'tau': 0.83, 'margin': 0.05, 'tau_side_effect': 0.84} test ok 54/268 wrong 4 noneFA 3/363
+bge-small/fp32           something sink=1 cal={'tau': 0.83, 'margin': 0.05, 'tau_side_effect': 0.84} test ok 54/268 wrong 4 noneFA 3/363
+bge-small/fp32           drop      sink=0 cal={'tau': 0.83, 'margin': 0.05, 'tau_side_effect': 0.85} test ok 52/268 wrong 4 noneFA 3/363
+bge-small/fp32           drop      sink=1 cal={'tau': 0.83, 'margin': 0.05, 'tau_side_effect': 0.85} test ok 52/268 wrong 4 noneFA 3/363

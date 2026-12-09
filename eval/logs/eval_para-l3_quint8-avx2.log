@@ -1,0 +1,7 @@
+nohup: ignoring input
+para-l3/quint8-avx2      word      sink=0 cal={'tau': 0.55, 'margin': 0.15, 'tau_side_effect': 0.64} test ok 33/268 wrong 11 noneFA 10/363
+para-l3/quint8-avx2      word      sink=1 cal={'tau': 0.63, 'margin': 0.09, 'tau_side_effect': 0.64} test ok 33/268 wrong 9 noneFA 10/363
+para-l3/quint8-avx2      something sink=0 cal={'tau': 0.63, 'margin': 0.09, 'tau_side_effect': 0.65} test ok 33/268 wrong 9 noneFA 11/363
+para-l3/quint8-avx2      something sink=1 cal={'tau': 0.63, 'margin': 0.09, 'tau_side_effect': 0.65} test ok 31/268 wrong 9 noneFA 10/363
+para-l3/quint8-avx2      drop      sink=0 cal={'tau': 0.55, 'margin': 0.15, 'tau_side_effect': 0.67} test ok 33/268 wrong 6 noneFA 10/363
+para-l3/quint8-avx2      drop      sink=1 cal={'tau': 0.56, 'margin': 0.15, 'tau_side_effect': 0.67} test ok 34/268 wrong 9 noneFA 10/363

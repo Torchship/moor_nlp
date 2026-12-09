@@ -1,0 +1,350 @@
+[
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "word",
+  "sink": false,
+  "size": 30240854,
+  "enc_time": 0.4939429759979248,
+  "n_texts": 1046,
+  "cal": {
+   "tau": 0.66,
+   "margin": 0.07,
+   "tau_side_effect": 0.7
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 35,
+   "ins_wrong": 13,
+   "none": 949,
+   "none_fa": 18,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 12,
+   "ins_wrong": 17,
+   "none": 363,
+   "none_fa": 7,
+   "none_fa_side": 3,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 47,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 25,
+   "none_fa_side": 3,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 101,
+   "ins_wrong": 41,
+   "none": 402,
+   "none_fa": 46,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 344,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 201,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "word",
+  "sink": true,
+  "size": 30240854,
+  "enc_time": 0.5023386478424072,
+  "n_texts": 1051,
+  "cal": {
+   "tau": 0.66,
+   "margin": 0.07,
+   "tau_side_effect": 0.7
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 35,
+   "ins_wrong": 13,
+   "none": 949,
+   "none_fa": 18,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 12,
+   "ins_wrong": 17,
+   "none": 363,
+   "none_fa": 7,
+   "none_fa_side": 3,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 47,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 25,
+   "none_fa_side": 3,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 101,
+   "ins_wrong": 41,
+   "none": 402,
+   "none_fa": 46,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 344,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 201,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "something",
+  "sink": false,
+  "size": 30240854,
+  "enc_time": 0.4030797481536865,
+  "n_texts": 1045,
+  "cal": {
+   "tau": 0.66,
+   "margin": 0.07,
+   "tau_side_effect": 0.78
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 31,
+   "ins_wrong": 13,
+   "none": 949,
+   "none_fa": 18,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 11,
+   "ins_wrong": 17,
+   "none": 363,
+   "none_fa": 4,
+   "none_fa_side": 0,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 42,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 22,
+   "none_fa_side": 0,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 100,
+   "ins_wrong": 41,
+   "none": 402,
+   "none_fa": 43,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 339,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 198,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "something",
+  "sink": true,
+  "size": 30240854,
+  "enc_time": 0.5949649810791016,
+  "n_texts": 1050,
+  "cal": {
+   "tau": 0.66,
+   "margin": 0.07,
+   "tau_side_effect": 0.78
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 31,
+   "ins_wrong": 13,
+   "none": 949,
+   "none_fa": 18,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 11,
+   "ins_wrong": 17,
+   "none": 363,
+   "none_fa": 4,
+   "none_fa_side": 0,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 42,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 22,
+   "none_fa_side": 0,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 100,
+   "ins_wrong": 41,
+   "none": 402,
+   "none_fa": 43,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 339,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 198,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "drop",
+  "sink": false,
+  "size": 30240854,
+  "enc_time": 0.6017019748687744,
+  "n_texts": 1042,
+  "cal": {
+   "tau": 0.69,
+   "margin": 0.04,
+   "tau_side_effect": 0.81
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 27,
+   "ins_wrong": 15,
+   "none": 949,
+   "none_fa": 7,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 11,
+   "ins_wrong": 10,
+   "none": 363,
+   "none_fa": 10,
+   "none_fa_side": 0,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 38,
+   "ins_wrong": 25,
+   "none": 1312,
+   "none_fa": 17,
+   "none_fa_side": 0,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 100,
+   "ins_wrong": 34,
+   "none": 402,
+   "none_fa": 49,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 335,
+   "ins_wrong": 139,
+   "none": 1488,
+   "none_fa": 193,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "potion-8m/onnx",
+  "slot": "drop",
+  "sink": true,
+  "size": 30240854,
+  "enc_time": 0.2943286895751953,
+  "n_texts": 1047,
+  "cal": {
+   "tau": 0.69,
+   "margin": 0.04,
+   "tau_side_effect": 0.81
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 27,
+   "ins_wrong": 15,
+   "none": 949,
+   "none_fa": 7,
+   "none_fa_side": 0,
+   "ins_wrong_side": 4
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 11,
+   "ins_wrong": 10,
+   "none": 363,
+   "none_fa": 10,
+   "none_fa_side": 0,
+   "ins_wrong_side": 3
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 38,
+   "ins_wrong": 25,
+   "none": 1312,
+   "none_fa": 17,
+   "none_fa_side": 0,
+   "ins_wrong_side": 7
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 100,
+   "ins_wrong": 34,
+   "none": 402,
+   "none_fa": 49,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 335,
+   "ins_wrong": 139,
+   "none": 1488,
+   "none_fa": 193,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ }
+]

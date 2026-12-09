@@ -1,0 +1,160 @@
+{
+ "e5-small/fp32|False|0.005": {
+  "cal": [
+   0.915,
+   0.915,
+   0.045
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 36,
+   "wrong": 0,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 97,
+   "wrong": 3,
+   "none": 1312,
+   "fa": 3,
+   "side_bad": 3
+  }
+ },
+ "e5-small/fp32|False|0.01": {
+  "cal": [
+   0.92,
+   0.92,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 53,
+   "wrong": 7,
+   "none": 363,
+   "fa": 6,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually",
+    "quit"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 158,
+   "wrong": 12,
+   "none": 1312,
+   "fa": 12,
+   "side_bad": 5
+  }
+ },
+ "e5-small/fp32|False|0.02": {
+  "cal": [
+   0.91,
+   0.915,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 77,
+   "wrong": 7,
+   "none": 363,
+   "fa": 6,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually",
+    "quit"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 208,
+   "wrong": 23,
+   "none": 1312,
+   "fa": 23,
+   "side_bad": 7
+  }
+ },
+ "e5-small/fp32|True|0.005": {
+  "cal": [
+   0.3,
+   0.3,
+   0.035
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 67,
+   "wrong": 0,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 152,
+   "wrong": 4,
+   "none": 1312,
+   "fa": 6,
+   "side_bad": 4
+  }
+ },
+ "e5-small/fp32|True|0.01": {
+  "cal": [
+   0.915,
+   0.915,
+   0.015
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 62,
+   "wrong": 4,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 176,
+   "wrong": 9,
+   "none": 1312,
+   "fa": 3,
+   "side_bad": 5
+  }
+ },
+ "e5-small/fp32|True|0.02": {
+  "cal": [
+   0.9,
+   0.91,
+   0.015
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 86,
+   "wrong": 8,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 212,
+   "wrong": 20,
+   "none": 1312,
+   "fa": 21,
+   "side_bad": 5
+  }
+ }
+}

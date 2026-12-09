@@ -1,0 +1,6 @@
+gte-small/fp32         sink=0 cap=0.005 tau=0.925 tse=0.925 m=0.000 | test ok 18/268 (7%) wrong 7 FA 3/363 lines ['i got a job for you actually']
+gte-small/fp32         sink=0 cap=0.010 tau=0.880 tse=0.880 m=0.045 | test ok 43/268 (16%) wrong 0 FA 4/363 lines ['count']
+gte-small/fp32         sink=0 cap=0.020 tau=0.890 tse=0.895 m=0.020 | test ok 83/268 (31%) wrong 15 FA 13/363 lines ['count', "i don't know anyone here", 'i got a job for you actually']
+gte-small/fp32         sink=1 cap=0.005 tau=0.925 tse=0.925 m=0.000 | test ok 18/268 (7%) wrong 7 FA 3/363 lines ['i got a job for you actually']
+gte-small/fp32         sink=1 cap=0.010 tau=0.890 tse=0.890 m=0.025 | test ok 76/268 (28%) wrong 11 FA 13/363 lines ['count', "i don't know anyone here", 'i got a job for you actually']
+gte-small/fp32         sink=1 cap=0.020 tau=0.890 tse=0.895 m=0.010 | test ok 87/268 (32%) wrong 15 FA 13/363 lines ['count', "i don't know anyone here", 'i got a job for you actually']

@@ -1,0 +1,118 @@
+[
+ {
+  "variant": "minilm-l6/fp32",
+  "slot": "word",
+  "sink": false,
+  "size": 90405214,
+  "enc_time": 0.5982036590576172,
+  "n_texts": 1046,
+  "cal": {
+   "tau": 0.53,
+   "margin": 0.06,
+   "tau_side_effect": 0.58
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 123,
+   "ins_wrong": 14,
+   "none": 949,
+   "none_fa": 12,
+   "none_fa_side": 0,
+   "ins_wrong_side": 2
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 80,
+   "ins_wrong": 16,
+   "none": 363,
+   "none_fa": 16,
+   "none_fa_side": 6,
+   "ins_wrong_side": 4
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 203,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 28,
+   "none_fa_side": 6,
+   "ins_wrong_side": 6
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 169,
+   "ins_wrong": 40,
+   "none": 402,
+   "none_fa": 55,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 500,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 204,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ },
+ {
+  "variant": "minilm-l6/fp32",
+  "slot": "word",
+  "sink": true,
+  "size": 90405214,
+  "enc_time": 0.6014730930328369,
+  "n_texts": 1051,
+  "cal": {
+   "tau": 0.53,
+   "margin": 0.06,
+   "tau_side_effect": 0.58
+  },
+  "dev": {
+   "ins": 497,
+   "ins_ok": 123,
+   "ins_wrong": 14,
+   "none": 949,
+   "none_fa": 12,
+   "none_fa_side": 0,
+   "ins_wrong_side": 2
+  },
+  "test": {
+   "ins": 268,
+   "ins_ok": 80,
+   "ins_wrong": 16,
+   "none": 363,
+   "none_fa": 16,
+   "none_fa_side": 6,
+   "ins_wrong_side": 4
+  },
+  "all": {
+   "ins": 765,
+   "ins_ok": 203,
+   "ins_wrong": 30,
+   "none": 1312,
+   "none_fa": 28,
+   "none_fa_side": 6,
+   "ins_wrong_side": 6
+  },
+  "combined_test": {
+   "ins": 381,
+   "ins_ok": 169,
+   "ins_wrong": 40,
+   "none": 402,
+   "none_fa": 55,
+   "lex_ins_ok": 89,
+   "lex_none_fa": 39
+  },
+  "combined_all": {
+   "ins": 1176,
+   "ins_ok": 500,
+   "ins_wrong": 144,
+   "none": 1488,
+   "none_fa": 204,
+   "lex_ins_ok": 297,
+   "lex_none_fa": 176
+  }
+ }
+]

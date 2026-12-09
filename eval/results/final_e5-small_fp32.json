@@ -1,0 +1,206 @@
+{
+ "sink0|dev": {
+  "resc_ins": 497,
+  "ok": 102,
+  "wrong": 3,
+  "resc_none": 949,
+  "fa": 17,
+  "fa_side": 0,
+  "comb_ins": 795,
+  "comb_ok_lex": 208,
+  "comb_ok": 310,
+  "comb_none": 1086,
+  "comb_fa_lex": 137,
+  "comb_fa": 154,
+  "fa_lines": [
+   [
+    "sure",
+    "thanks"
+   ],
+   [
+    "u",
+    "identity_query"
+   ],
+   [
+    "who",
+    "identity_query"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "who's in your corner",
+    "friend_query",
+    "contacts"
+   ]
+  ]
+ },
+ "sink0|test": {
+  "resc_ins": 268,
+  "ok": 65,
+  "wrong": 4,
+  "resc_none": 363,
+  "fa": 6,
+  "fa_side": 3,
+  "comb_ins": 381,
+  "comb_ok_lex": 89,
+  "comb_ok": 154,
+  "comb_none": 402,
+  "comb_fa_lex": 39,
+  "comb_fa": 45,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ],
+   [
+    "quit",
+    "farewell"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ]
+  ]
+ },
+ "sink0|all": {
+  "resc_ins": 765,
+  "ok": 167,
+  "wrong": 7,
+  "resc_none": 1312,
+  "fa": 23,
+  "fa_side": 3,
+  "comb_ins": 1176,
+  "comb_ok_lex": 297,
+  "comb_ok": 464,
+  "comb_none": 1488,
+  "comb_fa_lex": 176,
+  "comb_fa": 199,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ],
+   [
+    "quit",
+    "farewell"
+   ],
+   [
+    "sure",
+    "thanks"
+   ],
+   [
+    "u",
+    "identity_query"
+   ],
+   [
+    "who",
+    "identity_query"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ],
+   [
+    "who's in your corner",
+    "friend_query",
+    "contacts"
+   ]
+  ]
+ },
+ "sink1|dev": {
+  "resc_ins": 497,
+  "ok": 96,
+  "wrong": 3,
+  "resc_none": 949,
+  "fa": 6,
+  "fa_side": 0,
+  "comb_ins": 795,
+  "comb_ok_lex": 208,
+  "comb_ok": 304,
+  "comb_none": 1086,
+  "comb_fa_lex": 137,
+  "comb_fa": 143,
+  "fa_lines": [
+   [
+    "u",
+    "identity_query"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "who's in your corner",
+    "friend_query",
+    "contacts"
+   ]
+  ]
+ },
+ "sink1|test": {
+  "resc_ins": 268,
+  "ok": 65,
+  "wrong": 4,
+  "resc_none": 363,
+  "fa": 3,
+  "fa_side": 3,
+  "comb_ins": 381,
+  "comb_ok_lex": 89,
+  "comb_ok": 154,
+  "comb_none": 402,
+  "comb_fa_lex": 39,
+  "comb_fa": 42,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ]
+  ]
+ },
+ "sink1|all": {
+  "resc_ins": 765,
+  "ok": 161,
+  "wrong": 7,
+  "resc_none": 1312,
+  "fa": 9,
+  "fa_side": 3,
+  "comb_ins": 1176,
+  "comb_ok_lex": 297,
+  "comb_ok": 458,
+  "comb_none": 1488,
+  "comb_fa_lex": 176,
+  "comb_fa": 185,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ],
+   [
+    "u",
+    "identity_query"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ],
+   [
+    "who's in your corner",
+    "friend_query",
+    "contacts"
+   ]
+  ]
+ }
+}

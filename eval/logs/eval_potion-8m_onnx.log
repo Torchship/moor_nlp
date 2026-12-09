@@ -1,0 +1,7 @@
+nohup: ignoring input
+potion-8m/onnx           word      sink=0 cal={'tau': 0.66, 'margin': 0.07, 'tau_side_effect': 0.7} test ok 12/268 wrong 17 noneFA 7/363
+potion-8m/onnx           word      sink=1 cal={'tau': 0.66, 'margin': 0.07, 'tau_side_effect': 0.7} test ok 12/268 wrong 17 noneFA 7/363
+potion-8m/onnx           something sink=0 cal={'tau': 0.66, 'margin': 0.07, 'tau_side_effect': 0.78} test ok 11/268 wrong 17 noneFA 4/363
+potion-8m/onnx           something sink=1 cal={'tau': 0.66, 'margin': 0.07, 'tau_side_effect': 0.78} test ok 11/268 wrong 17 noneFA 4/363
+potion-8m/onnx           drop      sink=0 cal={'tau': 0.69, 'margin': 0.04, 'tau_side_effect': 0.81} test ok 11/268 wrong 10 noneFA 10/363
+potion-8m/onnx           drop      sink=1 cal={'tau': 0.69, 'margin': 0.04, 'tau_side_effect': 0.81} test ok 11/268 wrong 10 noneFA 10/363

@@ -1,0 +1,6 @@
+minilm-l6/fp32         sink=0 cap=0.005 tau=0.645 tse=0.645 m=0.010 | test ok 48/268 (18%) wrong 8 FA 9/363 lines ["i don't know anyone here", 'i got a job for you actually']
+minilm-l6/fp32         sink=0 cap=0.010 tau=0.615 tse=0.615 m=0.035 | test ok 46/268 (17%) wrong 11 FA 12/363 lines ["i don't know anyone here", 'i got a job for you actually', 'i just got off a long shift']
+minilm-l6/fp32         sink=0 cap=0.020 tau=0.530 tse=0.575 m=0.060 | test ok 80/268 (30%) wrong 16 FA 16/363 lines ['count', "i don't know anyone here", 'i got a job for you actually', 'i just got off a long shift']
+minilm-l6/fp32         sink=1 cap=0.005 tau=0.620 tse=0.620 m=0.035 | test ok 46/268 (17%) wrong 11 FA 12/363 lines ["i don't know anyone here", 'i got a job for you actually', 'i just got off a long shift']
+minilm-l6/fp32         sink=1 cap=0.010 tau=0.575 tse=0.575 m=0.060 | test ok 64/268 (24%) wrong 13 FA 16/363 lines ['count', "i don't know anyone here", 'i got a job for you actually', 'i just got off a long shift']
+minilm-l6/fp32         sink=1 cap=0.020 tau=0.575 tse=0.575 m=0.010 | test ok 71/268 (26%) wrong 18 FA 16/363 lines ['count', "i don't know anyone here", 'i got a job for you actually', 'i just got off a long shift']

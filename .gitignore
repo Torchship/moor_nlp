@@ -1,0 +1,10 @@
+/target
+/models/*/model.onnx
+/models/*/onnx/
+/eval/.venv
+/eval/hf_cache
+/eval/results/*.npy
+/fixtures/golden/raw
+/vendor/
+*.so
+__pycache__/

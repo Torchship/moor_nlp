@@ -1,0 +1,61 @@
+{
+  "name": "e5-small-v2",
+  "hf_repo": "intfloat/e5-small-v2",
+  "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+  "license": "MIT",
+  "files": {
+    "model.onnx": {
+      "remote": "model.onnx",
+      "sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba",
+      "bytes": 133093468,
+      "dtype": "fp32"
+    },
+    "tokenizer.json": {
+      "remote": "tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "bytes": 711396
+    },
+    "config.json": {
+      "remote": "config.json",
+      "sha256": "5dfb0363cd0243be179c03bcaafd1542d0fbb95e8cbcf575fff3e229342adc2f",
+      "bytes": 615
+    }
+  },
+  "optional_files": {
+    "onnx/model_qint8_avx512_vnni.onnx": {
+      "remote": "onnx/model_qint8_avx512_vnni.onnx",
+      "sha256": "ac5f66639a9975db4cbf37f0bc9322eb1459920cc3c8f854caef822a9a652997",
+      "bytes": 34118638,
+      "dtype": "int8 (dynamic, CPU only; tuned for AVX512-VNNI)"
+    }
+  },
+  "local_files": {
+    "none_exemplars.txt": {
+      "sha256": "8700e622b6894ad3af9516bc87e3e1a0c3fafbf16ead1cf3fedc1a6e677c4914",
+      "note": "181 out-of-scope lines (dev split) used as a NONE sink; not from HF, ships with the repo"
+    }
+  },
+  "dim": 384,
+  "pooling": "mean",
+  "normalize": true,
+  "prefix": "query: ",
+  "prefix_applies_to": "both player lines and authored phrases",
+  "max_len": 128,
+  "onnx_inputs": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "onnx_output": "last_hidden_state [batch, seq, 384]",
+  "tokenizer_notes": "BertNormalizer lowercase, WordPiece, [CLS] ... [SEP] via post-processor; tokenizer.json has no padding/truncation set: truncate to max_len yourself, token_type_ids all 0, mean-pool over attention_mask==1 only",
+  "slot_mode": "word",
+  "slot_mode_note": "authored '<item>' placeholders are replaced by the bare slot name ('<item>' -> 'item') before embedding; e5 results were the same for word/something/drop",
+  "scoring": "intent score = max cosine over that intent's phrases; NONE pseudo-intent (profile NONE phrases + none_exemplars.txt) competes as an intent and wins -> NONE",
+  "tau": 0.91,
+  "margin": 0.015,
+  "tau_side_effect": 0.92,
+  "margin_side_effect": 0.04,
+  "side_effect_rule": "for intents in config.json side_effect_intents (+ borrow, steal): need score >= tau_side_effect AND top-second >= margin_side_effect AND lexical negated == false",
+  "calibrated_on": "fixtures/semantic/paraphrases.jsonl dev split (sha1(line)%100 >= 30), see eval/REPORT.md",
+  "reference_embeddings": "fixtures/semantic/reference_embeddings.jsonl"
+}

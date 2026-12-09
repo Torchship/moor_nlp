@@ -1,0 +1,10 @@
+[package]
+name = "nlp-embed"
+description = "Sentence-embedding semantic rescue for moor_nlp (ONNX Runtime, CPU or CUDA)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]

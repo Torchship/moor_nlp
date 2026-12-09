@@ -1,0 +1,6 @@
+bge-small/int8-xenova  sink=0 cap=0.005 tau=0.875 tse=0.875 m=0.025 | test ok 26/268 (10%) wrong 4 FA 3/363 lines ['i got a job for you actually']
+bge-small/int8-xenova  sink=0 cap=0.010 tau=0.860 tse=0.860 m=0.025 | test ok 42/268 (16%) wrong 4 FA 3/363 lines ['i got a job for you actually']
+bge-small/int8-xenova  sink=0 cap=0.020 tau=0.795 tse=0.825 m=0.035 | test ok 95/268 (35%) wrong 19 FA 7/363 lines ['count', 'i got a job for you actually']
+bge-small/int8-xenova  sink=1 cap=0.005 tau=0.780 tse=0.780 m=0.100 | test ok 26/268 (10%) wrong 0 FA 0/363 lines []
+bge-small/int8-xenova  sink=1 cap=0.010 tau=0.780 tse=0.780 m=0.045 | test ok 86/268 (32%) wrong 14 FA 7/363 lines ['count', 'i got a job for you actually']
+bge-small/int8-xenova  sink=1 cap=0.020 tau=0.780 tse=0.825 m=0.035 | test ok 91/268 (34%) wrong 19 FA 7/363 lines ['count', 'i got a job for you actually']

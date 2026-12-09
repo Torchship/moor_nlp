@@ -1,0 +1,7 @@
+nohup: ignoring input
+minilm-l6/fp32           word      sink=0 cal={'tau': 0.53, 'margin': 0.06, 'tau_side_effect': 0.58} test ok 80/268 wrong 16 noneFA 16/363
+minilm-l6/fp32           word      sink=1 cal={'tau': 0.53, 'margin': 0.06, 'tau_side_effect': 0.58} test ok 80/268 wrong 16 noneFA 16/363
+minilm-l6/fp32           something sink=0 cal={'tau': 0.6, 'margin': 0.01, 'tau_side_effect': 0.69} test ok 48/268 wrong 10 noneFA 9/363
+minilm-l6/fp32           something sink=1 cal={'tau': 0.6, 'margin': 0.01, 'tau_side_effect': 0.69} test ok 48/268 wrong 10 noneFA 9/363
+minilm-l6/fp32           drop      sink=0 cal={'tau': 0.57, 'margin': 0.01, 'tau_side_effect': 0.58} test ok 71/268 wrong 15 noneFA 16/363
+minilm-l6/fp32           drop      sink=1 cal={'tau': 0.57, 'margin': 0.01, 'tau_side_effect': 0.58} test ok 71/268 wrong 15 noneFA 16/363

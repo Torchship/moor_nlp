@@ -1,0 +1,6 @@
+bge-small/fp32         sink=0 cap=0.005 tau=0.870 tse=0.870 m=0.025 | test ok 32/268 (12%) wrong 4 FA 3/363 lines ['i got a job for you actually']
+bge-small/fp32         sink=0 cap=0.010 tau=0.825 tse=0.825 m=0.095 | test ok 22/268 (8%) wrong 0 FA 0/363 lines []
+bge-small/fp32         sink=0 cap=0.020 tau=0.775 tse=0.775 m=0.060 | test ok 64/268 (24%) wrong 4 FA 13/363 lines ['count', 'i got a job for you actually', 'l at bartender']
+bge-small/fp32         sink=1 cap=0.005 tau=0.870 tse=0.870 m=0.025 | test ok 32/268 (12%) wrong 4 FA 3/363 lines ['i got a job for you actually']
+bge-small/fp32         sink=1 cap=0.010 tau=0.780 tse=0.780 m=0.045 | test ok 77/268 (29%) wrong 14 FA 7/363 lines ['count', 'i got a job for you actually']
+bge-small/fp32         sink=1 cap=0.020 tau=0.780 tse=0.780 m=0.040 | test ok 87/268 (32%) wrong 21 FA 7/363 lines ['count', 'i got a job for you actually']

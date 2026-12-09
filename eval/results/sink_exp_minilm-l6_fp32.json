@@ -1,0 +1,172 @@
+{
+ "minilm-l6/fp32|False|0.005": {
+  "cal": [
+   0.645,
+   0.645,
+   0.01
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 48,
+   "wrong": 8,
+   "none": 363,
+   "fa": 9,
+   "side_bad": 7,
+   "fa_lines": [
+    "i don't know anyone here",
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 138,
+   "wrong": 8,
+   "none": 1312,
+   "fa": 9,
+   "side_bad": 7
+  }
+ },
+ "minilm-l6/fp32|False|0.01": {
+  "cal": [
+   0.615,
+   0.615,
+   0.035
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 46,
+   "wrong": 11,
+   "none": 363,
+   "fa": 12,
+   "side_bad": 10,
+   "fa_lines": [
+    "i don't know anyone here",
+    "i got a job for you actually",
+    "i just got off a long shift"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 152,
+   "wrong": 19,
+   "none": 1312,
+   "fa": 18,
+   "side_bad": 11
+  }
+ },
+ "minilm-l6/fp32|False|0.02": {
+  "cal": [
+   0.53,
+   0.575,
+   0.06
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 80,
+   "wrong": 16,
+   "none": 363,
+   "fa": 16,
+   "side_bad": 10,
+   "fa_lines": [
+    "count",
+    "i don't know anyone here",
+    "i got a job for you actually",
+    "i just got off a long shift"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 206,
+   "wrong": 30,
+   "none": 1312,
+   "fa": 28,
+   "side_bad": 12
+  }
+ },
+ "minilm-l6/fp32|True|0.005": {
+  "cal": [
+   0.62,
+   0.62,
+   0.035
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 46,
+   "wrong": 11,
+   "none": 363,
+   "fa": 12,
+   "side_bad": 10,
+   "fa_lines": [
+    "i don't know anyone here",
+    "i got a job for you actually",
+    "i just got off a long shift"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 144,
+   "wrong": 15,
+   "none": 1312,
+   "fa": 12,
+   "side_bad": 11
+  }
+ },
+ "minilm-l6/fp32|True|0.01": {
+  "cal": [
+   0.575,
+   0.575,
+   0.06
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 64,
+   "wrong": 13,
+   "none": 363,
+   "fa": 16,
+   "side_bad": 10,
+   "fa_lines": [
+    "count",
+    "i don't know anyone here",
+    "i got a job for you actually",
+    "i just got off a long shift"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 177,
+   "wrong": 21,
+   "none": 1312,
+   "fa": 16,
+   "side_bad": 12
+  }
+ },
+ "minilm-l6/fp32|True|0.02": {
+  "cal": [
+   0.575,
+   0.575,
+   0.01
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 71,
+   "wrong": 18,
+   "none": 363,
+   "fa": 16,
+   "side_bad": 13,
+   "fa_lines": [
+    "count",
+    "i don't know anyone here",
+    "i got a job for you actually",
+    "i just got off a long shift"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 208,
+   "wrong": 34,
+   "none": 1312,
+   "fa": 18,
+   "side_bad": 15
+  }
+ }
+}

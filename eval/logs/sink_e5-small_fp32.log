@@ -1,0 +1,6 @@
+e5-small/fp32          sink=0 cap=0.005 tau=0.915 tse=0.915 m=0.045 | test ok 36/268 (13%) wrong 0 FA 3/363 lines ['i got a job for you actually']
+e5-small/fp32          sink=0 cap=0.010 tau=0.920 tse=0.920 m=0.000 | test ok 53/268 (20%) wrong 7 FA 6/363 lines ['i got a job for you actually', 'quit']
+e5-small/fp32          sink=0 cap=0.020 tau=0.910 tse=0.915 m=0.000 | test ok 77/268 (29%) wrong 7 FA 6/363 lines ['i got a job for you actually', 'quit']
+e5-small/fp32          sink=1 cap=0.005 tau=0.300 tse=0.300 m=0.035 | test ok 67/268 (25%) wrong 0 FA 3/363 lines ['i got a job for you actually']
+e5-small/fp32          sink=1 cap=0.010 tau=0.915 tse=0.915 m=0.015 | test ok 62/268 (23%) wrong 4 FA 3/363 lines ['i got a job for you actually']
+e5-small/fp32          sink=1 cap=0.020 tau=0.900 tse=0.910 m=0.015 | test ok 86/268 (32%) wrong 8 FA 3/363 lines ['i got a job for you actually']

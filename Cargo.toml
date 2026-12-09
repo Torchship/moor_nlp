@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/nlp-core", "crates/nlp-embed", "crates/moor-nlp", "crates/harness"]
+default-members = ["crates/nlp-core", "crates/nlp-embed", "crates/moor-nlp"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Torchship/moor_nlp"
+rust-version = "1.88"
+
+[workspace.dependencies]
+nlp-core = { path = "crates/nlp-core" }
+nlp-embed = { path = "crates/nlp-embed" }
+serde_json = "1"
+
+[profile.dev]
+panic = "unwind"
+
+[profile.release]
+panic = "unwind"
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = 1

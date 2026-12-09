@@ -1,0 +1,85 @@
+{
+ "minilm-l6": {
+  "repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "files": {
+   "onnx/model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx",
+   "onnx/model_qint8_avx512_vnni.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_qint8_avx512_vnni.onnx",
+   "onnx/model_quint8_avx2.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+   "1_Pooling/config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json"
+  }
+ },
+ "bge-small": {
+  "repo": "BAAI/bge-small-en-v1.5",
+  "files": {
+   "onnx/model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/onnx/model.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json",
+   "1_Pooling/config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/special_tokens_map.json"
+  }
+ },
+ "bge-small-x": {
+  "repo": "Xenova/bge-small-en-v1.5",
+  "files": {
+   "onnx/model_quantized.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/onnx/model_quantized.onnx",
+   "onnx/model_int8.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/onnx/model_int8.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--Xenova--bge-small-en-v1.5/snapshots/ea104dacec62c0de699686887e3f920caeb4f3e3/special_tokens_map.json"
+  }
+ },
+ "e5-small": {
+  "repo": "intfloat/e5-small-v2",
+  "files": {
+   "model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/model.onnx",
+   "onnx/model_qint8_avx512_vnni.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/onnx/model_qint8_avx512_vnni.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/config.json",
+   "1_Pooling/config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/1_Pooling/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--intfloat--e5-small-v2/snapshots/ffb93f3bd4047442299a41ebb6fa998a38507c52/special_tokens_map.json"
+  }
+ },
+ "gte-small": {
+  "repo": "thenlper/gte-small",
+  "files": {
+   "onnx/model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/onnx/model.onnx",
+   "onnx/model_qint8_avx512_vnni.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/onnx/model_qint8_avx512_vnni.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/config.json",
+   "1_Pooling/config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/1_Pooling/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd/special_tokens_map.json"
+  }
+ },
+ "para-l3": {
+  "repo": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+  "files": {
+   "onnx/model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/onnx/model.onnx",
+   "onnx/model_qint8_avx512_vnni.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/onnx/model_qint8_avx512_vnni.onnx",
+   "onnx/model_quint8_avx2.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/onnx/model_quint8_avx2.onnx",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/tokenizer.json",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/config.json",
+   "1_Pooling/config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/1_Pooling/config.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--sentence-transformers--paraphrase-MiniLM-L3-v2/snapshots/4ca70771034acceecb2e72475f72050fcdde4ddc/special_tokens_map.json"
+  }
+ },
+ "potion-8m": {
+  "repo": "minishlab/potion-base-8M",
+  "files": {
+   "onnx/model.onnx": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/onnx/model.onnx",
+   "model.safetensors": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/model.safetensors",
+   "config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/config.json",
+   "tokenizer.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer.json",
+   "tokenizer_config.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer_config.json",
+   "special_tokens_map.json": "/opt/zero/data/userspaces/bitmuse/home/src/moor_nlp/eval/hf_cache/models--minishlab--potion-base-8M/snapshots/bf8b056651a2c21b8d2565580b8569da283cab23/special_tokens_map.json"
+  }
+ }
+}

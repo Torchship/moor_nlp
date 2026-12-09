@@ -1,0 +1,7 @@
+nohup: ignoring input
+e5-small/fp32            word      sink=0 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363
+e5-small/fp32            word      sink=1 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363
+e5-small/fp32            something sink=0 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363
+e5-small/fp32            something sink=1 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363
+e5-small/fp32            drop      sink=0 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363
+e5-small/fp32            drop      sink=1 cal={'tau': 0.91, 'margin': 0.0, 'tau_side_effect': 0.92} test ok 72/268 wrong 7 noneFA 6/363

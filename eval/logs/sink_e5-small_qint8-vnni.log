@@ -1,0 +1,6 @@
+e5-small/qint8-vnni    sink=0 cap=0.005 tau=0.920 tse=0.920 m=0.040 | test ok 36/268 (13%) wrong 0 FA 3/363 lines ['i got a job for you actually']
+e5-small/qint8-vnni    sink=0 cap=0.010 tau=0.920 tse=0.925 m=0.000 | test ok 43/268 (16%) wrong 7 FA 6/363 lines ['i got a job for you actually', 'quit']
+e5-small/qint8-vnni    sink=0 cap=0.020 tau=0.905 tse=0.905 m=0.010 | test ok 83/268 (31%) wrong 12 FA 15/363 lines ['can i get a credit line', 'i got a job for you actually', 'quit', 'yes']
+e5-small/qint8-vnni    sink=1 cap=0.005 tau=0.300 tse=0.300 m=0.035 | test ok 53/268 (20%) wrong 1 FA 3/363 lines ['i got a job for you actually']
+e5-small/qint8-vnni    sink=1 cap=0.010 tau=0.915 tse=0.915 m=0.015 | test ok 53/268 (20%) wrong 0 FA 3/363 lines ['i got a job for you actually']
+e5-small/qint8-vnni    sink=1 cap=0.020 tau=0.905 tse=0.905 m=0.010 | test ok 83/268 (31%) wrong 12 FA 6/363 lines ['can i get a credit line', 'i got a job for you actually']

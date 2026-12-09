@@ -1,0 +1,7 @@
+nohup: ignoring input
+bge-small/int8-xenova    word      sink=0 cal={'tau': 0.8, 'margin': 0.04, 'tau_side_effect': 0.8} test ok 83/268 wrong 17 noneFA 13/363
+bge-small/int8-xenova    word      sink=1 cal={'tau': 0.8, 'margin': 0.04, 'tau_side_effect': 0.8} test ok 87/268 wrong 16 noneFA 13/363
+bge-small/int8-xenova    something sink=0 cal={'tau': 0.83, 'margin': 0.03, 'tau_side_effect': 0.83} test ok 68/268 wrong 11 noneFA 3/363
+bge-small/int8-xenova    something sink=1 cal={'tau': 0.82, 'margin': 0.04, 'tau_side_effect': 0.83} test ok 70/268 wrong 5 noneFA 3/363
+bge-small/int8-xenova    drop      sink=0 cal={'tau': 0.83, 'margin': 0.04, 'tau_side_effect': 0.84} test ok 66/268 wrong 4 noneFA 9/363
+bge-small/int8-xenova    drop      sink=1 cal={'tau': 0.82, 'margin': 0.04, 'tau_side_effect': 0.84} test ok 82/268 wrong 4 noneFA 9/363

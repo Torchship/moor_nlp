@@ -1,0 +1,7 @@
+nohup: ignoring input
+e5-small/qint8-vnni      word      sink=0 cal={'tau': 0.91, 'margin': 0.01, 'tau_side_effect': 0.91} test ok 75/268 wrong 4 noneFA 6/363
+e5-small/qint8-vnni      word      sink=1 cal={'tau': 0.91, 'margin': 0.01, 'tau_side_effect': 0.91} test ok 73/268 wrong 4 noneFA 6/363
+e5-small/qint8-vnni      something sink=0 cal={'tau': 0.91, 'margin': 0.02, 'tau_side_effect': 0.91} test ok 67/268 wrong 0 noneFA 6/363
+e5-small/qint8-vnni      something sink=1 cal={'tau': 0.91, 'margin': 0.01, 'tau_side_effect': 0.91} test ok 79/268 wrong 4 noneFA 6/363
+e5-small/qint8-vnni      drop      sink=0 cal={'tau': 0.91, 'margin': 0.01, 'tau_side_effect': 0.91} test ok 76/268 wrong 0 noneFA 6/363
+e5-small/qint8-vnni      drop      sink=1 cal={'tau': 0.9, 'margin': 0.02, 'tau_side_effect': 0.91} test ok 83/268 wrong 4 noneFA 12/363

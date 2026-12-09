@@ -1,0 +1,1495 @@
+{"args":["can i get a beer"],"expect":["can","i","get","a","beer"]}
+{"args":["gimme 2 beers"],"expect":["give","me","2","beer"]}
+{"args":["two beers please"],"expect":["two","beer","please"]}
+{"args":["Another."],"expect":["another"]}
+{"args":["another one"],"expect":["another","one"]}
+{"args":["same again mate"],"expect":["same","again","mate"]}
+{"args":["beer"],"expect":["beer"]}
+{"args":["lemme get a cold one"],"expect":["let","me","get","a","cold","one"]}
+{"args":["cna i get a bear"],"expect":["cna","i","get","a","bear"]}
+{"args":["a pint of pyrosec and a slice for my friend"],"expect":["a","pint","of","pyrosec","and","a","slice","for","my","friend"]}
+{"args":["rough day at the docks, foreman docked my pay again. pour me a beer would ya"],"expect":["rough","day","at","the","dock","foreman","docked","my","pay","again","give","me","a","beer","would","you"]}
+{"args":["i dont want a beer"],"expect":["i","do","not","want","a","beer"]}
+{"args":["how much is a beer"],"expect":["how","much","is","a","beer"]}
+{"args":["whats on the menu"],"expect":["what","is","on","the","menu"]}
+{"args":["do you serve kessler lager"],"expect":["do","you","give","kessler","lager"]}
+{"args":["hiya"],"expect":["hello"]}
+{"args":["thx"],"expect":["thank"]}
+{"args":["cheers"],"expect":["thank"]}
+{"args":["you got any work for me"],"expect":["you","got","any","work","for","me"]}
+{"args":["i quit"],"expect":["i","quit"]}
+{"args":["whats the weather like up top"],"expect":["what","is","the","weather","like","up","top"]}
+{"args":["can you fix my wristpad"],"expect":["can","you","fix","my","wristpad"]}
+{"args":["i'll take it"],"expect":["i","will","take","it"]}
+{"args":["what do you have to drink"],"expect":["what","do","you","have","to","drink"]}
+{"args":["coffee and two pancakes please"],"expect":["coffee","and","two","pancake","please"]}
+{"args":["lemme get a chili burger no onions"],"expect":["let","me","get","a","chili","burger","no","onion"]}
+{"args":["im starving whats good here"],"expect":["i","am","starving","what","is","good","here"]}
+{"args":["id like the meatloaf dinner"],"expect":["i","would","like","the","meatloaf","dinner"]}
+{"args":["can i get a cofee"],"expect":["can","i","get","a","cofee"]}
+{"args":["one more coffee"],"expect":["one","more","coffee"]}
+{"args":["are you open"],"expect":["are","you","open"]}
+{"args":["gimme 2 coffees"],"expect":["give","me","2","coffee"]}
+{"args":["i dont want a coffee"],"expect":["i","do","not","want","a","coffee"]}
+{"args":["two coffees please"],"expect":["two","coffee","please"]}
+{"args":["you look like shit"],"expect":["you","look","like","shit"]}
+{"args":["i want to buy the hand tool kit"],"expect":["i","want","to","buy","the","hand","tool","kit"]}
+{"args":["i want to open an account"],"expect":["i","want","to","open","an","account"]}
+{"args":["can i take out a loan"],"expect":["can","i","take","out","a","loan"]}
+{"args":["whats my balance"],"expect":["what","is","my","balance"]}
+{"args":["i need to deposit 500 cats"],"expect":["i","need","to","deposit","500","cat"]}
+{"args":["how do i withdraw money"],"expect":["how","do","i","withdraw","money"]}
+{"args":["hello, good afternoon"],"expect":["hello","good","afternoon"]}
+{"args":["got any work"],"expect":["got","any","work"]}
+{"args":["who runs this bank"],"expect":["who","run","this","bank"]}
+{"args":["do you know anyone who can help me out"],"expect":["do","you","know","anyone","who","can","help","me","out"]}
+{"args":["got any work for me"],"expect":["got","any","work","for","me"]}
+{"args":["any gigs going"],"expect":["any","gig","going"]}
+{"args":["i dont want work, just looking around"],"expect":["i","do","not","want","work","just","looking","around"]}
+{"args":["need a job, anything, im broke"],"expect":["need","a","job","anything","i","am","broke"]}
+{"args":["yo whats good"],"expect":["hello","what","is","good"]}
+{"args":["can you vouch for me"],"expect":["can","you","vouch","for","me"]}
+{"args":["who do you know around here"],"expect":["who","do","you","know","around","here"]}
+{"args":["heard any rumours lately"],"expect":["heard","any","rumor","lately"]}
+{"args":["i got a job for you actually"],"expect":["i","got","a","job","for","you","actually"]}
+{"args":["wat u got 4 me"],"expect":["what","you","got","4","me"]}
+{"args":["what do you need"],"expect":["what","do","you","need"]}
+{"args":["hey how are you doing"],"expect":["hello","how","are","you","doing"]}
+{"args":["whats your name"],"expect":["what","is","your","name"]}
+{"args":["where can i buy a gun"],"expect":["where","can","i","buy","a","gun"]}
+{"args":["tell me about yourself"],"expect":["tell","me","about","yourself"]}
+{"args":["nice jacket"],"expect":["nice","jacket"]}
+{"args":["sorry, wrong person"],"expect":["sorry","wrong","person"]}
+{"args":["see ya later"],"expect":["see","you","later"]}
+{"args":["whats the quickest way to the maglev"],"expect":["what","is","the","quickest","way","to","the","maglev"]}
+{"args":["do you like flowers"],"expect":["do","you","like","flower"]}
+{"args":["what do you think of mat"],"expect":["what","do","you","think","of","mat"]}
+{"args":["who do you hang out with"],"expect":["who","do","you","hang","out","with"]}
+{"args":["a beer and a slice"],"expect":["a","beer","and","a","slice"]}
+{"args":["no more beer for me thanks"],"expect":["no","more","beer","for","me","thank"]}
+{"args":["you dont happen to have any work, do you"],"expect":["you","do","not","happen","to","have","any","work","do","you"]}
+{"args":["never mind the beer"],"expect":["never","mind","the","beer"]}
+{"args":["cancel that coffee"],"expect":["cancel","that","coffee"]}
+{"args":["pancaeks please"],"expect":["pancaek","please"]}
+{"args":["one chili burger and two cofees"],"expect":["one","chili","burger","and","two","cofee"]}
+{"args":["whats the price of a patty melt"],"expect":["what","is","the","price","of","a","patty","melt"]}
+{"args":["what do you sell"],"expect":["what","do","you","sell"]}
+{"args":["gimme a cold one fam"],"expect":["give","me","a","cold","one","fam"]}
+{"args":["nice bar you got here"],"expect":["nice","bar","you","got","here"]}
+{"args":["you are a fucking idiot"],"expect":["you","are","a","fucking","idiot"]}
+{"args":["two more"],"expect":["two","more"]}
+{"args":["same again"],"expect":["same","again"]}
+{"args":["got any gigs for me"],"expect":["got","any","gig","for","me"]}
+{"args":["any wrok going"],"expect":["any","wrok","going"]}
+{"args":["what's the latest gosip"],"expect":["what","is","the","latest","gosip"]}
+{"args":["Hello Phlox, could I please have a bottle of beer?"],"expect":["hello","phlox","could","i","please","have","a","bottle","of","beer"]}
+{"args":["i dont suppose you have any work"],"expect":["i","do","not","suppose","you","have","any","work"]}
+{"args":["I don't know anyone here"],"expect":["i","do","not","know","anyone","here"]}
+{"args":["i dont want a pancake"],"expect":["i","do","not","want","a","pancake"]}
+{"args":["how much is the patty melt"],"expect":["how","much","is","the","patty","melt"]}
+{"args":["Same again."],"expect":["same","again"]}
+{"args":["can i get a coffee"],"expect":["can","i","get","a","coffee"]}
+{"args":["Hi there."],"expect":["hello","there"]}
+{"args":["I'm here for the gig."],"expect":["i","am","here","for","the","gig"]}
+{"args":["I gave you my name."],"expect":["i","gave","you","my","name"]}
+{"args":["You got any other deliveries for me?"],"expect":["you","got","any","other","delivery","for","me"]}
+{"args":["You got any deliveries for me?"],"expect":["you","got","any","delivery","for","me"]}
+{"args":["Red, do you have any blueprints?"],"expect":["red","do","you","have","any","blueprint"]}
+{"args":["Who do you know?"],"expect":["who","do","you","know"]}
+{"args":["Can I do you any favors?"],"expect":["can","i","do","you","any","favor"]}
+{"args":["Hey, how's it going?"],"expect":["hello","how","is","it","going"]}
+{"args":["Got any work?"],"expect":["got","any","work"]}
+{"args":["Do you know santiago?"],"expect":["do","you","know","santiago"]}
+{"args":["Hey Ines! How're you doing today?"],"expect":["hello","ine","howre","you","doing","today"]}
+{"args":["That's good to hear. Just relaxing for the evening?"],"expect":["that","is","good","to","hear","just","relaxing","for","the","evening"]}
+{"args":["I'll leave you to it then my lovely!"],"expect":["i","will","leave","you","to","it","then","my","lovely"]}
+{"args":["Hey, Yul."],"expect":["hello","yul"]}
+{"args":["Any work today?"],"expect":["any","work","today"]}
+{"args":["Do you have any blueprints?"],"expect":["do","you","have","any","blueprint"]}
+{"args":["I was curious. Know a dealer?"],"expect":["i","was","curious","know","a","dealer"]}
+{"args":["Hello, how are you today?"],"expect":["hello","how","are","you","today"]}
+{"args":["Have any work?"],"expect":["have","any","work"]}
+{"args":["Know any blueprints?"],"expect":["know","any","blueprint"]}
+{"args":["Hey, got any work?"],"expect":["hello","got","any","work"]}
+{"args":["Hey, here for a pickup!"],"expect":["hello","here","for","a","pickup"]}
+{"args":["You got any deliveries?"],"expect":["you","got","any","delivery"]}
+{"args":["I'm looking for work, yeah."],"expect":["i","am","looking","for","work","yes"]}
+{"args":["I'd like to get to know you."],"expect":["i","would","like","to","get","to","know","you"]}
+{"args":["Hello Hale, I hope you are doing well."],"expect":["hello","hale","i","hope","you","are","doing","well"]}
+{"args":["How's it going?"],"expect":["how","is","it","going"]}
+{"args":["You got any work?"],"expect":["you","got","any","work"]}
+{"args":["Hi, I'm Teabag."],"expect":["hello","i","am","teabag"]}
+{"args":["Any work?"],"expect":["any","work"]}
+{"args":["Got any work for me?"],"expect":["got","any","work","for","me"]}
+{"args":["Nice to meet you Finlay"],"expect":["nice","to","meet","you","finlay"]}
+{"args":["Hello, how are you?"],"expect":["hello","how","are","you"]}
+{"args":["You got any work for me?"],"expect":["you","got","any","work","for","me"]}
+{"args":["Got a job for me?"],"expect":["got","a","job","for","me"]}
+{"args":["What do you like?"],"expect":["what","do","you","like"]}
+{"args":["What kind of gifts do you like?"],"expect":["what","kind","of","gift","do","you","like"]}
+{"args":["What would you like?"],"expect":["what","would","you","like"]}
+{"args":["Where do you hang out?"],"expect":["where","do","you","hang","out"]}
+{"args":["What kind of food do you like?"],"expect":["what","kind","of","food","do","you","like"]}
+{"args":["can you vouch for me?"],"expect":["can","you","vouch","for","me"]}
+{"args":["got work?"],"expect":["got","work"]}
+{"args":["bye"],"expect":["bye"]}
+{"args":["hello"],"expect":["hello"]}
+{"args":["do you have work"],"expect":["do","you","have","work"]}
+{"args":["what do you like"],"expect":["what","do","you","like"]}
+{"args":["You have any work?"],"expect":["you","have","any","work"]}
+{"args":["Can you introduce me to someone?"],"expect":["can","you","introduce","me","to","someone"]}
+{"args":["So do you know when the Library opens?"],"expect":["so","do","you","know","when","the","library","open"]}
+{"args":["What do you have for sale?"],"expect":["what","do","you","have","for","sale"]}
+{"args":["whats oyur name"],"expect":["what","is","oyur","name"]}
+{"args":["Hey, got any jobs?"],"expect":["hello","got","any","job"]}
+{"args":["Hey"],"expect":["hello"]}
+{"args":["Do you have any work?"],"expect":["do","you","have","any","work"]}
+{"args":["Can you introduce me to someone else?"],"expect":["can","you","introduce","me","to","someone","else"]}
+{"args":["All good. Thanks."],"expect":["all","good","thank"]}
+{"args":["I'm here for the gig. I'll get started."],"expect":["i","am","here","for","the","gig","i","will","get","started"]}
+{"args":["Hi, I'm Teabag. Here for the gig."],"expect":["hello","i","am","teabag","here","for","the","gig"]}
+{"args":["Thanks. I'll get to it."],"expect":["thank","i","will","get","to","it"]}
+{"args":["Hi."],"expect":["hello"]}
+{"args":["Need a favor?"],"expect":["need","a","favor"]}
+{"args":["Can you introduce me to anyone?"],"expect":["can","you","introduce","me","to","anyone"]}
+{"args":["so how's it going?"],"expect":["so","how","is","it","going"]}
+{"args":["Lemme know if you have other work, yeah?"],"expect":["let","me","know","if","you","have","other","work","yes"]}
+{"args":["Well yeah"],"expect":["well","yes"]}
+{"args":["I need a bottle of beer."],"expect":["i","need","a","bottle","of","beer"]}
+{"args":["Another bottle of beer please."],"expect":["another","bottle","of","beer","please"]}
+{"args":["Get me a bottle of beer, yeah?"],"expect":["get","me","a","bottle","of","beer","yes"]}
+{"args":["Yes, please"],"expect":["yes","please"]}
+{"args":["Hey, here to work!"],"expect":["hello","here","to","work"]}
+{"args":["Sorry, sorry. Can I start working now?"],"expect":["sorry","sorry","can","i","start","working","now"]}
+{"args":["Do I have a job here?"],"expect":["do","i","have","a","job","here"]}
+{"args":["Not my thing, no, thanks."],"expect":["not","my","thing","no","thank"]}
+{"args":["Hi, Roy. Here for the gig."],"expect":["hello","roy","here","for","the","gig"]}
+{"args":["Artem, have any work?"],"expect":["artem","have","any","work"]}
+{"args":["hey, Can't do the job."],"expect":["hello","can","not","do","the","job"]}
+{"args":["I can't finish the gig man. Door's locked."],"expect":["i","can","not","finish","the","gig","man","door","locked"]}
+{"args":["Got any work for me, Ava?"],"expect":["got","any","work","for","me","ava"]}
+{"args":["Hey, here for a pickup"],"expect":["hello","here","for","a","pickup"]}
+{"args":["How are you doing?"],"expect":["how","are","you","doing"]}
+{"args":["Anyone you can introduce me to?"],"expect":["anyone","you","can","introduce","me","to"]}
+{"args":["Here for the deivery."],"expect":["here","for","the","deivery"]}
+{"args":["What hair colours are available?"],"expect":["what","hair","color","are","available"]}
+{"args":["What do you do?"],"expect":["what","do","you","do"]}
+{"args":["Hey. Can you help me?"],"expect":["hello","can","you","help","me"]}
+{"args":["Can I see the menu?"],"expect":["can","i","see","the","menu"]}
+{"args":["Are you the doctor?"],"expect":["are","you","the","doctor"]}
+{"args":["Friend, who do you know?"],"expect":["friend","who","do","you","know"]}
+{"args":["Here for the package."],"expect":["here","for","the","package"]}
+{"args":["Don't mention it."],"expect":["do","not","mention","it"]}
+{"args":["Hey, got any other work?"],"expect":["hello","got","any","other","work"]}
+{"args":["I'm here for the parcel."],"expect":["i","am","here","for","the","parcel"]}
+{"args":["Any work"],"expect":["any","work"]}
+{"args":["Here for the job!"],"expect":["here","for","the","job"]}
+{"args":["Got a package?"],"expect":["got","a","package"]}
+{"args":["Any work...?"],"expect":["any","work"]}
+{"args":["I have a delivery."],"expect":["i","have","a","delivery"]}
+{"args":["I have a pickup."],"expect":["i","have","a","pickup"]}
+{"args":["A pickup."],"expect":["a","pickup"]}
+{"args":["Here for the delivery."],"expect":["here","for","the","delivery"]}
+{"args":["Can you introduce me to anyone else?"],"expect":["can","you","introduce","me","to","anyone","else"]}
+{"args":["Got any work, Ava?"],"expect":["got","any","work","ava"]}
+{"args":["Hi. Got any work?"],"expect":["hello","got","any","work"]}
+{"args":["Hey. Can you introduce me to anyone?"],"expect":["hello","can","you","introduce","me","to","anyone"]}
+{"args":["Yeah, sure."],"expect":["yes","sure"]}
+{"args":["Hey. You got any work?"],"expect":["hello","you","got","any","work"]}
+{"args":["Hey."],"expect":["hello"]}
+{"args":["Got a job?"],"expect":["got","a","job"]}
+{"args":["Wanna be my spacebook friend?"],"expect":["want","to","be","my","spacebook","friend"]}
+{"args":["Oh, shit. Hey."],"expect":["oh","shit","hello"]}
+{"args":["I could get you a gift, y'know."],"expect":["i","could","get","you","a","gift","yknow"]}
+{"args":["C'mon. What sort of stuff do you like?"],"expect":["cmon","what","sort","of","stuff","do","you","like"]}
+{"args":["What do you like? C'mon. Pleeaase?"],"expect":["what","do","you","like","cmon","pleeaase"]}
+{"args":["What kind of things do you like?"],"expect":["what","kind","of","thing","do","you","like"]}
+{"args":["Do YOU have work?"],"expect":["do","you","have","work"]}
+{"args":["Here to collect, Red."],"expect":["here","to","collect","red"]}
+{"args":["Hi, uh. Bottle of Pyrosec, please."],"expect":["hello","uh","bottle","of","pyrosec","please"]}
+{"args":["I'm Vesper, and you are?"],"expect":["i","am","vesper","and","you","are"]}
+{"args":["whats ur name"],"expect":["what","is","your","name"]}
+{"args":["What do you sell?"],"expect":["what","do","you","sell"]}
+{"args":["Who are you?"],"expect":["who","are","you"]}
+{"args":["Where do you work?"],"expect":["where","do","you","work"]}
+{"args":["What colors do you have?"],"expect":["what","color","do","you","have"]}
+{"args":["What color do you sell?"],"expect":["what","color","do","you","sell"]}
+{"args":["Hey Callus what's up. How's your day?"],"expect":["hello","callus","what","is","up","how","is","your","day"]}
+{"args":["What color can I get?"],"expect":["what","color","can","i","get"]}
+{"args":["What colors?"],"expect":["what","color"]}
+{"args":["What dyes do you offer?"],"expect":["what","dye","do","you","offer"]}
+{"args":["Dye my hair"],"expect":["dye","my","hair"]}
+{"args":["what's on the menu?"],"expect":["what","is","on","the","menu"]}
+{"args":["would you buy my coffee?"],"expect":["would","you","buy","my","coffee"]}
+{"args":["Can I get a soda?"],"expect":["can","i","get","a","soda"]}
+{"args":["What's your name?"],"expect":["what","is","your","name"]}
+{"args":["Can I get blueprints?"],"expect":["can","i","get","blueprint"]}
+{"args":["Can I get a blueprint?"],"expect":["can","i","get","a","blueprint"]}
+{"args":["Got any work for meeee?"],"expect":["got","any","work","for","meeee"]}
+{"args":["Hey Juli! Got any work for me?"],"expect":["hello","juli","got","any","work","for","me"]}
+{"args":["I'm here for the package."],"expect":["i","am","here","for","the","package"]}
+{"args":["Do you have any coffee?"],"expect":["do","you","have","any","coffee"]}
+{"args":["any jobs going?"],"expect":["any","job","going"]}
+{"args":["Got any work going?"],"expect":["got","any","work","going"]}
+{"args":["Anything else?"],"expect":["anything","else"]}
+{"args":["Got any other work?"],"expect":["got","any","other","work"]}
+{"args":["Got any work for me, bossman?"],"expect":["got","any","work","for","me","bossman"]}
+{"args":["I'm only familiar with them, and have only been vouched for."],"expect":["i","am","only","familiar","with","them","and","have","only","been","vouched","for"]}
+{"args":["Hey Cal! Would you be interested in buying?"],"expect":["hello","cal","would","you","be","interested","in","buying"]}
+{"args":["Done the work."],"expect":["done","the","work"]}
+{"args":["Job's complete."],"expect":["job","complete"]}
+{"args":["Rat's nest is exterminated?"],"expect":["rat","nest","is","exterminated"]}
+{"args":["No thanks Cal sorry"],"expect":["no","thank","cal","sorry"]}
+{"args":["hi"],"expect":["hello"]}
+{"args":["You old dog. Running around! you knew I had more stuff for you."],"expect":["you","old","dog","running","around","you","knew","i","had","more","stuff","for","you"]}
+{"args":["You've got a deal...good luck hauling this to market!"],"expect":["you","have","got","a","deal","good","luck","hauling","this","to","market"]}
+{"args":["What kind of drink do you like?"],"expect":["what","kind","of","drink","do","you","like"]}
+{"args":["Don't you want any gift?"],"expect":["do","not","you","want","any","gift"]}
+{"args":["Cal! Can you vouch for me?"],"expect":["cal","can","you","vouch","for","me"]}
+{"args":["No problem!"],"expect":["no","problem"]}
+{"args":["Who are you, my friend?"],"expect":["who","are","you","my","friend"]}
+{"args":["Are you Ruskin, pal?"],"expect":["are","you","ruskin","pal"]}
+{"args":["Could you tell me your name now?"],"expect":["could","you","tell","me","your","name","now"]}
+{"args":["Buddy, I'm asking nicely."],"expect":["buddy","i","am","asking","nicely"]}
+{"args":["There, I cleared some of your stock. Want to tell me your name now?"],"expect":["there","i","cleared","some","of","your","stock","want","to","tell","me","your","name","now"]}
+{"args":["Yo."],"expect":["hello"]}
+{"args":["Sure."],"expect":["sure"]}
+{"args":["Food's the only reason to come here."],"expect":["food","the","only","reason","to","come","here"]}
+{"args":["What's your name, pal?"],"expect":["what","is","your","name","pal"]}
+{"args":["Can you introduce me to anyone, friend?"],"expect":["can","you","introduce","me","to","anyone","friend"]}
+{"args":["And what's your name?"],"expect":["and","what","is","your","name"]}
+{"args":["Heard any gossip?"],"expect":["heard","any","rumor"]}
+{"args":["Yeah that happens a lot."],"expect":["yes","that","happen","a","lot"]}
+{"args":["You need me to do any work?"],"expect":["you","need","me","to","do","any","work"]}
+{"args":["I'll give it a shot."],"expect":["i","will","give","it","a","shot"]}
+{"args":["Bold of me but uh, it's been a while."],"expect":["bold","of","me","but","uh","it","is","been","a","while"]}
+{"args":["Stressed out?"],"expect":["stressed","out"]}
+{"args":["Hey! Got any work?"],"expect":["hello","got","any","work"]}
+{"args":["Hey! I'm Ty, what's your name?"],"expect":["hello","i","am","thank","you","what","is","your","name"]}
+{"args":["Hey! I'm Ty, who are you?"],"expect":["hello","i","am","thank","you","who","are","you"]}
+{"args":["Hey Phlox, got any work?"],"expect":["hello","phlox","got","any","work"]}
+{"args":["Sure, just let me know."],"expect":["sure","just","let","me","know"]}
+{"args":["Hey, I'm Ty, who are you?"],"expect":["hello","i","am","thank","you","who","are","you"]}
+{"args":["I'm more suited to some things than others, I reckon."],"expect":["i","am","more","suited","to","some","thing","than","other","i","reckon"]}
+{"args":["Hey, I'm Ty, what's your name?"],"expect":["hello","i","am","thank","you","what","is","your","name"]}
+{"args":["Hey, how's it going>?"],"expect":["hello","how","is","it","going"]}
+{"args":["Hey, work's done."],"expect":["hello","work","done"]}
+{"args":["i want to buy a <item>"],"expect":["i","want","to","buy","a","xslotx"]}
+{"args":["how much for the bottle of beer"],"expect":["how","much","for","the","bottle","of","beer"]}
+{"args":["i want a <item>"],"expect":["i","want","a","xslotx"]}
+{"args":["i will have the datachip"],"expect":["i","will","have","the","datachip"]}
+{"args":["i would like the <item>"],"expect":["i","would","like","the","xslotx"]}
+{"args":["two stimpack"],"expect":["two","stimpack"]}
+{"args":["that was impressive"],"expect":["that","was","impressive"]}
+{"args":["who are your contacts"],"expect":["who","are","your","contact"]}
+{"args":["is there anyone you avoid"],"expect":["is","there","anyone","you","avoid"]}
+{"args":["see you around"],"expect":["see","you","around"]}
+{"args":["night"],"expect":["night"]}
+{"args":["what would you like as a gift"],"expect":["what","would","you","like","as","a","gift"]}
+{"args":["I have come to pick up the package"],"expect":["i","have","come","to","pick","up","the","package"]}
+{"args":["parcel please"],"expect":["parcel","please"]}
+{"args":["here to pick up the package"],"expect":["here","to","pick","up","the","package"]}
+{"args":["greetings"],"expect":["hello"]}
+{"args":["morning"],"expect":["morning"]}
+{"args":["who am i speaking to"],"expect":["who","am","i","speaking","to"]}
+{"args":["who might you be"],"expect":["who","might","you","be"]}
+{"args":["can you introduce yourself"],"expect":["can","you","introduce","yourself"]}
+{"args":["fuck off"],"expect":["fuck","off"]}
+{"args":["north"],"expect":["north"]}
+{"args":["what is your honest opinion of them"],"expect":["what","is","your","honest","opinion","of","them"]}
+{"args":["where should i look for you"],"expect":["where","should","i","look","for","you"]}
+{"args":["what is the latest gossip"],"expect":["what","is","the","latest","rumor"]}
+{"args":["where do you live"],"expect":["where","do","you","live"]}
+{"args":["will you take this jacket"],"expect":["will","you","take","this","jacket"]}
+{"args":["thanks for the help"],"expect":["thank","for","the","help"]}
+{"args":["introduce me to a fixer"],"expect":["introduce","me","to","a","fixer"]}
+{"args":["how goes it"],"expect":["how","goe","it"]}
+{"args":["got a gig for me"],"expect":["got","a","gig","for","me"]}
+{"args":["looking for a gig"],"expect":["looking","for","a","gig"]}
+{"args":["i did not mean that"],"expect":["i","did","not","mean","that"]}
+{"args":["give me a <drink>"],"expect":["give","me","a","xslotx"]}
+{"args":["can i get a bottle of beer"],"expect":["can","i","get","a","bottle","of","beer"]}
+{"args":["let me have a <item>"],"expect":["let","me","have","a","xslotx"]}
+{"args":["a datachip please"],"expect":["a","datachip","please"]}
+{"args":["i fancy a <item>"],"expect":["i","fancy","a","xslotx"]}
+{"args":["you seem decent"],"expect":["you","seem","decent"]}
+{"args":["tell me who you know"],"expect":["tell","me","who","you","know"]}
+{"args":["i am off"],"expect":["i","am","off"]}
+{"args":["will you take this bottle of beer"],"expect":["will","you","take","this","bottle","of","beer"]}
+{"args":["how much will you pay for this pistol"],"expect":["how","much","will","you","pay","for","this","pistol"]}
+{"args":["good evening"],"expect":["good","evening"]}
+{"args":["evening"],"expect":["evening"]}
+{"args":["who am i talking to"],"expect":["who","am","i","talking","to"]}
+{"args":["what do i call you"],"expect":["what","do","i","call","you"]}
+{"args":["introduce yourself"],"expect":["introduce","yourself"]}
+{"args":["piss off"],"expect":["piss","off"]}
+{"args":["command"],"expect":["command"]}
+{"args":["thanks"],"expect":["thank"]}
+{"args":["thank"],"expect":["thank"]}
+{"args":["how are you doing"],"expect":["how","are","you","doing"]}
+{"args":["im looking for work"],"expect":["i","am","looking","for","work"]}
+{"args":["need a musician"],"expect":["need","a","musician"]}
+{"args":["any courier work"],"expect":["any","courier","work"]}
+{"args":["how much for the pistol"],"expect":["how","much","for","the","pistol"]}
+{"args":["i will have the medkit"],"expect":["i","will","have","the","medkit"]}
+{"args":["two rusty bolts"],"expect":["two","rusty","bolt"]}
+{"args":["I am here to collect a parcel for delivery"],"expect":["i","am","here","to","collect","a","parcel","for","delivery"]}
+{"args":["I am here for the package"],"expect":["i","am","here","for","the","package"]}
+{"args":["hello there"],"expect":["hello","there"]}
+{"args":["what is up"],"expect":["what","is","up"]}
+{"args":["tell me your name"],"expect":["tell","me","your","name"]}
+{"args":["tell me who you are"],"expect":["tell","me","who","you","are"]}
+{"args":["who are you anyway"],"expect":["who","are","you","anyway"]}
+{"args":["shut up"],"expect":["shut","up"]}
+{"args":["random chatter"],"expect":["random","chatter"]}
+{"args":["what is the word on the street"],"expect":["what","is","the","word","on","the","street"]}
+{"args":["how much for the rusty bolts"],"expect":["how","much","for","the","rusty","bolt"]}
+{"args":["i will have the knife"],"expect":["i","will","have","the","knife"]}
+{"args":["two jacket"],"expect":["two","jacket"]}
+{"args":["i want to sell my <item>"],"expect":["i","want","to","sell","my","xslotx"]}
+{"args":["much appreciated"],"expect":["much","thank"]}
+{"args":["is there anyone i should know"],"expect":["is","there","anyone","i","should","know"]}
+{"args":["how is your day"],"expect":["how","is","your","day"]}
+{"args":["got a job for me"],"expect":["got","a","job","for","me"]}
+{"args":["i am looking for a job"],"expect":["i","am","looking","for","a","job"]}
+{"args":["my apologies"],"expect":["my","sorry"]}
+{"args":["ill take the jacket"],"expect":["i","will","take","the","jacket"]}
+{"args":["get me a <item>"],"expect":["get","me","a","xslotx"]}
+{"args":["i will have the bottle of beer"],"expect":["i","will","have","the","bottle","of","beer"]}
+{"args":["two datachip"],"expect":["two","datachip"]}
+{"args":["i want my hair dyed"],"expect":["i","want","my","hair","dyed"]}
+{"args":["good night"],"expect":["good","night"]}
+{"args":["what kind of gifts do you like"],"expect":["what","kind","of","gift","do","you","like"]}
+{"args":["what would make you happy"],"expect":["what","would","make","you","happy"]}
+{"args":["howdy"],"expect":["hello"]}
+{"args":["cut my hair"],"expect":["cut","my","hair"]}
+{"args":["who are you"],"expect":["who","are","you"]}
+{"args":["what is your name"],"expect":["what","is","your","name"]}
+{"args":["your name"],"expect":["your","name"]}
+{"args":["you are useless"],"expect":["you","are","useless"]}
+{"args":["fuck you"],"expect":["fuck","you"]}
+{"args":["look around"],"expect":["look","around"]}
+{"args":["thank you"],"expect":["thank","you"]}
+{"args":["thank you kindly"],"expect":["thank","you","kindly"]}
+{"args":["how is it going"],"expect":["how","is","it","going"]}
+{"args":["are you hiring"],"expect":["are","you","hiring"]}
+{"args":["i need a job"],"expect":["i","need","a","job"]}
+{"args":["sorry"],"expect":["sorry"]}
+{"args":["i want to buy a rusty bolts"],"expect":["i","want","to","buy","a","rusty","bolt"]}
+{"args":["one <drink> please"],"expect":["one","xslotx","please"]}
+{"args":["i want a knife"],"expect":["i","want","a","knife"]}
+{"args":["let me get a <item>"],"expect":["let","me","get","a","xslotx"]}
+{"args":["i would like the jacket"],"expect":["i","would","like","the","jacket"]}
+{"args":["make it a <item>"],"expect":["make","it","a","xslotx"]}
+{"args":["you do good work"],"expect":["you","do","good","work"]}
+{"args":["who's in your circle"],"expect":["who","is","in","your","circle"]}
+{"args":["who has wronged you"],"expect":["who","has","wronged","you"]}
+{"args":["catch you later"],"expect":["catch","you","later"]}
+{"args":["who do you trust"],"expect":["who","do","you","trust"]}
+{"args":["who do you hang with"],"expect":["who","do","you","hang","with"]}
+{"args":["what should i get you"],"expect":["what","should","i","get","you"]}
+{"args":["i'll do it"],"expect":["i","will","do","it"]}
+{"args":["can i order a omakase"],"expect":["can","i","order","a","omakase"]}
+{"args":["i will have a <item>"],"expect":["i","will","have","a","xslotx"]}
+{"args":["give me a cup of junmai sake"],"expect":["give","me","a","cup","of","junmai","sake"]}
+{"args":["i will take a <item>"],"expect":["i","will","take","a","xslotx"]}
+{"args":["i need a junmai"],"expect":["i","need","a","junmai"]}
+{"args":["who do you know"],"expect":["who","do","you","know"]}
+{"args":["goodbye"],"expect":["bye"]}
+{"args":["see you"],"expect":["see","you"]}
+{"args":["I am here to collect the delivery"],"expect":["i","am","here","to","collect","the","delivery"]}
+{"args":["can I get the package"],"expect":["can","i","get","the","package"]}
+{"args":["i have a pickup"],"expect":["i","have","a","pickup"]}
+{"args":["what is good here"],"expect":["what","is","good","here"]}
+{"args":["i am thirsty"],"expect":["i","am","thirsty"]}
+{"args":["how much does it cost"],"expect":["how","much","does","it","cost"]}
+{"args":["how much for the sea bream"],"expect":["how","much","for","the","sea","bream"]}
+{"args":["i will have the dessert"],"expect":["i","will","have","the","dessert"]}
+{"args":["two plate of hand-cut tagliatelle"],"expect":["two","plate","of","hand","cut","tagliatelle"]}
+{"args":["what is on the menu"],"expect":["what","is","on","the","menu"]}
+{"args":["show me the menu"],"expect":["show","me","the","menu"]}
+{"args":["what is there to eat"],"expect":["what","is","there","to","eat"]}
+{"args":["how much is the <item>"],"expect":["how","much","is","the","xslotx"]}
+{"args":["how much"],"expect":["how","much"]}
+{"args":["ill take the datachip"],"expect":["i","will","take","the","datachip"]}
+{"args":["can i get a stimpack"],"expect":["can","i","get","a","stimpack"]}
+{"args":["a pistol please"],"expect":["a","pistol","please"]}
+{"args":["will you take this stimpack"],"expect":["will","you","take","this","stimpack"]}
+{"args":["how much will you pay for this rusty bolts"],"expect":["how","much","will","you","pay","for","this","rusty","bolt"]}
+{"args":["what have people been saying lately"],"expect":["what","have","people","been","saying","lately"]}
+{"args":["what is your deal"],"expect":["what","is","your","deal"]}
+{"args":["can i order a rusty bolts"],"expect":["can","i","order","a","rusty","bolt"]}
+{"args":["give me a knife"],"expect":["give","me","a","knife"]}
+{"args":["i need a jacket"],"expect":["i","need","a","jacket"]}
+{"args":["here for the delivery"],"expect":["here","for","the","delivery"]}
+{"args":["good morning"],"expect":["good","morning"]}
+{"args":["afternoon"],"expect":["afternoon"]}
+{"args":["who r u"],"expect":["who","are","you"]}
+{"args":["what should i call you"],"expect":["what","should","i","call","you"]}
+{"args":["please tell me who you are"],"expect":["please","tell","me","who","you","are"]}
+{"args":["you are a waste of time"],"expect":["you","are","a","waste","of","time"]}
+{"args":["emote"],"expect":["emote"]}
+{"args":["ill take the spirit"],"expect":["i","will","take","the","spirit"]}
+{"args":["can i get a port"],"expect":["can","i","get","a","port"]}
+{"args":["a water please"],"expect":["a","water","please"]}
+{"args":["what is your favourite food"],"expect":["what","is","your","favorite","food"]}
+{"args":["what is your favourite thing"],"expect":["what","is","your","favorite","thing"]}
+{"args":["I am collecting the parcel you have ready"],"expect":["i","am","collecting","the","parcel","you","have","ready"]}
+{"args":["what are you selling"],"expect":["what","are","you","selling"]}
+{"args":["just kidding"],"expect":["just","kidding"]}
+{"args":["how much for a black tea"],"expect":["how","much","for","a","black","tea"]}
+{"args":["how much are they"],"expect":["how","much","are","they"]}
+{"args":["can i order a beth's big chili burger"],"expect":["can","i","order","a","beth","big","chili","burger"]}
+{"args":["give me a system"],"expect":["give","me","a","system"]}
+{"args":["i need a meatloaf dinner"],"expect":["i","need","a","meatloaf","dinner"]}
+{"args":["loan me some tools for work"],"expect":["loan","me","some","tool","for","work"]}
+{"args":["i've come for my paycheck"],"expect":["i","have","come","for","my","pay"]}
+{"args":["time to get paid"],"expect":["time","to","get","paid"]}
+{"args":["it's payday"],"expect":["it","is","payday"]}
+{"args":["consider this my notice"],"expect":["consider","this","my","notice"]}
+{"args":["i'm here to start"],"expect":["i","am","here","to","start"]}
+{"args":["i'm here for my first day"],"expect":["i","am","here","for","my","first","day"]}
+{"args":["how am i doing at work"],"expect":["how","am","i","doing","at","work"]}
+{"args":["how am i doing"],"expect":["how","am","i","doing"]}
+{"args":["what have you got"],"expect":["what","have","you","got"]}
+{"args":["what do you recommend"],"expect":["what","do","you","recommend"]}
+{"args":["how much for a <item>"],"expect":["how","much","for","a","xslotx"]}
+{"args":["what do you charge for fatigue system v2"],"expect":["what","do","you","charge","for","fatigue","system","v2"]}
+{"args":["is there any talk going around here"],"expect":["is","there","any","talk","going","around","here"]}
+{"args":["tell me a bit about your life"],"expect":["tell","me","a","bit","about","your","life"]}
+{"args":["cheers for that"],"expect":["thank","for","that"]}
+{"args":["can you introduce me to a johnson"],"expect":["can","you","introduce","me","to","a","johnson"]}
+{"args":["you all right"],"expect":["you","all","right"]}
+{"args":["any work going"],"expect":["any","work","going"]}
+{"args":["any jobs going"],"expect":["any","job","going"]}
+{"args":["forgive me"],"expect":["forgive","me"]}
+{"args":["serve me a neon martini"],"expect":["give","me","a","neon","martini"]}
+{"args":["can i order a <item>"],"expect":["can","i","order","a","xslotx"]}
+{"args":["flute please"],"expect":["flute","please"]}
+{"args":["give me a <item>"],"expect":["give","me","a","xslotx"]}
+{"args":["pour me a old fashioned"],"expect":["give","me","a","old","fashioned"]}
+{"args":["i need a <item>"],"expect":["i","need","a","xslotx"]}
+{"args":["you have been kind"],"expect":["you","have","been","kind"]}
+{"args":["got any contacts"],"expect":["got","any","contact"]}
+{"args":["take care now"],"expect":["take","care","now"]}
+{"args":["what can i get here"],"expect":["what","can","i","get","here"]}
+{"args":["i am hungry"],"expect":["i","am","hungry"]}
+{"args":["what does the bottle cost"],"expect":["what","does","the","bottle","cost"]}
+{"args":["any news going around"],"expect":["any","news","going","around"]}
+{"args":["tell me something about yourself"],"expect":["tell","me","something","about","yourself"]}
+{"args":["what should i know about you"],"expect":["what","should","i","know","about","you"]}
+{"args":["ta for that"],"expect":["thank","for","that"]}
+{"args":["how are you"],"expect":["how","are","you"]}
+{"args":["do you have any gigs"],"expect":["do","you","have","any","gig"]}
+{"args":["got any deliveries"],"expect":["got","any","delivery"]}
+{"args":["no offence meant"],"expect":["no","offense","meant"]}
+{"args":["how much for the <item>"],"expect":["how","much","for","the","xslotx"]}
+{"args":["i would love a rusty bolts"],"expect":["i","would","love","a","rusty","bolt"]}
+{"args":["i will have the <item>"],"expect":["i","will","have","the","xslotx"]}
+{"args":["i would like a knife"],"expect":["i","would","like","a","knife"]}
+{"args":["two <item>"],"expect":["two","xslotx"]}
+{"args":["you are good at this"],"expect":["you","are","good","at","this"]}
+{"args":["do you know anybody"],"expect":["do","you","know","anybody"]}
+{"args":["who do you hate"],"expect":["who","do","you","hate"]}
+{"args":["see you later"],"expect":["see","you","later"]}
+{"args":["laters"],"expect":["later"]}
+{"args":["who do you spend time with"],"expect":["who","do","you","spend","time","with"]}
+{"args":["what's your favorite food"],"expect":["what","is","your","favorite","food"]}
+{"args":["I am here for the parcel"],"expect":["i","am","here","for","the","parcel"]}
+{"args":["package please"],"expect":["package","please"]}
+{"args":["here for the parcel"],"expect":["here","for","the","parcel"]}
+{"args":["borrow a tool kit for work"],"expect":["borrow","a","tool","kit","for","work"]}
+{"args":["pay me for the week"],"expect":["pay","me","for","the","week"]}
+{"args":["can i get my paycheck"],"expect":["can","i","get","my","pay"]}
+{"args":["is it payday"],"expect":["is","it","payday"]}
+{"args":["i'm handing in my notice"],"expect":["i","am","handing","in","my","notice"]}
+{"args":["i'm done, i quit"],"expect":["i","am","done","i","quit"]}
+{"args":["i start today"],"expect":["i","start","today"]}
+{"args":["do i have a job here"],"expect":["do","i","have","a","job","here"]}
+{"args":["am i close to a promotion"],"expect":["am","i","close","to","a","promotion"]}
+{"args":["how do you feel about them"],"expect":["how","do","you","feel","about","them"]}
+{"args":["where do you like to hang out"],"expect":["where","do","you","like","to","hang","out"]}
+{"args":["have you heard anything interesting"],"expect":["have","you","heard","anything","interesting"]}
+{"args":["got any juicy gossip for me"],"expect":["got","any","juicy","rumor","for","me"]}
+{"args":["give me your life story"],"expect":["give","me","your","life","story"]}
+{"args":["i want to buy a stimpack"],"expect":["i","want","to","buy","a","stimpack"]}
+{"args":["i want a pistol"],"expect":["i","want","a","pistol"]}
+{"args":["i would like the medkit"],"expect":["i","would","like","the","medkit"]}
+{"args":["will you take this"],"expect":["will","you","take","this"]}
+{"args":["what will you give me for this knife"],"expect":["what","will","you","give","me","for","this","knife"]}
+{"args":["what do you like to eat"],"expect":["what","do","you","like","to","eat"]}
+{"args":["I believe you have something for me to pick up"],"expect":["i","believe","you","have","something","for","me","to","pick","up"]}
+{"args":["heard any rumors"],"expect":["heard","any","rumor"]}
+{"args":["where do you work"],"expect":["where","do","you","work"]}
+{"args":["sell this <item>"],"expect":["sell","this","xslotx"]}
+{"args":["you have been a help"],"expect":["you","have","been","a","help"]}
+{"args":["introduce me to a johnson"],"expect":["introduce","me","to","a","johnson"]}
+{"args":["do you have any work"],"expect":["do","you","have","any","work"]}
+{"args":["any deliveries for me"],"expect":["any","delivery","for","me"]}
+{"args":["that was my fault"],"expect":["that","was","my","fault"]}
+{"args":["give me a vodka"],"expect":["give","me","a","vodka"]}
+{"args":["i would love a <item>"],"expect":["i","would","love","a","xslotx"]}
+{"args":["i will have a jacket"],"expect":["i","will","have","a","jacket"]}
+{"args":["i would like a <item>"],"expect":["i","would","like","a","xslotx"]}
+{"args":["i will take a bottle of beer"],"expect":["i","will","take","a","bottle","of","beer"]}
+{"args":["nice work"],"expect":["nice","work"]}
+{"args":["do you know anyone"],"expect":["do","you","know","anyone"]}
+{"args":["later"],"expect":["later"]}
+{"args":["I signed up for your delivery job"],"expect":["i","signed","up","for","your","delivery","job"]}
+{"args":["a pickup"],"expect":["a","pickup"]}
+{"args":["got a name"],"expect":["got","a","name"]}
+{"args":["leave me alone"],"expect":["leave","me","alone"]}
+{"args":["get lost"],"expect":["get","lost"]}
+{"args":["could i borrow the work kit"],"expect":["could","i","borrow","the","work","kit"]}
+{"args":["where's my pay"],"expect":["where","is","my","pay"]}
+{"args":["i'd like my wages"],"expect":["i","would","like","my","pay"]}
+{"args":["my wages please"],"expect":["my","pay","please"]}
+{"args":["i'm walking off the job"],"expect":["i","am","walking","off","the","job"]}
+{"args":["i'm reporting for work"],"expect":["i","am","reporting","for","work"]}
+{"args":["i'm here for the job"],"expect":["i","am","here","for","the","job"]}
+{"args":["how's my work been"],"expect":["how","is","my","work","been"]}
+{"args":["how's my performance"],"expect":["how","is","my","performance"]}
+{"args":["will you take this knife"],"expect":["will","you","take","this","knife"]}
+{"args":["can i order a jacket"],"expect":["can","i","order","a","jacket"]}
+{"args":["give me a bottle of beer"],"expect":["give","me","a","bottle","of","beer"]}
+{"args":["i need a datachip"],"expect":["i","need","a","datachip"]}
+{"args":["who do you not like"],"expect":["who","do","you","not","like"]}
+{"args":["would you buy my pistol"],"expect":["would","you","buy","my","pistol"]}
+{"args":["who can you count on"],"expect":["who","can","you","count","on"]}
+{"args":["who are you friends with"],"expect":["who","are","you","friend","with"]}
+{"args":["what is your favourite drink"],"expect":["what","is","your","favorite","drink"]}
+{"args":["I am the courier here for the pickup"],"expect":["i","am","the","courier","here","for","the","pickup"]}
+{"args":["can i order a bottle of beer"],"expect":["can","i","order","a","bottle","of","beer"]}
+{"args":["give me a datachip"],"expect":["give","me","a","datachip"]}
+{"args":["i need a stimpack"],"expect":["i","need","a","stimpack"]}
+{"args":["name someone you trust"],"expect":["name","someone","you","trust"]}
+{"args":["I am here for the gig pickup"],"expect":["i","am","here","for","the","gig","pickup"]}
+{"args":["here for the pickup"],"expect":["here","for","the","pickup"]}
+{"args":["hey there"],"expect":["hello","there"]}
+{"args":["good day"],"expect":["good","day"]}
+{"args":["whore you"],"expect":["whore","you"]}
+{"args":["state your name"],"expect":["state","your","name"]}
+{"args":["i hate you"],"expect":["i","hate","you"]}
+{"args":["need anything"],"expect":["need","anything"]}
+{"args":["what do you think of them"],"expect":["what","do","you","think","of","them"]}
+{"args":["how do you rate that person"],"expect":["how","do","you","rate","that","person"]}
+{"args":["where do you go to relax"],"expect":["where","do","you","go","to","relax"]}
+{"args":["sell this rusty bolts"],"expect":["sell","this","rusty","bolt"]}
+{"args":["i would love a knife"],"expect":["i","would","love","a","knife"]}
+{"args":["i would like a jacket"],"expect":["i","would","like","a","jacket"]}
+{"args":["take this off my hands"],"expect":["take","this","off","my","hand"]}
+{"args":["who do you rely on around here"],"expect":["who","do","you","rely","on","around","here"]}
+{"args":["what kind of things do you like"],"expect":["what","kind","of","thing","do","you","like"]}
+{"args":["I was sent to pick up a package here"],"expect":["i","was","sent","to","pick","up","a","package","here"]}
+{"args":["here for the gig"],"expect":["here","for","the","gig"]}
+{"args":["hi there"],"expect":["hello","there"]}
+{"args":["good afternoon"],"expect":["good","afternoon"]}
+{"args":["say your name"],"expect":["say","your","name"]}
+{"args":["you are pathetic"],"expect":["you","are","pathetic"]}
+{"args":["can i borrow some tools"],"expect":["can","i","borrow","some","tool"]}
+{"args":["i'm here for my pay"],"expect":["i","am","here","for","my","pay"]}
+{"args":["i'm here to collect my wages"],"expect":["i","am","here","to","collect","my","pay"]}
+{"args":["what do i get paid this week"],"expect":["what","do","i","get","paid","this","week"]}
+{"args":["i'm quitting"],"expect":["i","am","quitting"]}
+{"args":["take me off the books"],"expect":["take","me","off","the","book"]}
+{"args":["i got the job"],"expect":["i","got","the","job"]}
+{"args":["when do i start"],"expect":["when","do","i","start"]}
+{"args":["am i in line for a promotion"],"expect":["am","i","in","line","for","a","promotion"]}
+{"args":["how's the job going"],"expect":["how","is","the","job","going"]}
+{"args":["do you get along with them"],"expect":["do","you","get","along","with","them"]}
+{"args":["what place do you like best"],"expect":["what","place","do","you","like","best"]}
+{"args":["i will have a purified water"],"expect":["i","will","have","a","purified","water"]}
+{"args":["i will take a slice"],"expect":["i","will","take","a","slice"]}
+{"args":["who is your enemy"],"expect":["who","is","your","enemy"]}
+{"args":["who has your back"],"expect":["who","has","your","back"]}
+{"args":["well hello"],"expect":["well","hello"]}
+{"args":["what are you called"],"expect":["what","are","you","called"]}
+{"args":["do you have a name"],"expect":["do","you","have","a","name"]}
+{"args":["you are an idiot"],"expect":["you","are","an","idiot"]}
+{"args":["you suck"],"expect":["you","suck"]}
+{"args":["do you have a kit i can use"],"expect":["do","you","have","a","kit","i","can","use"]}
+{"args":["is my pay ready"],"expect":["is","my","pay","ready"]}
+{"args":["where's my paycheck"],"expect":["where","is","my","pay"]}
+{"args":["got my wages"],"expect":["got","my","pay"]}
+{"args":["i'm leaving this job"],"expect":["i","am","leaving","this","job"]}
+{"args":["reporting for my first shift"],"expect":["reporting","for","my","first","shift"]}
+{"args":["i accept the job"],"expect":["i","accept","the","job"]}
+{"args":["am i doing a good job"],"expect":["am","i","doing","a","good","job"]}
+{"args":["am i getting promoted"],"expect":["am","i","getting","promoted"]}
+{"args":["what do you serve"],"expect":["what","do","you","give"]}
+{"args":["i am starving"],"expect":["i","am","starving"]}
+{"args":["*waves*"],"expect":["wave"]}
+{"args":["do you like that person"],"expect":["do","you","like","that","person"]}
+{"args":["where do you spend your free time"],"expect":["where","do","you","spend","your","free","time"]}
+{"args":["what do you charge for soft drink"],"expect":["what","do","you","charge","for","soft","drink"]}
+{"args":["do you have a bottle of beer"],"expect":["do","you","have","a","bottle","of","beer"]}
+{"args":["can i order a datachip"],"expect":["can","i","order","a","datachip"]}
+{"args":["give me a stimpack"],"expect":["give","me","a","stimpack"]}
+{"args":["i need a pistol"],"expect":["i","need","a","pistol"]}
+{"args":["what do you think about that person"],"expect":["what","do","you","think","about","that","person"]}
+{"args":["where do you drink"],"expect":["where","do","you","drink"]}
+{"args":["tell me a place you like"],"expect":["tell","me","a","place","you","like"]}
+{"args":["never mind can i get a beer"],"expect":["never","mind","can","i","get","a","beer"]}
+{"args":["gmme 2 beers"],"expect":["gmme","2","beer"]}
+{"args":["gimme 2 beers, please"],"expect":["give","me","2","beer","please"]}
+{"args":["two beeers please"],"expect":["two","beeer","please"]}
+{"args":["two beers please mate"],"expect":["two","beer","please","mate"]}
+{"args":["Anothre."],"expect":["anothre"]}
+{"args":["anouher one"],"expect":["anouher","one"]}
+{"args":["‘another one’"],"expect":["another","one"]}
+{"args":["hey, same again mate"],"expect":["hello","same","again","mate"]}
+{"args":["same again mate?!?!"],"expect":["same","again","mate"]}
+{"args":["hi Roy, beer"],"expect":["hello","roy","beer"]}
+{"args":["beer, Phlox"],"expect":["beer","phlox"]}
+{"args":["good morning, lemme get a cold one"],"expect":["good","morning","let","me","get","a","cold","one"]}
+{"args":["yo Phlox lemme get a cold one"],"expect":["hello","phlox","let","me","get","a","cold","one"]}
+{"args":["i dont want cna i get a bear"],"expect":["i","do","not","want","cna","i","get","a","bear"]}
+{"args":["nice jacket, cna i get a bear"],"expect":["nice","jacket","cna","i","get","a","bear"]}
+{"args":["never mind a pint of pyrosec and a slice for my friend"],"expect":["never","mind","a","pint","of","pyrosec","and","a","slice","for","my","friend"]}
+{"args":["rough day at the docks, foreman dockd my pay again. pour me a beer would ya"],"expect":["rough","day","at","the","dock","foreman","dockd","my","pay","again","give","me","a","beer","would","you"]}
+{"args":["rough day at the docks, foreman docked my pay again. pour me a beer would ya, please"],"expect":["rough","day","at","the","dock","foreman","docked","my","pay","again","give","me","a","beer","would","you","please"]}
+{"args":["i donnt want a beer"],"expect":["i","donnt","want","a","beer"]}
+{"args":["i dont want a beer mate"],"expect":["i","do","not","want","a","beer","mate"]}
+{"args":["how much is a bere"],"expect":["how","much","is","a","bere"]}
+{"args":["whats on the meou"],"expect":["what","is","on","the","meou"]}
+{"args":["‘whats on the menu’"],"expect":["what","is","on","the","menu"]}
+{"args":["hey, do you serve kessler lager"],"expect":["hello","do","you","give","kessler","lager"]}
+{"args":["do you serve kessler lager...!!"],"expect":["do","you","give","kessler","lager"]}
+{"args":["hi Roy, hiya"],"expect":["hello","roy","hello"]}
+{"args":["hiya, Phlox"],"expect":["hello","phlox"]}
+{"args":["thx mate"],"expect":["thank","mate"]}
+{"args":["cehers"],"expect":["ceher"]}
+{"args":["you got any wprk for me"],"expect":["you","got","any","wprk","for","me"]}
+{"args":["‘you got any work for me’"],"expect":["you","got","any","work","for","me"]}
+{"args":["hey, i quit"],"expect":["hello","i","quit"]}
+{"args":["i quit?!?!"],"expect":["i","quit"]}
+{"args":["hi Roy, whats the weather like up top"],"expect":["hello","roy","what","is","the","weather","like","up","top"]}
+{"args":["whats the weather like up top, Phlox"],"expect":["what","is","the","weather","like","up","top","phlox"]}
+{"args":["good morning, can you fix my wristpad"],"expect":["good","morning","can","you","fix","my","wristpad"]}
+{"args":["yo Phlox can you fix my wristpad"],"expect":["hello","phlox","can","you","fix","my","wristpad"]}
+{"args":["i dont want i'll take it"],"expect":["i","do","not","want","i","will","take","it"]}
+{"args":["nice jacket, i'll take it"],"expect":["nice","jacket","i","will","take","it"]}
+{"args":["never mind what do you have to drink"],"expect":["never","mind","what","do","you","have","to","drink"]}
+{"args":["coffee and two pacakes please"],"expect":["coffee","and","two","pacake","please"]}
+{"args":["coffee and two pancakes please, please"],"expect":["coffee","and","two","pancake","please","please"]}
+{"args":["lemme get a chili burger no onionns"],"expect":["let","me","get","a","chili","burger","no","onionn"]}
+{"args":["lemme get a chili burger no onions mate"],"expect":["let","me","get","a","chili","burger","no","onion","mate"]}
+{"args":["im starving whtas good here"],"expect":["i","am","starving","whta","good","here"]}
+{"args":["id like the mebtloaf dinner"],"expect":["i","would","like","the","mebtloaf","dinner"]}
+{"args":["‘id like the meatloaf dinner’"],"expect":["i","would","like","the","meatloaf","dinner"]}
+{"args":["hey, can i get a cofee"],"expect":["hello","can","i","get","a","cofee"]}
+{"args":["can i get a cofee...!!"],"expect":["can","i","get","a","cofee"]}
+{"args":["hi Roy, one more coffee"],"expect":["hello","roy","one","more","coffee"]}
+{"args":["one more coffee, Artem"],"expect":["one","more","coffee","artem"]}
+{"args":["good morning, are you open"],"expect":["good","morning","are","you","open"]}
+{"args":["yo Artem are you open"],"expect":["hello","artem","are","you","open"]}
+{"args":["i dont want gimme 2 coffees"],"expect":["i","do","not","want","give","me","2","coffee"]}
+{"args":["nice jacket, gimme 2 coffees"],"expect":["nice","jacket","give","me","2","coffee"]}
+{"args":["never mind i dont want a coffee"],"expect":["never","mind","i","do","not","want","a","coffee"]}
+{"args":["two cofees please"],"expect":["two","cofee","please"]}
+{"args":["two coffees please, please"],"expect":["two","coffee","please","please"]}
+{"args":["you look liike shit"],"expect":["you","look","liike","shit"]}
+{"args":["you look like shit mate"],"expect":["you","look","like","shit","mate"]}
+{"args":["i want to buy the hnad tool kit"],"expect":["i","want","to","buy","the","hnad","tool","kit"]}
+{"args":["i want to oqen an account"],"expect":["i","want","to","oqen","an","account"]}
+{"args":["‘i want to open an account’"],"expect":["i","want","to","open","an","account"]}
+{"args":["hey, can i take out a loan"],"expect":["hello","can","i","take","out","a","loan"]}
+{"args":["can i take out a loan?!?!"],"expect":["can","i","take","out","a","loan"]}
+{"args":["hi Roy, whats my balance"],"expect":["hello","roy","what","is","my","balance"]}
+{"args":["whats my balance, Ava"],"expect":["what","is","my","balance","ava"]}
+{"args":["good morning, i need to deposit 500 cats"],"expect":["good","morning","i","need","to","deposit","500","cat"]}
+{"args":["yo Ava i need to deposit 500 cats"],"expect":["hello","ava","i","need","to","deposit","500","cat"]}
+{"args":["i dont want how do i withdraw money"],"expect":["i","do","not","want","how","do","i","withdraw","money"]}
+{"args":["nice jacket, how do i withdraw money"],"expect":["nice","jacket","how","do","i","withdraw","money"]}
+{"args":["never mind hello, good afternoon"],"expect":["never","mind","hello","good","afternoon"]}
+{"args":["got any wok"],"expect":["got","any","wok"]}
+{"args":["got any work, please"],"expect":["got","any","work","please"]}
+{"args":["who runs thiis bank"],"expect":["who","run","thiis","bank"]}
+{"args":["who runs this bank mate"],"expect":["who","run","this","bank","mate"]}
+{"args":["do you know anyoen who can help me out"],"expect":["do","you","know","anyoen","who","can","help","me","out"]}
+{"args":["got any wosk for me"],"expect":["got","any","wosk","for","me"]}
+{"args":["‘got any work for me’"],"expect":["got","any","work","for","me"]}
+{"args":["hey, any gigs going"],"expect":["hello","any","gig","going"]}
+{"args":["any gigs going...!!"],"expect":["any","gig","going"]}
+{"args":["hi Roy, i dont want work, just looking around"],"expect":["hello","roy","i","do","not","want","work","just","looking","around"]}
+{"args":["i dont want work, just looking around, Charlotte"],"expect":["i","do","not","want","work","just","looking","around","charlotte"]}
+{"args":["good morning, need a job, anything, im broke"],"expect":["good","morning","need","a","job","anything","i","am","broke"]}
+{"args":["yo Charlotte need a job, anything, im broke"],"expect":["hello","charlotte","need","a","job","anything","i","am","broke"]}
+{"args":["i dont want yo whats good"],"expect":["i","do","not","want","hello","what","is","good"]}
+{"args":["nice jacket, yo whats good"],"expect":["nice","jacket","hello","what","is","good"]}
+{"args":["never mind can you vouch for me"],"expect":["never","mind","can","you","vouch","for","me"]}
+{"args":["who do you know aound here"],"expect":["who","do","you","know","aound","here"]}
+{"args":["who do you know around here, please"],"expect":["who","do","you","know","around","here","please"]}
+{"args":["heard any rummours lately"],"expect":["heard","any","rummour","lately"]}
+{"args":["heard any rumours lately mate"],"expect":["heard","any","rumor","lately","mate"]}
+{"args":["i dont want wat u got 4 me"],"expect":["i","do","not","want","what","you","got","4","me"]}
+{"args":["nice jacket, wat u got 4 me"],"expect":["nice","jacket","what","you","got","4","me"]}
+{"args":["never mind what do you need"],"expect":["never","mind","what","do","you","need"]}
+{"args":["hey how are you doig"],"expect":["hello","how","are","you","doig"]}
+{"args":["hey how are you doing, please"],"expect":["hello","how","are","you","doing","please"]}
+{"args":["whats your namme"],"expect":["what","is","your","namme"]}
+{"args":["whats your name mate"],"expect":["what","is","your","name","mate"]}
+{"args":["wheer can i buy a gun"],"expect":["wheer","can","i","buy","a","gun"]}
+{"args":["tell me about yoursemf"],"expect":["tell","me","about","yoursemf"]}
+{"args":["‘tell me about yourself’"],"expect":["tell","me","about","yourself"]}
+{"args":["hey, nice jacket"],"expect":["hello","nice","jacket"]}
+{"args":["nice jacket...!!"],"expect":["nice","jacket"]}
+{"args":["hi Roy, you look like shit"],"expect":["hello","roy","you","look","like","shit"]}
+{"args":["you look like shit, Harry"],"expect":["you","look","like","shit","harry"]}
+{"args":["good morning, sorry, wrong person"],"expect":["good","morning","sorry","wrong","person"]}
+{"args":["yo Harry sorry, wrong person"],"expect":["hello","harry","sorry","wrong","person"]}
+{"args":["i dont want see ya later"],"expect":["i","do","not","want","see","you","later"]}
+{"args":["nice jacket, see ya later"],"expect":["nice","jacket","see","you","later"]}
+{"args":["never mind whats the quickest way to the maglev"],"expect":["never","mind","what","is","the","quickest","way","to","the","maglev"]}
+{"args":["do you lke flowers"],"expect":["do","you","lke","flower"]}
+{"args":["do you like flowers, please"],"expect":["do","you","like","flower","please"]}
+{"args":["whhat do you think of mat"],"expect":["whhat","do","you","think","of","mat"]}
+{"args":["what do you think of mat mate"],"expect":["what","do","you","think","of","mat","mate"]}
+{"args":["who do you hnag out with"],"expect":["who","do","you","hnag","out","with"]}
+{"args":["a bfer and a slice"],"expect":["a","bfer","and","a","slice"]}
+{"args":["‘a beer and a slice’"],"expect":["a","beer","and","a","slice"]}
+{"args":["hey, no more beer for me thanks"],"expect":["hello","no","more","beer","for","me","thank"]}
+{"args":["no more beer for me thanks?!?!"],"expect":["no","more","beer","for","me","thank"]}
+{"args":["hi Roy, you dont happen to have any work, do you"],"expect":["hello","roy","you","do","not","happen","to","have","any","work","do","you"]}
+{"args":["you dont happen to have any work, do you, Phlox"],"expect":["you","do","not","happen","to","have","any","work","do","you","phlox"]}
+{"args":["good morning, never mind the beer"],"expect":["good","morning","never","mind","the","beer"]}
+{"args":["yo Phlox never mind the beer"],"expect":["hello","phlox","never","mind","the","beer"]}
+{"args":["i dont want cancel that coffee"],"expect":["i","do","not","want","cancel","that","coffee"]}
+{"args":["nice jacket, cancel that coffee"],"expect":["nice","jacket","cancel","that","coffee"]}
+{"args":["never mind pancaeks please"],"expect":["never","mind","pancaek","please"]}
+{"args":["one chili burger and two cofes"],"expect":["one","chili","burger","and","two","cofe"]}
+{"args":["one chili burger and two cofees, please"],"expect":["one","chili","burger","and","two","cofee","please"]}
+{"args":["whats the pricce of a patty melt"],"expect":["what","is","the","pricce","of","a","patty","melt"]}
+{"args":["whats the price of a patty melt mate"],"expect":["what","is","the","price","of","a","patty","melt","mate"]}
+{"args":["gimme a comd one fam"],"expect":["give","me","a","comd","one","fam"]}
+{"args":["‘gimme a cold one fam’"],"expect":["give","me","a","cold","one","fam"]}
+{"args":["hey, nice bar you got here"],"expect":["hello","nice","bar","you","got","here"]}
+{"args":["nice bar you got here...!!"],"expect":["nice","bar","you","got","here"]}
+{"args":["hi Roy, you are a fucking idiot"],"expect":["hello","roy","you","are","a","fucking","idiot"]}
+{"args":["you are a fucking idiot, Phlox"],"expect":["you","are","a","fucking","idiot","phlox"]}
+{"args":["good morning, two more"],"expect":["good","morning","two","more"]}
+{"args":["yo Phlox two more"],"expect":["hello","phlox","two","more"]}
+{"args":["i dont want same again"],"expect":["i","do","not","want","same","again"]}
+{"args":["nice jacket, same again"],"expect":["nice","jacket","same","again"]}
+{"args":["never mind got any gigs for me"],"expect":["never","mind","got","any","gig","for","me"]}
+{"args":["any wok going"],"expect":["any","wok","going"]}
+{"args":["any wrok going, please"],"expect":["any","wrok","going","please"]}
+{"args":["what's the latest gosiip"],"expect":["what","is","the","latest","gosiip"]}
+{"args":["what's the latest gosip mate"],"expect":["what","is","the","latest","gosip","mate"]}
+{"args":["i dont suppose you hbve any work"],"expect":["i","do","not","suppose","you","hbve","any","work"]}
+{"args":["‘i dont suppose you have any work’"],"expect":["i","do","not","suppose","you","have","any","work"]}
+{"args":["hey, I don't know anyone here"],"expect":["hello","i","do","not","know","anyone","here"]}
+{"args":["I don't know anyone here?!?!"],"expect":["i","do","not","know","anyone","here"]}
+{"args":["sere me a vodka"],"expect":["sere","me","a","vodka"]}
+{"args":["make it a pistol, please"],"expect":["make","it","a","pistol","please"]}
+{"args":["got any conttacts"],"expect":["got","any","conttact"]}
+{"args":["laters mate"],"expect":["later","mate"]}
+{"args":["waht do you like to eat"],"expect":["waht","do","you","like","to","eat"]}
+{"args":["evfning"],"expect":["evfning"]}
+{"args":["‘got a name’"],"expect":["got","a","name"]}
+{"args":["hey, just kidding"],"expect":["hello","just","kidding"]}
+{"args":["where do you usually go?!?!"],"expect":["where","do","you","usually","go"]}
+{"args":["hi Roy, tell me a bit about your life"],"expect":["hello","roy","tell","me","a","bit","about","your","life"]}
+{"args":["can you introduce me to anyone, Mags"],"expect":["can","you","introduce","me","to","anyone","mag"]}
+{"args":["good morning, any work going"],"expect":["good","morning","any","work","going"]}
+{"args":["yo Yul no offence meant"],"expect":["hello","yul","no","offense","meant"]}
+{"args":["i dont want make it a rusty bolts"],"expect":["i","do","not","want","make","it","a","rusty","bolt"]}
+{"args":["nice jacket, got any contacts"],"expect":["nice","jacket","got","any","contact"]}
+{"args":["gpod afternoon"],"expect":["gpod","afternoon"]}
+{"args":["‘what do i call you’"],"expect":["what","do","i","call","you"]}
+{"args":["hey, get lost"],"expect":["hello","get","lost"]}
+{"args":["thanks for the help?!?!"],"expect":["thank","for","the","help"]}
+{"args":["hi Roy, im looking for work"],"expect":["hello","roy","i","am","looking","for","work"]}
+{"args":["my apologies, Generic Diner Worker"],"expect":["my","sorry","generic","diner","worker"]}
+{"args":["good morning, let me get a rusty bolts"],"expect":["good","morning","let","me","get","a","rusty","bolt"]}
+{"args":["yo Generic who's in your circle"],"expect":["hello","generic","who","is","in","your","circle"]}
+{"args":["what would make you happy, please"],"expect":["what","would","make","you","happy","please"]}
+{"args":["here to picck up the package"],"expect":["here","to","picck","up","the","package"]}
+{"args":["what are you called mate"],"expect":["what","are","you","called","mate"]}
+{"args":["introduce yoruself"],"expect":["introduce","yoruself"]}
+{"args":["what shpuld i know about you"],"expect":["what","shpuld","i","know","about","you"]}
+{"args":["‘how have you been’"],"expect":["how","have","you","been"]}
+{"args":["hey, any jobs going"],"expect":["hello","any","job","going"]}
+{"args":["can i order a bottle of beer...!!"],"expect":["can","i","order","a","bottle","of","beer"]}
+{"args":["hi Roy, you seem decent"],"expect":["hello","roy","you","seem","decent"]}
+{"args":["see you, Hale"],"expect":["see","you","hale"]}
+{"args":["good morning, I am here to collect a parcel for delivery"],"expect":["good","morning","i","am","here","to","collect","a","parcel","for","delivery"]}
+{"args":["yo Hale good morning"],"expect":["hello","hale","good","morning"]}
+{"args":["i dont want what is your name"],"expect":["i","do","not","want","what","is","your","name"]}
+{"args":["nice jacket, shut up"],"expect":["nice","jacket","shut","up"]}
+{"args":["never mind what is the latest gossip"],"expect":["never","mind","what","is","the","latest","rumor"]}
+{"args":["tanks"],"expect":["tank"]}
+{"args":["how is your day, please"],"expect":["how","is","your","day","please"]}
+{"args":["lookinng for a gig"],"expect":["lookinng","for","a","gig"]}
+{"args":["let me get a datachip mate"],"expect":["let","me","get","a","datachip","mate"]}
+{"args":["who's in yuor circle"],"expect":["who","is","in","yuor","circle"]}
+{"args":["gpod evening"],"expect":["gpod","evening"]}
+{"args":["‘what is your name’"],"expect":["what","is","your","name"]}
+{"args":["hey, can you introduce yourself"],"expect":["hello","can","you","introduce","yourself"]}
+{"args":["command?!?!"],"expect":["command"]}
+{"args":["hi Roy, can you introduce me to anyone"],"expect":["hello","roy","can","you","introduce","me","to","anyone"]}
+{"args":["any work going, Dolores Vance"],"expect":["any","work","going","dolore","vance"]}
+{"args":["good morning, no offence meant"],"expect":["good","morning","no","offense","meant"]}
+{"args":["yo Big pour me a datachip"],"expect":["hello","big","give","me","a","datachip"]}
+{"args":["i dont want who do you not like"],"expect":["i","do","not","want","who","do","you","not","like"]}
+{"args":["nice jacket, night"],"expect":["nice","jacket","night"]}
+{"args":["never mind what is your favourite drink"],"expect":["never","mind","what","is","your","favorite","drink"]}
+{"args":["I was sent to pik up a package here"],"expect":["i","was","sent","to","pik","up","a","package","here"]}
+{"args":["good evening, please"],"expect":["good","evening","please"]}
+{"args":["whats ur namme"],"expect":["what","is","your","namme"]}
+{"args":["you are pathetic mate"],"expect":["you","are","pathetic","mate"]}
+{"args":["is thta person any good in your eyes"],"expect":["is","thta","person","any","good","in","your","eye"]}
+{"args":["thanls a lot"],"expect":["thanl","a","lot"]}
+{"args":["‘you all right’"],"expect":["you","all","right"]}
+{"args":["hey, got any deliveries"],"expect":["hello","got","any","delivery"]}
+{"args":["i will have a cup...!!"],"expect":["i","will","have","a","cup"]}
+{"args":["hi Roy, who do you know"],"expect":["hello","roy","who","do","you","know"]}
+{"args":["night, Chef Ren Shirane"],"expect":["night","chef","ren","shirane"]}
+{"args":["good morning, I am collecting the parcel you have ready"],"expect":["good","morning","i","am","collecting","the","parcel","you","have","ready"]}
+{"args":["yo Chef howdy"],"expect":["hello","chef","hello"]}
+{"args":["i dont want tell me who you are"],"expect":["i","do","not","want","tell","me","who","you","are"]}
+{"args":["nice jacket, you are a waste of time"],"expect":["nice","jacket","you","are","a","waste","of","time"]}
+{"args":["never mind i am thirsty"],"expect":["never","mind","i","am","thirsty"]}
+{"args":["have you heard any gosip lately"],"expect":["have","you","heard","any","gosip","lately"]}
+{"args":["i appreciate it, please"],"expect":["i","thank","it","please"]}
+{"args":["do you haave any work"],"expect":["do","you","haave","any","work"]}
+{"args":["sorry mate"],"expect":["sorry","mate"]}
+{"args":["i will hvae the dessert"],"expect":["i","will","hvae","the","dessert"]}
+{"args":["wiat kind of gifts do you like"],"expect":["wiat","kind","of","gift","do","you","like"]}
+{"args":["‘parcel please’"],"expect":["parcel","please"]}
+{"args":["hey, well hello"],"expect":["hello","well","hello"]}
+{"args":["state your name?!?!"],"expect":["state","your","name"]}
+{"args":["hi Roy, fuck off"],"expect":["hello","roy","fuck","off"]}
+{"args":["what do you have on, Lorenzo Vellani"],"expect":["what","do","you","have","on","lorenzo","vellani"]}
+{"args":["good morning, what is the latest gossip"],"expect":["good","morning","what","is","the","latest","rumor"]}
+{"args":["yo Lorenzo thanks for the help"],"expect":["hello","lorenzo","thank","for","the","help"]}
+{"args":["i dont want im looking for work"],"expect":["i","do","not","want","i","am","looking","for","work"]}
+{"args":["nice jacket, my apologies"],"expect":["nice","jacket","my","sorry"]}
+{"args":["never mind let me get a knife"],"expect":["never","mind","let","me","get","a","knife"]}
+{"args":["who's in yor circle"],"expect":["who","is","in","yor","circle"]}
+{"args":["would you buy this, please"],"expect":["would","you","buy","this","please"]}
+{"args":["I am here for the gig picckup"],"expect":["i","am","here","for","the","gig","picckup"]}
+{"args":["good day mate"],"expect":["good","day","mate"]}
+{"args":["who mihgt you be"],"expect":["who","mihgt","you","be"]}
+{"args":["what do you do arpund here"],"expect":["what","do","you","do","arpund","here"]}
+{"args":["‘can you introduce me to a johnson’"],"expect":["can","you","introduce","me","to","a","johnson"]}
+{"args":["hey, do you have any gigs"],"expect":["hello","do","you","have","any","gig"]}
+{"args":["how much for the stimpack...!!"],"expect":["how","much","for","the","stimpack"]}
+{"args":["hi Roy, i need a jacket"],"expect":["hello","roy","i","need","a","jacket"]}
+{"args":["see you around, Generic Bartender"],"expect":["see","you","around","generic","bartender"]}
+{"args":["good morning, what is your favourite thing"],"expect":["good","morning","what","is","your","favorite","thing"]}
+{"args":["yo Generic good morning"],"expect":["hello","generic","good","morning"]}
+{"args":["tanks for the help"],"expect":["tank","for","the","help"]}
+{"args":["im looking for work, please"],"expect":["i","am","looking","for","work","please"]}
+{"args":["my appologies"],"expect":["my","appology"]}
+{"args":["let me get a pot mate"],"expect":["let","me","get","a","pot","mate"]}
+{"args":["I signed up for ypur delivery job"],"expect":["i","signed","up","for","ypur","delivery","job"]}
+{"args":["‘good afternoon’"],"expect":["good","afternoon"]}
+{"args":["hey, what do i call you"],"expect":["hello","what","do","i","call","you"]}
+{"args":["get lost?!?!"],"expect":["get","lost"]}
+{"args":["hi Roy, what is there to drink"],"expect":["hello","roy","what","is","there","to","drink"]}
+{"args":["have you heard anything interesting, Silas Thorne"],"expect":["have","you","heard","anything","interesting","sila","thorne"]}
+{"args":["good morning, thank you"],"expect":["good","morning","thank","you"]}
+{"args":["yo Silas you keeping well"],"expect":["hello","sila","you","keeping","well"]}
+{"args":["i dont want any deliveries for me"],"expect":["i","do","not","want","any","delivery","for","me"]}
+{"args":["nice jacket, i would love a big burger"],"expect":["nice","jacket","i","would","love","a","big","burger"]}
+{"args":["never mind nice work"],"expect":["never","mind","nice","work"]}
+{"args":["catch you laer"],"expect":["catch","you","laer"]}
+{"args":["I am here for the parcel, please"],"expect":["i","am","here","for","the","parcel","please"]}
+{"args":["a pickuup"],"expect":["a","pickuup"]}
+{"args":["who are you mate"],"expect":["who","are","you","mate"]}
+{"args":["what do i get paid this wefk"],"expect":["what","do","i","get","paid","this","wefk"]}
+{"args":["“i’m done, i quit”"],"expect":["i","am","done","i","quit"]}
+{"args":["hey, how's my work been"],"expect":["hello","how","is","my","work","been"]}
+{"args":["what is good here...!!"],"expect":["what","is","good","here"]}
+{"args":["hi Roy, any news going around"],"expect":["hello","roy","any","news","going","around"]}
+{"args":["thanks a lot, Artem"],"expect":["thank","a","lot","artem"]}
+{"args":["good morning, you all right"],"expect":["good","morning","you","all","right"]}
+{"args":["yo Artem got any deliveries"],"expect":["hello","artem","got","any","delivery"]}
+{"args":["i dont want i will have a shot"],"expect":["i","do","not","want","i","will","have","a","shot"]}
+{"args":["nice jacket, who do you know"],"expect":["nice","jacket","who","do","you","know"]}
+{"args":["never mind night"],"expect":["never","mind","night"]}
+{"args":["I am collecting the parcel you hve ready"],"expect":["i","am","collecting","the","parcel","you","hve","ready"]}
+{"args":["howdy, please"],"expect":["hello","please"]}
+{"args":["teell me who you are"],"expect":["teell","me","who","you","are"]}
+{"args":["you are a waste of time mate"],"expect":["you","are","a","waste","of","time","mate"]}
+{"args":["i am tihrsty"],"expect":["i","am","tihrsty"]}
+{"args":["HAVE YOU HEARD ANY GOSSIP LATELY"],"expect":["have","you","heard","any","rumor","lately"]}
+{"args":["i aqpreciate it"],"expect":["i","aqpreciate","it"]}
+{"args":["‘do you have any work’"],"expect":["do","you","have","any","work"]}
+{"args":["hey, sorry"],"expect":["hello","sorry"]}
+{"args":["i will have the stimpack?!?!"],"expect":["i","will","have","the","stimpack"]}
+{"args":["hi Roy, do you know anybody"],"expect":["hello","roy","do","you","know","anybody"]}
+{"args":["good night, Dr. Imre Sato"],"expect":["good","night","dr","imre","sato"]}
+{"args":["good morning, what do you like"],"expect":["good","morning","what","do","you","like"]}
+{"args":["yo Dr. package please"],"expect":["hello","dr","package","please"]}
+{"args":["i dont want hiya"],"expect":["i","do","not","want","hello"]}
+{"args":["nice jacket, say your name"],"expect":["nice","jacket","say","your","name"]}
+{"args":["never mind piss off"],"expect":["never","mind","piss","off"]}
+{"args":["i'm ready to wosk"],"expect":["i","am","ready","to","wosk"]}
+{"args":["‘just kidding’"],"expect":["just","kidding"]}
+{"args":["hey, where do you usually go"],"expect":["hello","where","do","you","usually","go"]}
+{"args":["tell me a bit about your life...!!"],"expect":["tell","me","a","bit","about","your","life"]}
+{"args":["any work going, Dr. Imre Sato"],"expect":["any","work","going","dr","imre","sato"]}
+{"args":["yo Drifts pour me a knife"],"expect":["hello","drift","give","me","a","knife"]}
+{"args":["i dont want goodbye"],"expect":["i","do","not","want","bye"]}
+{"args":["nice jacket, what would make you happy"],"expect":["nice","jacket","what","would","make","you","happy"]}
+{"args":["never mind hey there"],"expect":["never","mind","hello","there"]}
+{"args":["who am i seaking to"],"expect":["who","am","i","seaking","to"]}
+{"args":["you are an idiot, please"],"expect":["you","are","an","idiot","please"]}
+{"args":["teell me something interesting you heard"],"expect":["teell","me","something","interesting","you","heard"]}
+{"args":["sell this stimpack mate"],"expect":["sell","this","stimpack","mate"]}
+{"args":["how hvae you been"],"expect":["how","hvae","you","been"]}
+{"args":["can i osder a stimpack"],"expect":["can","i","osder","a","stimpack"]}
+{"args":["‘you seem decent’"],"expect":["you","seem","decent"]}
+{"args":["hey, see you"],"expect":["hello","see","you"]}
+{"args":["I am here to collect a parcel for delivery?!?!"],"expect":["i","am","here","to","collect","a","parcel","for","delivery"]}
+{"args":["hi Roy, good morning"],"expect":["hello","roy","good","morning"]}
+{"args":["what is your name, Odile Marsh"],"expect":["what","is","your","name","odile","marsh"]}
+{"args":["good morning, shut up"],"expect":["good","morning","shut","up"]}
+{"args":["yo Odile i'm here for my wages"],"expect":["hello","odile","i","am","here","for","my","pay"]}
+{"args":["i dont want it's payday"],"expect":["i","do","not","want","it","is","payday"]}
+{"args":["nice jacket, you hired me"],"expect":["nice","jacket","you","hired","me"]}
+{"args":["never mind how is my work going"],"expect":["never","mind","how","is","my","work","going"]}
+{"args":["tell me something interesting you hard"],"expect":["tell","me","something","interesting","you","hard"]}
+{"args":["sell this jacket, please"],"expect":["sell","this","jacket","please"]}
+{"args":["how have you beeen"],"expect":["how","have","you","beeen"]}
+{"args":["any jobs going mate"],"expect":["any","job","going","mate"]}
+{"args":["can i order a jackte"],"expect":["can","i","order","a","jackte"]}
+{"args":["goodcye"],"expect":["goodcye"]}
+{"args":["‘who are your friends’"],"expect":["who","are","your","friend"]}
+{"args":["hey, I was sent to pick up a package here"],"expect":["hello","i","was","sent","to","pick","up","a","package","here"]}
+{"args":["good afternoon...!!"],"expect":["good","afternoon"]}
+{"args":["hi Roy, what do i call you"],"expect":["hello","roy","what","do","i","call","you"]}
+{"args":["get lost, WetStarling"],"expect":["get","lost","wetstarling"]}
+{"args":["good morning, where can i find you later"],"expect":["good","morning","where","can","i","find","you","later"]}
+{"args":["yo WetStarling what do you do around here"],"expect":["hello","wetstarling","what","do","you","do","around","here"]}
+{"args":["i dont want introduce me to a fixer"],"expect":["i","do","not","want","introduce","me","to","a","fixer"]}
+{"args":["nice jacket, need a musician"],"expect":["nice","jacket","need","a","musician"]}
+{"args":["never mind ill take the stimpack"],"expect":["never","mind","i","will","take","the","stimpack"]}
+{"args":["two jcket"],"expect":["two","jcket"]}
+{"args":["tell me who you know, please"],"expect":["tell","me","who","you","know","please"]}
+{"args":["hey, who is close to you"],"expect":["hello","who","is","close","to","you"]}
+{"args":["what is your favourite thing...!!"],"expect":["what","is","your","favorite","thing"]}
+{"args":["hi Roy, i have a pickup"],"expect":["hello","roy","i","have","a","pickup"]}
+{"args":["tell me your name, Amelia"],"expect":["tell","me","your","name","amelia"]}
+{"args":["good morning, please tell me who you are"],"expect":["good","morning","please","tell","me","who","you","are"]}
+{"args":["yo Amelia *waves*"],"expect":["hello","amelia","wave"]}
+{"args":["i dont want where should i look for you"],"expect":["i","do","not","want","where","should","i","look","for","you"]}
+{"args":["nice jacket, what is your deal"],"expect":["nice","jacket","what","is","your","deal"]}
+{"args":["never mind how is it going"],"expect":["never","mind","how","is","it","going"]}
+{"args":["got any jbs"],"expect":["got","any","jbs"]}
+{"args":["can i get a bottle of beer, please"],"expect":["can","i","get","a","bottle","of","beer","please"]}
+{"args":["i liike you"],"expect":["i","liike","you"]}
+{"args":["name someone who has done you wrong mate"],"expect":["name","someone","who","has","done","you","wrong","mate"]}
+{"args":["tkae this off my hands"],"expect":["tkae","this","off","my","hand"]}
+{"args":["I sjgned up for your delivery job"],"expect":["i","sjgned","up","for","your","delivery","job"]}
+{"args":["hi Roy, i'm here to collect my wages"],"expect":["hello","roy","i","am","here","to","collect","my","pay"]}
+{"args":["i'm handing in my notice, Hennie Voss"],"expect":["i","am","handing","in","my","notice","hennie","voss"]}
+{"args":["good morning, i'm here for the job"],"expect":["good","morning","i","am","here","for","the","job"]}
+{"args":["yo Hennie how's the job going"],"expect":["hello","hennie","how","is","the","job","going"]}
+{"args":["i dont want where do you like to hang out"],"expect":["i","do","not","want","where","do","you","like","to","hang","out"]}
+{"args":["nice jacket, what is your story"],"expect":["nice","jacket","what","is","your","story"]}
+{"args":["never mind you have been a help"],"expect":["never","mind","you","have","been","a","help"]}
+{"args":["are you hirig"],"expect":["are","you","hirig"]}
+{"args":["i apologise, please"],"expect":["i","sorry","please"]}
+{"args":["i would likke the soft drink"],"expect":["i","would","likke","the","soft","drink"]}
+{"args":["who is in your circle mate"],"expect":["who","is","in","your","circle","mate"]}
+{"args":["hey, take care now"],"expect":["hello","take","care","now"]}
+{"args":["what's your favorite food...!!"],"expect":["what","is","your","favorite","food"]}
+{"args":["what is your name, Tess"],"expect":["what","is","your","name","tess"]}
+{"args":["yo Tess i'm here for my wages"],"expect":["hello","tess","i","am","here","for","my","pay"]}
+{"args":["wat do you recommend"],"expect":["what","do","you","recommend"]}
+{"args":["what is your take on them, please"],"expect":["what","is","your","take","on","them","please"]}
+{"args":["how much does it coost"],"expect":["how","much","does","it","coost"]}
+{"args":["where do you live mate"],"expect":["where","do","you","live","mate"]}
+{"args":["intorduce me to a fixer"],"expect":["intorduce","me","to","a","fixer"]}
+{"args":["fjnd me a jacket"],"expect":["fjnd","me","a","jacket"]}
+{"args":["‘i would like the medkit’"],"expect":["i","would","like","the","medkit"]}
+{"args":["hey, who is in your circle"],"expect":["hello","who","is","in","your","circle"]}
+{"args":["take care now?!?!"],"expect":["take","care","now"]}
+{"args":["hi Roy, what's your favorite food"],"expect":["hello","roy","what","is","your","favorite","food"]}
+{"args":["here for the parcel, Daniel"],"expect":["here","for","the","parcel","daniel"]}
+{"args":["good morning, what is your name"],"expect":["good","morning","what","is","your","name"]}
+{"args":["yo Daniel can you introduce yourself"],"expect":["hello","daniel","can","you","introduce","yourself"]}
+{"args":["i dont want command"],"expect":["i","do","not","want","command"]}
+{"args":["nice jacket, where do you go to relax"],"expect":["nice","jacket","where","do","you","go","to","relax"]}
+{"args":["never mind what should i know about you"],"expect":["never","mind","what","should","i","know","about","you"]}
+{"args":["can you introduce me to a johnsn"],"expect":["can","you","introduce","me","to","a","johnsn"]}
+{"args":["do you have any gigs, please"],"expect":["do","you","have","any","gig","please"]}
+{"args":["pancake"],"expect":["pancake"]}
+{"args":["     "],"expect":[]}
+{"args":["youre awesome"],"expect":["you","are","awesome"]}
+{"args":["1.5 beers"],"expect":["1","5","beer"]}
+{"args":["i dont want anything"],"expect":["i","do","not","want","anything"]}
+{"args":["123"],"expect":["123"]}
+{"args":["sup"],"expect":["what","is","up"]}
+{"args":["coffee"],"expect":["coffee"]}
+{"args":[" "],"expect":[]}
+{"args":["great work"],"expect":["great","work"]}
+{"args":["0 beers"],"expect":["0","beer"]}
+{"args":["I DON'T WANT ANY"],"expect":["i","do","not","want","any"]}
+{"args":["xyz123"],"expect":["xyz123"]}
+{"args":[""],"expect":[]}
+{"args":["100 coffees"],"expect":["100","coffee"]}
+{"args":["one more"],"expect":["one","more"]}
+{"args":["don’t you have any work?"],"expect":["do","not","you","have","any","work"]}
+{"args":["name?"],"expect":["name"]}
+{"args":["..."],"expect":[]}
+{"args":["twenty beers"],"expect":["twenty","beer"]}
+{"args":["another round"],"expect":["another","round"]}
+{"args":["good morning, whats on the menu"],"expect":["good","morning","what","is","on","the","menu"]}
+{"args":["and you are?"],"expect":["and","you","are"]}
+{"args":["no"],"expect":["no"]}
+{"args":["!!!"],"expect":[]}
+{"args":["a pint of pyrosec"],"expect":["a","pint","of","pyrosec"]}
+{"args":["hi Roy, got any work?"],"expect":["hello","roy","got","any","work"]}
+{"args":["a <drink>"],"expect":["a","xslotx"]}
+{"args":["how much is it"],"expect":["how","much","is","it"]}
+{"args":["yes"],"expect":["yes"]}
+{"args":["what?"],"expect":["what"]}
+{"args":["naïve résumé"],"expect":["na","ve","are","sum"]}
+{"args":["a pint of beer"],"expect":["a","pint","of","beer"]}
+{"args":["<item> please"],"expect":["xslotx","please"]}
+{"args":["Big Roy, got any work?"],"expect":["big","roy","got","any","work"]}
+{"args":["lol"],"expect":["lol"]}
+{"args":["日本語のテキスト"],"expect":[]}
+{"args":["three coffees"],"expect":["three","coffee"]}
+{"args":["another"],"expect":["another"]}
+{"args":["cya"],"expect":["bye"]}
+{"args":["<item>"],"expect":["xslotx"]}
+{"args":["cuppa"],"expect":["cuppa"]}
+{"args":["hey Chef Ren Shirane"],"expect":["hello","chef","ren","shirane"]}
+{"args":["k"],"expect":["ok"]}
+{"args":["café ñ 日本"],"expect":["caf"]}
+{"args":["2 beers"],"expect":["2","beer"]}
+{"args":["a cup of coffee"],"expect":["a","cup","of","coffee"]}
+{"args":["cancel"],"expect":["cancel"]}
+{"args":["cold one"],"expect":["cold","one"]}
+{"args":["Lorenzo Vellani"],"expect":["lorenzo","vellani"]}
+{"args":["ok"],"expect":["ok"]}
+{"args":["can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a beer and a coffee and some pancakes, can i get a "],"expect":["can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a","beer","and","a","coffee","and","some","pancake","can","i","get","a"]}
+{"args":["two bottles of beer please"],"expect":["two","bottle","of","beer","please"]}
+{"args":["never mind"],"expect":["never","mind"]}
+{"args":["gimme"],"expect":["give","me"]}
+{"args":["wassup"],"expect":["what","is","up"]}
+{"args":["Drifts, got any work?"],"expect":["drift","got","any","work"]}
+{"args":["hey Odile Marsh"],"expect":["hello","odile","marsh"]}
+{"args":["WetStarling"],"expect":["wetstarling"]}
+{"args":["Charlotte, got any work?"],"expect":["charlotte","got","any","work"]}
+{"args":["hey Harry"],"expect":["hello","harry"]}
+{"args":["another one please"],"expect":["another","one","please"]}
+{"args":["3 more"],"expect":["3","more"]}
+{"args":["no more"],"expect":["no","more"]}
+{"args":["i want to buy a crts"],"expect":["i","want","to","buy","a","crt"]}
+{"args":["sell this Magss"],"expect":["sell","this","magss"]}
+{"args":["will you take this board"],"expect":["will","you","take","this","board"]}
+{"args":["give me a L2E3s"],"expect":["give","me","a","l2e3"]}
+{"args":["ill take the ns"],"expect":["i","will","take","the","ns"]}
+{"args":["sell this Yuls"],"expect":["sell","this","yul"]}
+{"args":["i want to sell my ups"],"expect":["i","want","to","sell","my","ups"]}
+{"args":["what will you give me for this ds"],"expect":["what","will","you","give","me","for","this","ds"]}
+{"args":["i want to buy a softsuitt"],"expect":["i","want","to","buy","a","softsuitt"]}
+{"args":["sell this fittingg"],"expect":["sell","this","fittingg"]}
+{"args":["one chairr please"],"expect":["one","chairr","please"]}
+{"args":["give me a card"],"expect":["give","me","a","card"]}
+{"args":["can i order a Roy"],"expect":["can","i","order","a","roy"]}
+{"args":["how much will you pay for this es"],"expect":["how","much","will","you","pay","for","this","es"]}
+{"args":["give me a avulsion"],"expect":["give","me","a","avulsion"]}
+{"args":["one shell please"],"expect":["one","shell","please"]}
+{"args":["can i order a bundle"],"expect":["can","i","order","a","bundle"]}
+{"args":["i want a Coil"],"expect":["i","want","a","coil"]}
+{"args":["ill take the Utilitiess"],"expect":["i","will","take","the","utilitiess"]}
+{"args":["give me a skirt"],"expect":["give","me","a","skirt"]}
+{"args":["one rebreather please"],"expect":["one","rebreather","please"]}
+{"args":["can i order a loom"],"expect":["can","i","order","a","loom"]}
+{"args":["i want a Pump"],"expect":["i","want","a","pump"]}
+{"args":["give me a scrubber"],"expect":["give","me","a","scrubber"]}
+{"args":["one container please"],"expect":["one","container","please"]}
+{"args":["can i order a jets"],"expect":["can","i","order","a","jet"]}
+{"args":["i want to buy a boardd"],"expect":["i","want","to","buy","a","boardd"]}
+{"args":["one ws please"],"expect":["one","ws","please"]}
+{"args":["i want to buy a es"],"expect":["i","want","to","buy","a","es"]}
+{"args":["what will you give me for this receptionn"],"expect":["what","will","you","give","me","for","this","receptionn"]}
+{"args":["can i order a box"],"expect":["can","i","order","a","box"]}
+{"args":["get me a easts"],"expect":["get","me","a","east"]}
+{"args":["one lunchh please"],"expect":["one","lunchh","please"]}
+{"args":["i want to buy a afts"],"expect":["i","want","to","buy","a","aft"]}
+{"args":["what will you give me for this box"],"expect":["what","will","you","give","me","for","this","box"]}
+{"args":["can i order a Artemm"],"expect":["can","i","order","a","artemm"]}
+{"args":["i want to buy a ns"],"expect":["i","want","to","buy","a","ns"]}
+{"args":["sell this Jacks"],"expect":["sell","this","jack"]}
+{"args":["how much will you pay for this box"],"expect":["how","much","will","you","pay","for","this","box"]}
+{"args":["ill take the Daniell"],"expect":["i","will","take","the","daniell"]}
+{"args":["can you get me a easts"],"expect":["can","you","get","me","a","east"]}
+{"args":["can i order a os"],"expect":["can","i","order","a","os"]}
+{"args":["one northh please"],"expect":["one","northh","please"]}
+{"args":["how much for the starboardd"],"expect":["how","much","for","the","starboardd"]}
+{"args":["give me a ses"],"expect":["give","me","a","ses"]}
+{"args":["serve me a bar"],"expect":["give","me","a","bar"]}
+{"args":["ill take the tvs"],"expect":["i","will","take","the","tvs"]}
+{"args":["i want to buy a Charlottee"],"expect":["i","want","to","buy","a","charlottee"]}
+{"args":["i want a exits"],"expect":["i","want","a","exit"]}
+{"args":["i would love a blood"],"expect":["i","would","love","a","blood"]}
+{"args":["can i order a seats"],"expect":["can","i","order","a","seat"]}
+{"args":["can i order a afts"],"expect":["can","i","order","a","aft"]}
+{"args":["i want a box"],"expect":["i","want","a","box"]}
+{"args":["ill take the Artemm"],"expect":["i","will","take","the","artemm"]}
+{"args":["give me a easts"],"expect":["give","me","a","east"]}
+{"args":["one registerr please"],"expect":["one","registerr","please"]}
+{"args":["can i order a boothh"],"expect":["can","i","order","a","boothh"]}
+{"args":["i want a television"],"expect":["i","want","a","television"]}
+{"args":["ill take the hangingg"],"expect":["i","will","take","the","hangingg"]}
+{"args":["find me a cash"],"expect":["find","me","a","cash"]}
+{"args":["will you take this counter television"],"expect":["will","you","take","this","counter","television"]}
+{"args":["find me a resume box"],"expect":["find","me","a","resume","box"]}
+{"args":["would you buy my Arthur"],"expect":["would","you","buy","my","arthur"]}
+{"args":["ill take the rail"],"expect":["i","will","take","the","rail"]}
+{"args":["would you buy my "],"expect":["would","you","buy","my"]}
+{"args":["sell this tote board"],"expect":["sell","this","tote","board"]}
+{"args":["do you have a softsuit"],"expect":["do","you","have","a","softsuit"]}
+{"args":["i want to sell my cash"],"expect":["i","want","to","sell","my","cash"]}
+{"args":["can you get me a counter television"],"expect":["can","you","get","me","a","counter","television"]}
+{"args":["i want to sell my resume box"],"expect":["i","want","to","sell","my","resume","box"]}
+{"args":["find me a Arthur"],"expect":["find","me","a","arthur"]}
+{"args":["will you take this rail"],"expect":["will","you","take","this","rail"]}
+{"args":["find me a "],"expect":["find","me","a"]}
+{"args":["find me a tote board"],"expect":["find","me","a","tote","board"]}
+{"args":["will you take this softsuit"],"expect":["will","you","take","this","softsuit"]}
+{"args":["ill take the cash"],"expect":["i","will","take","the","cash"]}
+{"args":["would you buy my counter television"],"expect":["would","you","buy","my","counter","television"]}
+{"args":["ill take the resume box"],"expect":["i","will","take","the","resume","box"]}
+{"args":["do you have a Arthur"],"expect":["do","you","have","a","arthur"]}
+{"args":["sell this rail"],"expect":["sell","this","rail"]}
+{"args":["do you have a "],"expect":["do","you","have","a"]}
+{"args":["i want to sell my tote board"],"expect":["i","want","to","sell","my","tote","board"]}
+{"args":["can you get me a softsuit"],"expect":["can","you","get","me","a","softsuit"]}
+{"args":["will you take this cash"],"expect":["will","you","take","this","cash"]}
+{"args":["find me a counter television"],"expect":["find","me","a","counter","television"]}
+{"args":["will you take this resume box"],"expect":["will","you","take","this","resume","box"]}
+{"args":["will you take this Arthur"],"expect":["will","you","take","this","arthur"]}
+{"args":["find me a rail"],"expect":["find","me","a","rail"]}
+{"args":["will you take this "],"expect":["will","you","take","this"]}
+{"args":["ill take the tote board"],"expect":["i","will","take","the","tote","board"]}
+{"args":["would you buy my softsuit"],"expect":["would","you","buy","my","softsuit"]}
+{"args":["sell this cash"],"expect":["sell","this","cash"]}
+{"args":["do you have a counter television"],"expect":["do","you","have","a","counter","television"]}
+{"args":["sell this resume box"],"expect":["sell","this","resume","box"]}
+{"args":["can you get me a Arthur"],"expect":["can","you","get","me","a","arthur"]}
+{"args":["i want to sell my rail"],"expect":["i","want","to","sell","my","rail"]}
+{"args":["can you get me a "],"expect":["can","you","get","me","a"]}
+{"args":["will you take this tote board"],"expect":["will","you","take","this","tote","board"]}
+{"args":["find me a softsuit"],"expect":["find","me","a","softsuit"]}
+{"args":["aint"],"expect":["is","not"]}
+{"args":["arent"],"expect":["are","not"]}
+{"args":["aye"],"expect":["yes"]}
+{"args":["cannot"],"expect":["can","not"]}
+{"args":["cant"],"expect":["can","not"]}
+{"args":["couldnt"],"expect":["could","not"]}
+{"args":["coz"],"expect":["because"]}
+{"args":["cuz"],"expect":["because"]}
+{"args":["didnt"],"expect":["did","not"]}
+{"args":["doesnt"],"expect":["does","not"]}
+{"args":["dont"],"expect":["do","not"]}
+{"args":["dunno"],"expect":["do","not","know"]}
+{"args":["evenin"],"expect":["evening"]}
+{"args":["gday"],"expect":["hello"]}
+{"args":["gonna"],"expect":["going","to"]}
+{"args":["gotta"],"expect":["got","to"]}
+{"args":["hasnt"],"expect":["has","not"]}
+{"args":["havent"],"expect":["have","not"]}
+{"args":["hows"],"expect":["how","is"]}
+{"args":["id"],"expect":["i","would"]}
+{"args":["ill"],"expect":["i","will"]}
+{"args":["im"],"expect":["i","am"]}
+{"args":["isnt"],"expect":["is","not"]}
+{"args":["its"],"expect":["it","is"]}
+{"args":["ive"],"expect":["i","have"]}
+{"args":["kk"],"expect":["ok"]}
+{"args":["lemme"],"expect":["let","me"]}
+{"args":["mornin"],"expect":["morning"]}
+{"args":["nah"],"expect":["no"]}
+{"args":["naw"],"expect":["no"]}
+{"args":["nope"],"expect":["no"]}
+{"args":["nothin"],"expect":["nothing"]}
+{"args":["nuthin"],"expect":["nothing"]}
+{"args":["nvm"],"expect":["nevermind"]}
+{"args":["okay"],"expect":["ok"]}
+{"args":["pls"],"expect":["please"]}
+{"args":["plz"],"expect":["please"]}
+{"args":["r"],"expect":["are"]}
+{"args":["shouldnt"],"expect":["should","not"]}
+{"args":["somethin"],"expect":["something"]}
+{"args":["sumthin"],"expect":["something"]}
+{"args":["thats"],"expect":["that","is"]}
+{"args":["theres"],"expect":["there","is"]}
+{"args":["ty"],"expect":["thank","you"]}
+{"args":["u"],"expect":["you"]}
+{"args":["ur"],"expect":["your"]}
+{"args":["wanna"],"expect":["want","to"]}
+{"args":["wasnt"],"expect":["was","not"]}
+{"args":["wat"],"expect":["what"]}
+{"args":["watcha"],"expect":["what","are","you"]}
+{"args":["wats"],"expect":["what","is"]}
+{"args":["whatcha"],"expect":["what","are","you"]}
+{"args":["whats"],"expect":["what","is"]}
+{"args":["wheres"],"expect":["where","is"]}
+{"args":["whos"],"expect":["who","is"]}
+{"args":["wont"],"expect":["will","not"]}
+{"args":["wot"],"expect":["what"]}
+{"args":["wouldnt"],"expect":["would","not"]}
+{"args":["ya"],"expect":["you"]}
+{"args":["yah"],"expect":["you"]}
+{"args":["yall"],"expect":["you"]}
+{"args":["yea"],"expect":["yes"]}
+{"args":["yeah"],"expect":["yes"]}
+{"args":["yep"],"expect":["yes"]}
+{"args":["yer"],"expect":["your"]}
+{"args":["youll"],"expect":["you","will"]}
+{"args":["youre"],"expect":["you","are"]}
+{"args":["youve"],"expect":["you","have"]}
+{"args":["yup"],"expect":["yes"]}
+{"args":["apologise"],"expect":["sorry"]}
+{"args":["apologize"],"expect":["sorry"]}
+{"args":["apology"],"expect":["sorry"]}
+{"args":["appreciate"],"expect":["thank"]}
+{"args":["appreciated"],"expect":["thank"]}
+{"args":["bring"],"expect":["give"]}
+{"args":["cheer"],"expect":["thank"]}
+{"args":["colour"],"expect":["color"]}
+{"args":["farewell"],"expect":["bye"]}
+{"args":["favourite"],"expect":["favorite"]}
+{"args":["fetch"],"expect":["get"]}
+{"args":["gossip"],"expect":["rumor"]}
+{"args":["grab"],"expect":["get"]}
+{"args":["greeting"],"expect":["hello"]}
+{"args":["heya"],"expect":["hello"]}
+{"args":["offence"],"expect":["offense"]}
+{"args":["paycheck"],"expect":["pay"]}
+{"args":["pour"],"expect":["give"]}
+{"args":["rumour"],"expect":["rumor"]}
+{"args":["seeya"],"expect":["bye"]}
+{"args":["serve"],"expect":["give"]}
+{"args":["ta"],"expect":["thank"]}
+{"args":["wage"],"expect":["pay"]}
+{"args":["yo"],"expect":["hello"]}
+{"args":["address"],"expect":["address"]}
+{"args":["addresss"],"expect":["addresss"]}
+{"args":["alias"],"expect":["alias"]}
+{"args":["aliass"],"expect":["aliass"]}
+{"args":["always"],"expect":["always"]}
+{"args":["alwayss"],"expect":["alwayss"]}
+{"args":["anything"],"expect":["anything"]}
+{"args":["anythings"],"expect":["anything"]}
+{"args":["bonus"],"expect":["bonus"]}
+{"args":["bonuss"],"expect":["bonuss"]}
+{"args":["boss"],"expect":["boss"]}
+{"args":["bosss"],"expect":["bosss"]}
+{"args":["building"],"expect":["building"]}
+{"args":["buildings"],"expect":["building"]}
+{"args":["bus"],"expect":["bus"]}
+{"args":["buss"],"expect":["buss"]}
+{"args":["business"],"expect":["business"]}
+{"args":["businesss"],"expect":["businesss"]}
+{"args":["ceiling"],"expect":["ceiling"]}
+{"args":["ceilings"],"expect":["ceiling"]}
+{"args":["cheerss"],"expect":["cheerss"]}
+{"args":["chess"],"expect":["chess"]}
+{"args":["chesss"],"expect":["chesss"]}
+{"args":["chips"],"expect":["chips"]}
+{"args":["chipss"],"expect":["chipss"]}
+{"args":["christmas"],"expect":["christmas"]}
+{"args":["christmass"],"expect":["christmass"]}
+{"args":["class"],"expect":["class"]}
+{"args":["classs"],"expect":["classs"]}
+{"args":["clothing"],"expect":["clothing"]}
+{"args":["clothings"],"expect":["clothing"]}
+{"args":["darling"],"expect":["darling"]}
+{"args":["darlings"],"expect":["darling"]}
+{"args":["does"],"expect":["does"]}
+{"args":["doess"],"expect":["doess"]}
+{"args":["dress"],"expect":["dress"]}
+{"args":["dresss"],"expect":["dresss"]}
+{"args":["dumpling"],"expect":["dumpling"]}
+{"args":["dumplings"],"expect":["dumpling"]}
+{"args":["during"],"expect":["during"]}
+{"args":["durings"],"expect":["during"]}
+{"args":["evenings"],"expect":["evening"]}
+{"args":["everything"],"expect":["everything"]}
+{"args":["everythings"],"expect":["everything"]}
+{"args":["filling"],"expect":["filling"]}
+{"args":["fillings"],"expect":["filling"]}
+{"args":["frosting"],"expect":["frosting"]}
+{"args":["frostings"],"expect":["frosting"]}
+{"args":["gas"],"expect":["gas"]}
+{"args":["gass"],"expect":["gass"]}
+{"args":["glass"],"expect":["glass"]}
+{"args":["glasss"],"expect":["glasss"]}
+{"args":["grass"],"expect":["grass"]}
+{"args":["grasss"],"expect":["grasss"]}
+{"args":["has"],"expect":["has"]}
+{"args":["hass"],"expect":["hass"]}
+{"args":["hers"],"expect":["hers"]}
+{"args":["herss"],"expect":["herss"]}
+{"args":["his"],"expect":["his"]}
+{"args":["hiss"],"expect":["hiss"]}
+{"args":["icing"],"expect":["icing"]}
+{"args":["icings"],"expect":["icing"]}
+{"args":["is"],"expect":["is"]}
+{"args":["iss"],"expect":["iss"]}
+{"args":["itss"],"expect":["itss"]}
+{"args":["kiss"],"expect":["kiss"]}
+{"args":["kisss"],"expect":["kisss"]}
+{"args":["lens"],"expect":["lens"]}
+{"args":["lenss"],"expect":["lenss"]}
+{"args":["less"],"expect":["less"]}
+{"args":["lesss"],"expect":["lesss"]}
+{"args":["lots"],"expect":["lots"]}
+{"args":["lotss"],"expect":["lotss"]}
+{"args":["means"],"expect":["means"]}
+{"args":["meanss"],"expect":["meanss"]}
+{"args":["miss"],"expect":["miss"]}
+{"args":["misss"],"expect":["misss"]}
+{"args":["mornings"],"expect":["morning"]}
+{"args":["news"],"expect":["news"]}
+{"args":["newss"],"expect":["newss"]}
+{"args":["nothing"],"expect":["nothing"]}
+{"args":["nothings"],"expect":["nothing"]}
+{"args":["perhaps"],"expect":["perhaps"]}
+{"args":["perhapss"],"expect":["perhapss"]}
+{"args":["plus"],"expect":["plus"]}
+{"args":["pluss"],"expect":["pluss"]}
+{"args":["press"],"expect":["press"]}
+{"args":["presss"],"expect":["presss"]}
+{"args":["pudding"],"expect":["pudding"]}
+{"args":["puddings"],"expect":["pudding"]}
+{"args":["series"],"expect":["series"]}
+{"args":["seriess"],"expect":["seriess"]}
+{"args":["something"],"expect":["something"]}
+{"args":["somethings"],"expect":["something"]}
+{"args":["sometimes"],"expect":["sometimes"]}
+{"args":["sometimess"],"expect":["sometimess"]}
+{"args":["species"],"expect":["species"]}
+{"args":["speciess"],"expect":["speciess"]}
+{"args":["spring"],"expect":["spring"]}
+{"args":["springs"],"expect":["spring"]}
+{"args":["status"],"expect":["status"]}
+{"args":["statuss"],"expect":["statuss"]}
+{"args":["sterling"],"expect":["sterling"]}
+{"args":["sterlings"],"expect":["sterling"]}
+{"args":["string"],"expect":["string"]}
+{"args":["strings"],"expect":["string"]}
+{"args":["stuffing"],"expect":["stuffing"]}
+{"args":["stuffings"],"expect":["stuffing"]}
+{"args":["thankss"],"expect":["thankss"]}
+{"args":["this"],"expect":["this"]}
+{"args":["thiss"],"expect":["thiss"]}
+{"args":["thus"],"expect":["thus"]}
+{"args":["thuss"],"expect":["thuss"]}
+{"args":["topping"],"expect":["topping"]}
+{"args":["toppings"],"expect":["topping"]}
+{"args":["us"],"expect":["us"]}
+{"args":["uss"],"expect":["uss"]}
+{"args":["versus"],"expect":["versus"]}
+{"args":["versuss"],"expect":["versuss"]}
+{"args":["was"],"expect":["was"]}
+{"args":["wass"],"expect":["wass"]}
+{"args":["wedding"],"expect":["wedding"]}
+{"args":["weddings"],"expect":["wedding"]}
+{"args":["yess"],"expect":["yess"]}
+{"args":["a beers"],"expect":["a","beer"]}
+{"args":["an beers"],"expect":["an","beer"]}
+{"args":["another beers"],"expect":["another","beer"]}
+{"args":["couple beers"],"expect":["couple","beer"]}
+{"args":["dozen beers"],"expect":["dozen","beer"]}
+{"args":["eight beers"],"expect":["eight","beer"]}
+{"args":["eleven beers"],"expect":["eleven","beer"]}
+{"args":["few beers"],"expect":["few","beer"]}
+{"args":["five beers"],"expect":["five","beer"]}
+{"args":["four beers"],"expect":["four","beer"]}
+{"args":["nine beers"],"expect":["nine","beer"]}
+{"args":["one beers"],"expect":["one","beer"]}
+{"args":["pair beers"],"expect":["pair","beer"]}
+{"args":["seven beers"],"expect":["seven","beer"]}
+{"args":["single beers"],"expect":["single","beer"]}
+{"args":["six beers"],"expect":["six","beer"]}
+{"args":["ten beers"],"expect":["ten","beer"]}
+{"args":["three beers"],"expect":["three","beer"]}
+{"args":["twelve beers"],"expect":["twelve","beer"]}
+{"args":["two beers"],"expect":["two","beer"]}
+{"args":["boxes"],"expect":["box"]}
+{"args":["churches"],"expect":["church"]}
+{"args":["dishes"],"expect":["dish"]}
+{"args":["glasses"],"expect":["glass"]}
+{"args":["ladies"],"expect":["lady"]}
+{"args":["flies"],"expect":["fly"]}
+{"args":["pies"],"expect":["pie"]}
+{"args":["buses"],"expect":["buse"]}
+{"args":["taxis"],"expect":["taxis"]}
+{"args":["menus"],"expect":["menus"]}
+{"args":["ales"],"expect":["ale"]}
+{"args":["axes"],"expect":["axe"]}
+{"args":["foxes"],"expect":["fox"]}
+{"args":["wishes"],"expect":["wish"]}
+{"args":["classes"],"expect":["class"]}
+{"args":["bosses"],"expect":["boss"]}
+{"args":["cities"],"expect":["city"]}
+{"args":["toys"],"expect":["toy"]}
+{"args":["days"],"expect":["day"]}
+{"args":["keys"],"expect":["key"]}
+{"args":["cats"],"expect":["cat"]}
+{"args":["ss"],"expect":["ss"]}
+{"args":["sss"],"expect":["sss"]}
+{"args":["ies"],"expect":["ies"]}
+{"args":["xes"],"expect":["xes"]}
+{"args":["ches"],"expect":["che"]}
+{"args":["s"],"expect":["s"]}
+{"args":["   \t  "],"expect":[]}
+{"args":["\t"],"expect":[]}
+{"args":["a\nb"],"expect":["a","b"]}
+{"args":["<drink> please"],"expect":["xslotx","please"]}
+{"args":["< item >"],"expect":["item"]}
+{"args":["<item_name>"],"expect":["xslotx"]}
+{"args":["<a1>"],"expect":["a1"]}
+{"args":["the <item> and <drink>"],"expect":["the","xslotx","and","xslotx"]}
+{"args":["<>"],"expect":[]}
+{"args":["x<item>y"],"expect":["x","xslotx","y"]}
+{"args":["don't"],"expect":["do","not"]}
+{"args":["won't"],"expect":["will","not"]}
+{"args":["can't"],"expect":["can","not"]}
+{"args":["i'm"],"expect":["i","am"]}
+{"args":["y'all"],"expect":["you"]}
+{"args":["rock'n'roll"],"expect":["rocknroll"]}
+{"args":["don’t"],"expect":["do","not"]}
+{"args":["‘quoted’"],"expect":["quoted"]}
+{"args":["“double”"],"expect":["double"]}
+{"args":["\"plain\""],"expect":["plain"]}
+{"args":["`tick`"],"expect":["tick"]}
+{"args":["it’s ’’"],"expect":["it","is"]}
+{"args":["o'clock"],"expect":["oclock"]}
+{"args":["café"],"expect":["caf"]}
+{"args":["naïve"],"expect":["na","ve"]}
+{"args":["日本"],"expect":[]}
+{"args":["ÀÉÎ"],"expect":[]}
+{"args":["Ünïcödé"],"expect":["n","c","d"]}
+{"args":["ﬁne"],"expect":["ne"]}
+{"args":["x²"],"expect":["x"]}
+{"args":["½ beer"],"expect":["beer"]}
+{"args":["20 beers"],"expect":["20","beer"]}
+{"args":["021 coffees"],"expect":["021","coffee"]}
+{"args":["3.5"],"expect":["3","5"]}
+{"args":["1,000 cats"],"expect":["1","000","cat"]}
+{"args":["#4"],"expect":["4"]}
+{"args":["a-b-c"],"expect":["a","b","c"]}
+{"args":["a_b"],"expect":["a","b"]}
+{"args":["e-mail"],"expect":["e","mail"]}
+{"args":["re:work"],"expect":["re","work"]}
+{"args":["what?!"],"expect":["what"]}
+{"args":["gimme gimme"],"expect":["give","me","give","me"]}
+{"args":["ain't"],"expect":["is","not"]}
+{"args":["innit"],"expect":["innit"]}
+{"args":["4 me"],"expect":["4","me"]}
+{"args":["2 u"],"expect":["2","you"]}
+{"args":["omg"],"expect":["omg"]}
+{"args":[5],"expect":[]}
+{"args":[["a"]],"expect":[]}

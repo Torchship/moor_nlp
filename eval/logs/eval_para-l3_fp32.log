@@ -1,0 +1,7 @@
+nohup: ignoring input
+para-l3/fp32             word      sink=0 cal={'tau': 0.61, 'margin': 0.11, 'tau_side_effect': 0.63} test ok 35/268 wrong 12 noneFA 18/363
+para-l3/fp32             word      sink=1 cal={'tau': 0.61, 'margin': 0.11, 'tau_side_effect': 0.63} test ok 35/268 wrong 12 noneFA 17/363
+para-l3/fp32             something sink=0 cal={'tau': 0.61, 'margin': 0.11, 'tau_side_effect': 0.67} test ok 32/268 wrong 12 noneFA 11/363
+para-l3/fp32             something sink=1 cal={'tau': 0.61, 'margin': 0.11, 'tau_side_effect': 0.67} test ok 32/268 wrong 12 noneFA 10/363
+para-l3/fp32             drop      sink=0 cal={'tau': 0.58, 'margin': 0.14, 'tau_side_effect': 0.69} test ok 31/268 wrong 12 noneFA 7/363
+para-l3/fp32             drop      sink=1 cal={'tau': 0.58, 'margin': 0.14, 'tau_side_effect': 0.69} test ok 31/268 wrong 12 noneFA 7/363

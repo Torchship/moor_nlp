@@ -1,0 +1,163 @@
+{
+ "e5-small/qint8-vnni|False|0.005": {
+  "cal": [
+   0.92,
+   0.92,
+   0.04
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 36,
+   "wrong": 0,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 94,
+   "wrong": 3,
+   "none": 1312,
+   "fa": 3,
+   "side_bad": 3
+  }
+ },
+ "e5-small/qint8-vnni|False|0.01": {
+  "cal": [
+   0.92,
+   0.925,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 43,
+   "wrong": 7,
+   "none": 363,
+   "fa": 6,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually",
+    "quit"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 114,
+   "wrong": 11,
+   "none": 1312,
+   "fa": 12,
+   "side_bad": 4
+  }
+ },
+ "e5-small/qint8-vnni|False|0.02": {
+  "cal": [
+   0.905,
+   0.905,
+   0.01
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 83,
+   "wrong": 12,
+   "none": 363,
+   "fa": 15,
+   "side_bad": 14,
+   "fa_lines": [
+    "can i get a credit line",
+    "i got a job for you actually",
+    "quit",
+    "yes"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 233,
+   "wrong": 29,
+   "none": 1312,
+   "fa": 32,
+   "side_bad": 18
+  }
+ },
+ "e5-small/qint8-vnni|True|0.005": {
+  "cal": [
+   0.3,
+   0.3,
+   0.035
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 53,
+   "wrong": 1,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 4,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 131,
+   "wrong": 4,
+   "none": 1312,
+   "fa": 3,
+   "side_bad": 4
+  }
+ },
+ "e5-small/qint8-vnni|True|0.01": {
+  "cal": [
+   0.915,
+   0.915,
+   0.015
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 53,
+   "wrong": 0,
+   "none": 363,
+   "fa": 3,
+   "side_bad": 3,
+   "fa_lines": [
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 154,
+   "wrong": 8,
+   "none": 1312,
+   "fa": 9,
+   "side_bad": 5
+  }
+ },
+ "e5-small/qint8-vnni|True|0.02": {
+  "cal": [
+   0.905,
+   0.905,
+   0.01
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 83,
+   "wrong": 12,
+   "none": 363,
+   "fa": 6,
+   "side_bad": 14,
+   "fa_lines": [
+    "can i get a credit line",
+    "i got a job for you actually"
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 226,
+   "wrong": 29,
+   "none": 1312,
+   "fa": 12,
+   "side_bad": 18
+  }
+ }
+}
