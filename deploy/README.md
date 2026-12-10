@@ -80,8 +80,8 @@ lexical.
 
 ## 3. In the game, once (as a wizard)
 
-Bind the verbs, then make `:match` call the library with the MOO matcher as its fallback. The top-level README,
-"Install in the game", has the code. After that:
+Bind `:match`, `:tokens` and `native_status` to the library. The code is in the top-level README, under
+"Install in the game". Torchship has had this done since 2026-12-10, with the MOO pipeline verbs deleted. After that:
 
 ```moo
 ;$intent_matcher:native_status()
@@ -105,5 +105,6 @@ torchship-web-host`. The compose file does not change again.
 
 - **To an older build:** point the link back, then restart the daemon:
   `docker run --rm -v torchship-moor-nlp:/v alpine ln -sfn <commit> /v/current`
-- **Off entirely:** remove the `--native-library` line and recreate the daemon. The MOO wrapper falls back to
-  `:match_moo` when the native verb raises, so nothing in the database needs undoing.
+- **Off entirely:** first put the MOO matcher back from `ref/verbs.moo`: program the deleted verbs, and program
+  `:match` and `:tokens`, which makes them MOO verbs again. Then remove the `--native-library` line and recreate
+  the daemon. Without the library and without those verbs, NPCs understand no speech.

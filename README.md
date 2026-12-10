@@ -146,7 +146,10 @@ On the held-out test split, the rescue answers 65 of 268 in-scope lines the lexi
   * Phrase tables are keyed by their content and `.drop_phrases`, so an edited phrase can never be served from a stale table.
   * Line vectors are cached (4,096).
 * **Bounded waits.** A line waits at most `MOOR_NLP_DEADLINE_MS` (150 ms) for the encoder. When the encoder is busy, or a set's table is not built yet, the line stays lexical. A lexical match takes milliseconds.
-* **Fallback.** If the native verb raises (library not loaded, model failed, a panic), `:match` falls back to the MOO port `:match_moo`, which gives the same lexical answers.
+* **Failures.**
+  * If the model fails to load, the library stays lexical.
+  * A panic inside the library reaches MOO as an `E_INVARG`, and the library keeps working.
+  * If the library is not loaded at all, `:match` raises, and the NPC treats the line as not understood. There is no MOO fallback on Torchship any more; `ref/verbs.moo` has the old MOO matcher.
 
 ### 10. What the NPC does with the result
 
@@ -190,22 +193,24 @@ moor-daemon ... --native-library /opt/moor-nlp/lib/libmoor_nlp.so
 Then, as a wizard:
 
 ```moo
-add_verb($intent_matcher, {#36, "rxd", "native_match"}, {"this", "none", "this"});
-set_verb_native($intent_matcher, "native_match", "moor_nlp", "match");
+set_verb_native($intent_matcher, "match", "moor_nlp", "match");
+set_verb_native($intent_matcher, "tokens", "moor_nlp", "tokens");
 add_verb($intent_matcher, {#36, "rxd", "native_status"}, {"this", "none", "this"});
 set_verb_native($intent_matcher, "native_status", "moor_nlp", "status");
 ```
 
-Rename the MOO `:match` to `:match_moo` and give `:match` this body, so that the MOO port answers whenever the native call raises (library not loaded, verb unbound...). Argument errors still raise in the caller, as before:
+Torchship runs it this way since 2026-12-10, with no MOO fallback. The library parses every line. The MOO pipeline verbs (`build_index`, `index_for`, `lexicon`, `lexicon_for`, `find_items`, `score_tokens`, `negated`, `correct`, `content_guard`, `same_family`, `slots_for`, `resolve_entity`, `entity_words`, `strip_greeting`, `polarity_guard`, `words_only`) and the `.index_cache`/`.cache_order` properties were deleted.
 
-```moo
-try
-  return this:native_match(@args);
-except e (ANY)
-  e[1] in {E_ARGS, E_TYPE} && raise(e[1], e[2]);
-  return this:match_moo(@args);
-endtry
-```
+What stays in MOO on `$intent_matcher`:
+
+* the word tables and dials the library reads;
+* `:record`, `:note_failure`, `:note_near_miss`, `:review_near_miss` and `:run_probe`;
+* `:entity_labels` and `:entity_labels_all`, which the library calls back;
+* `:word_like` and `:lev`, which `#383:clarify_shares_word` uses.
+
+`ref/verbs.moo` is the MOO matcher as it was at rev 26, verb for verb. To go back to it, program those verbs again from that file and set `:match` and `:tokens` from it, which makes them MOO verbs again.
+
+If the daemon starts without the library, `:match` raises. Callers treat that as "not understood": `#383:handle_spoken_intent` logs it to `.failures` and the NPC gives a puzzled look. No NPC understands speech until the library is back.
 
 To build the phrase tables at startup instead of on each set's first line, bind `warm` too and call it from an `on_server_started` hook (`#0:register_server_started_hook($intent_matcher)`):
 
@@ -256,7 +261,7 @@ Staff review them with `@nearmiss` (on the builder class, staff only):
 | `@nearmiss/drop <n>` | discard it; that line is not kept again |
 | `@nearmiss/undo <review>` / `@nearmiss/reviews` | take a confirm/none back out / the last reviews |
 
-`:review_near_miss` does the work. Confirm and none bump `.rev` and run `:run_probe()` before and after; a change that makes the probe set worse is reverted and the lines it broke are shown. Both copies of the matcher pick the new phrase up on the next line: the MOO index is keyed by `.rev`, and the library rebuilds its config when `extra_phrases` changes and keys its phrase tables by content. `tests/reviewed_phrases.rs` checks that the port hears reviewed phrases (including NONE ones) as the MOO does.
+`:review_near_miss` does the work. Confirm and none bump `.rev` and run `:run_probe()` before and after; a change that makes the probe set worse is reverted and the lines it broke are shown. The library picks the new phrase up on the next line: it rebuilds its config when `extra_phrases` changes, and keys its phrase tables by content. `tests/reviewed_phrases.rs` checks that the port hears reviewed phrases (including NONE ones) as the MOO does.
 
 ## Tests
 

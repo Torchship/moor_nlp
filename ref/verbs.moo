@@ -1,3 +1,5 @@
+# $intent_matcher MOO verbs at rev 26 (2026-12-10), the last MOO matcher before the cutover to the native library.
+# Verified byte-identical to the live verbs before :match and :tokens were made native and the pipeline verbs deleted.
 === verb tokens {"this", "none", "this"}
 ":tokens(STR text) => LIST of normalized tokens.";
 "  Lower-cased; curly quotes and apostrophes folded (don't -> dont); <slot> placeholders become the token xslotx; anything not a-z/0-9 splits words. Each word then goes through .slang (gimme -> give me, dont -> do not), a light plural stemmer (:stem) and .canon (hiya -> hello, cheers -> thank). Phrases and speech are tokenized the same way, so both sides always agree.";
