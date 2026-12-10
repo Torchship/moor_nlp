@@ -1,0 +1,570 @@
+{
+ "base": {
+  "params": {
+   "tau": 0.91,
+   "m": 0.015,
+   "tse": 0.92,
+   "mse": 0.04
+  },
+  "test": {
+   "ins": 268,
+   "ok": 65,
+   "wrong": 4,
+   "none": 363,
+   "fa": 3,
+   "side_fa": 3,
+   "pipe_ok": 154,
+   "pipe_ins": 381,
+   "pipe_fa": 42,
+   "pipe_none": 402,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ]
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 161,
+   "wrong": 7,
+   "none": 1312,
+   "fa": 9,
+   "side_fa": 3,
+   "pipe_ok": 458,
+   "pipe_ins": 1176,
+   "pipe_fa": 185,
+   "pipe_none": 1488,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "u",
+     "identity_query"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "who's in your corner",
+     "friend_query",
+     "contacts"
+    ]
+   ]
+  }
+ },
+ "agree|0.01": {
+  "params": [
+   0.9,
+   0.005,
+   0.9
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 84,
+   "wrong": 9,
+   "none": 363,
+   "fa": 15,
+   "side_fa": 19,
+   "pipe_ok": 173,
+   "pipe_ins": 381,
+   "pipe_fa": 54,
+   "pipe_none": 402,
+   "fa_lines": [
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i need a mortgage",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "anybody you could point me to",
+     "contacts",
+     "vouch"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ]
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 231,
+   "wrong": 17,
+   "none": 1312,
+   "fa": 21,
+   "side_fa": 20,
+   "pipe_ok": 528,
+   "pipe_ins": 1176,
+   "pipe_fa": 197,
+   "pipe_none": 1488,
+   "fa_lines": [
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i need a mortgage",
+     "work"
+    ],
+    [
+     "u",
+     "identity_query"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "anybody you could point me to",
+     "contacts",
+     "vouch"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "so what's your job",
+     "self_query",
+     "work"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ],
+    [
+     "whats your handle",
+     "identity_query",
+     "self_query"
+    ],
+    [
+     "who's in your corner",
+     "friend_query",
+     "contacts"
+    ]
+   ]
+  }
+ },
+ "linear|0.01": {
+  "params": [
+   0.08,
+   0.88,
+   0.88,
+   0.005
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 71,
+   "wrong": 8,
+   "none": 363,
+   "fa": 3,
+   "side_fa": 3,
+   "pipe_ok": 160,
+   "pipe_ins": 381,
+   "pipe_fa": 42,
+   "pipe_none": 402,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "can you make an introduction for me",
+     "vouch",
+     "identity_request"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ]
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 205,
+   "wrong": 16,
+   "none": 1312,
+   "fa": 11,
+   "side_fa": 3,
+   "pipe_ok": 502,
+   "pipe_ins": 1176,
+   "pipe_fa": 187,
+   "pipe_none": 1488,
+   "fa_lines": [
+    [
+     "do you have wifi",
+     "menu_query"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i like this song",
+     "compliment"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "can you make an introduction for me",
+     "vouch",
+     "identity_request"
+    ],
+    [
+     "got any pals around",
+     "friend_query",
+     "contacts"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ],
+    [
+     "whats your handle",
+     "identity_query",
+     "self_query"
+    ],
+    [
+     "who's in your corner",
+     "friend_query",
+     "contacts"
+    ]
+   ]
+  }
+ },
+ "agree|0.02": {
+  "params": [
+   0.89,
+   0.005,
+   0.89
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 90,
+   "wrong": 12,
+   "none": 363,
+   "fa": 18,
+   "side_fa": 23,
+   "pipe_ok": 179,
+   "pipe_ins": 381,
+   "pipe_fa": 57,
+   "pipe_none": 402,
+   "fa_lines": [
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i need a mortgage",
+     "work"
+    ],
+    [
+     "sell me a ship",
+     "sell"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "anybody you could point me to",
+     "contacts",
+     "vouch"
+    ],
+    [
+     "i'm through with this gig",
+     "job_quit",
+     "work"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ],
+    [
+     "what's new with you",
+     "wellbeing_query",
+     "menu_query"
+    ]
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 251,
+   "wrong": 29,
+   "none": 1312,
+   "fa": 32,
+   "side_fa": 26,
+   "pipe_ok": 548,
+   "pipe_ins": 1176,
+   "pipe_fa": 208,
+   "pipe_none": 1488,
+   "fa_lines": [
+    [
+     "do you have wifi",
+     "menu_query"
+    ],
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i like this song",
+     "compliment"
+    ],
+    [
+     "i need a mortgage",
+     "work"
+    ],
+    [
+     "sell me a ship",
+     "sell"
+    ],
+    [
+     "u",
+     "identity_query"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "anybody you could point me to",
+     "contacts",
+     "vouch"
+    ],
+    [
+     "got any pals around",
+     "friend_query",
+     "contacts"
+    ],
+    [
+     "i need someone to back me",
+     "vouch",
+     "friend_query"
+    ],
+    [
+     "i take it back",
+     "apology",
+     "buy"
+    ],
+    [
+     "i'm through with this gig",
+     "job_quit",
+     "work"
+    ],
+    [
+     "need some gear for the shift",
+     "job_loan",
+     "job_report"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "so what's your job",
+     "self_query",
+     "work"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ],
+    [
+     "what's new with you",
+     "wellbeing_query",
+     "menu_query"
+    ],
+    [
+     "whats your handle",
+     "identity_query",
+     "self_query"
+    ],
+    [
+     "where's your local",
+     "place_query",
+     "self_query"
+    ],
+    [
+     "who's in your corner",
+     "friend_query",
+     "contacts"
+    ]
+   ]
+  }
+ },
+ "linear|0.02": {
+  "params": [
+   0.08,
+   0.88,
+   0.88,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 71,
+   "wrong": 8,
+   "none": 363,
+   "fa": 3,
+   "side_fa": 3,
+   "pipe_ok": 160,
+   "pipe_ins": 381,
+   "pipe_fa": 42,
+   "pipe_none": 402,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "can you make an introduction for me",
+     "vouch",
+     "identity_request"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ]
+   ]
+  },
+  "all": {
+   "ins": 765,
+   "ok": 211,
+   "wrong": 25,
+   "none": 1312,
+   "fa": 17,
+   "side_fa": 3,
+   "pipe_ok": 508,
+   "pipe_ins": 1176,
+   "pipe_fa": 193,
+   "pipe_none": 1488,
+   "fa_lines": [
+    [
+     "do you have wifi",
+     "menu_query"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i like this song",
+     "compliment"
+    ],
+    [
+     "sure",
+     "thanks"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "can you make an introduction for me",
+     "vouch",
+     "identity_request"
+    ],
+    [
+     "got any pals around",
+     "friend_query",
+     "contacts"
+    ],
+    [
+     "let's get acquainted, who are you",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "what are you after",
+     "need",
+     "identity_query"
+    ],
+    [
+     "whats your handle",
+     "identity_query",
+     "self_query"
+    ],
+    [
+     "who are the people you deal with",
+     "contacts",
+     "friend_query"
+    ],
+    [
+     "who's in your corner",
+     "friend_query",
+     "contacts"
+    ]
+   ]
+  }
+ }
+}

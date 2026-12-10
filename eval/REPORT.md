@@ -237,3 +237,22 @@ What the MOO touched: read-only `moo_eval` calls. The matcher's index cache was 
 ### Addendum: employer offers in the sink
 
 In the torchship-dev game copy, the one remaining false accept, "i got a job for you actually" → `work`, was the line a player says when *offering* work. Five employer offers ("i got a job for you", "i have a job for you", "i got work for you", "i have a gig for you", "want to work for me?") were added to `none_exemplars.txt` (186 lines). The test split now reads rescued 65/268, wrong 4, FA 0/363. These exemplars paraphrase a test line, so the FA figure is optimistic; recall is unchanged.
+
+## 7. Combining the lexical and semantic scores (`combine.py`, 2026-12-10)
+
+Question: does the word matcher's score help the rescue decide? Same rows, cached e5 fp32 scores (word slots, exemplar
+sink), dev-calibrated, test reported. `lex(i)` is the lexical score of intent i when it is the lexical top or runner-up,
+else 0.
+
+| rule (cap = NONE false-accept limit on dev) | test rescued | wrong | FA /363 |
+|---|---|---|---|
+| shipped (tau .91, m .015, tse .92, mse .04) | 65/268 | 4 | 3 |
+| re-tuned, no lexical term (w 0, tau .91, m .005), cap 1% | 78 | 7 | 3 |
+| linear `sem + w·lex`, best w (.08) at cap 1% | 71 | 8 | 3 |
+| linear, w .05 / .10 / .15 at cap 1% | 69 / 69 / 63 | 7 / 8 / 4 | 3 |
+| "agree": also accept when sem top = lexical top/runner-up, sem ≥ .90, cap 1% | 84 | 9 | **15** |
+
+Adding the lexical score makes no setting better than the semantic score alone at the same false-accept rate. The
+lexical matcher's near misses lean the same way as the model on both right and wrong lines ("i need a mortgage" →
+work, "give me a ride" → buy both have lexical support), so agreement adds false accepts as fast as rescues.
+**Not integrated.** The only gain in the table comes from re-tuning the shipped margin, which is a separate decision.
