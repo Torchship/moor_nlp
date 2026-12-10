@@ -1,6 +1,6 @@
 //! # nlp-core
 //!
-//! A pure-Rust port of Torchship's NPC speech matcher, `$intent_matcher` (MOO, v2.0, rev 17):
+//! A pure-Rust port of Torchship's NPC speech matcher, `$intent_matcher` (MOO, v2.0, rev 18):
 //! the same tokenizer, phrase index, typo repair, IDF-weighted F-score, guards, rules and result
 //! map, verb for verb. The goal is exact parity: every golden case recorded from the live MOO
 //! must give the same result here (see `tests/golden.rs`).

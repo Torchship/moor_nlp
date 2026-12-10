@@ -462,7 +462,8 @@ return {tk, fixes};
 "    items    LIST of {generic, price, display_name, qty} found in the line (menu entries; slot terms give {term, term, 0, term});";
 "    negated  1 when the line turns the request down; such a line is never a MATCH on a side-effect intent;";
 "    clarify  0 when no clarify question should be asked; matcher \"v2\"; version.";
-"  options: menu (a :menu_match_pool LIST), slot_terms (MAP slot -> LIST of extra words for that slot), drop (LIST of words to ignore, e.g. the NPC's names), last_order (LIST of item entries this speaker last got from this NPC, for 'another'), debug.";
+"  options: menu (a :menu_match_pool LIST), slot_terms (MAP slot -> LIST of extra words for that slot), drop (LIST of words to ignore, e.g. the NPC's names), last_order (LIST of item entries this speaker last got from this NPC, for 'another' and 'how much was that'), context (MAP, given only while this speaker's last exchange with the NPC is fresh: intent = what the NPC last answered), debug.";
+"  Conversation context (rev 18): with a context, a line made only of .ack_words and filler, with at least one marked word and no 'you' ('no problem', 'sure, just let me know'), is an acknowledgement unless the word scores already found a request: status NONE, reason 'acknowledgement', clarify 0. With a last order and a menu, a price question made only of .back_ref_words with a marked word ('how much was that', 'what do i owe you') asks the price of that order.";
 "  Pipeline: :tokens -> drop names -> :find_items (menu items, typos, quantities; each becomes xslotx) -> :correct (typos against the intent words) -> :score_tokens (IDF-weighted phrase F-score over the cached index) -> rules: polarity (compliment/insult), negation guard, price and menu questions, repeat, bare item order.";
 {speech, profiles, ?scoped = {}, ?options = []} = args;
 typeof(options) == TYPE_MAP || (options = []);
@@ -562,6 +563,11 @@ if (!items && rep_only && !negated && menu && maphaskey(full, "buy"))
     forced = "-buy";
     reason = "nothing to repeat";
   endif
+elseif (!items && !negated && menu && maphaskey(full, "price_query") && (price_cue || "owe" in tk) && (last = `options["last_order"] ! ANY => {}') && this:words_only(content, this.back_ref_words))
+  "'How much was that?': a price question that names nothing but the last order (.back_ref_words, one marked word) asks what that order cost.";
+  order = last;
+  forced = "price_query";
+  reason = "price of the last order";
 elseif (items && price_cue && maphaskey(full, "price_query"))
   forced = "price_query";
   reason = "price of a named item";
@@ -576,6 +582,19 @@ elseif (items && !negated && maphaskey(full, "buy"))
   if (!rest || top in {"buy", "repeat", ""} || (!(top in {"price_query", "menu_query", "sell", "fence_sell", "gift_prefs"}) && tops < threshold + 0.15))
     forced = "buy";
     reason = rest ? "menu item with a request" | "bare menu item";
+  endif
+endif
+"Acknowledgement: just after this NPC answered the speaker (options context), 'no problem', 'sure, just let me know' or 'yes' with nothing pending is the speaker acknowledging the answer, not a compliment or a new request. Not when the word scores already found a request (top intent over the threshold and not a pleasantry).";
+ctx = `options["context"] ! ANY => []';
+if (!forced && !items && typeof(ctx) == TYPE_MAP && ctx && tk && !has_you && this:words_only(content || tk, this.ack_words))
+  top = "";
+  tops = -1.0;
+  for v, id in (sc)
+    v[1] > tops && ((top = id) || 1) && (tops = v[1]);
+  endfor
+  if (!(tops >= threshold && top != "NONE" && !(top in this.social_intents)))
+    forced = "-ack";
+    reason = "acknowledgement";
   endif
 endif
 "Polarity: 'you look like shit' is no compliment; 'nice jacket' is one.";
@@ -617,6 +636,9 @@ if (forced == "-buy")
   status = "NONE";
   rows = {["intent" -> "buy", "score" -> threshold - 0.01, "phrase" -> "(rule) " + reason, "speech_act" -> "request", "topic" -> "commerce"], @rows};
   best = rows[1];
+elseif (forced == "-ack")
+  status = "NONE";
+  clarify = 0;
 elseif (!rows || best["intent"] == "NONE")
   status = "NONE";
   reason = reason || "junk class";
@@ -639,7 +661,7 @@ if (negated && status != "NONE" && best["intent"] in this.side_effect_intents)
   clarify = 0;
 endif
 result = ["status" -> status, "intent" -> status == "MATCH" ? best["intent"] | "NONE", "score" -> best["score"], "ranked" -> rows[1..min(5, $)], "runner_up" -> second, "reason" -> reason, "items" -> { {it[2][2], it[2][3], it[2][4], it[3]} for it in (items) }, "negated" -> negated, "clarify" -> clarify, "matcher" -> "v2", "version" -> this.version];
-forced == "repeat" && (result["items"] = order);
+forced == "repeat" || reason == "price of the last order" && (result["items"] = order);
 fixes && (result["fixes"] = fixes);
 if (status == "MATCH")
   slots = this:slots_for(speech, `full[best["intent"]] ! ANY => []', best["phrase"]);
@@ -683,7 +705,7 @@ this.index_cache = cache;
 this.cache_order = order;
 return lex;
 === verb run_probe {"this", "none", "this"}
-":run_probe([INT verbose]) => {INT right, INT total, LIST rows}. Staff regression: classify every .probe_set line {npc name, line, expected} with this matcher, as the NPC would for Vesper's character, and compare. Expected 'a|b' accepts any; AMBIGUOUS/NONE compare to status. Read-only (no handler runs). Rows: {ok, npc, line, status, intent, score, items, reason, ms}.";
+":run_probe([INT verbose]) => {INT right, INT total, LIST rows}. Staff regression: classify every .probe_set line {npc name, line, expected[, context intent]} with this matcher, as the NPC would for Vesper's character, and compare. Expected 'a|b' accepts any; AMBIGUOUS/NONE compare to status. Vesper's live conversation never leaks in: context is set only by a row's 4th element. Read-only (no handler runs). Rows: {ok, npc, line, status, intent, score, items, reason, ms}.";
 {?verbose = 0} = args;
 npcs = ["Phlox" -> toobj("#00C468-9FAB0F542B"), "Artem" -> toobj("#01DEAC-A002E6BAD6"), "Ava" -> toobj("#0EB857-A1C5F6E820"), "Charlotte" -> toobj("#02E43E-A1957F1B84"), "Harry" -> toobj("#0044DF-A18E575CAD")];
 who = toobj("#0000FC-A18ADDBF18");
@@ -692,9 +714,11 @@ rows = {};
 last = ["Phlox" -> {{#-1, 182, "bottle of beer", 1}}, "Artem" -> {{#-1, 103, "coffee", 1}}];
 for c in (this.probe_set)
   ticks_left() < 200000 && suspend(0);
-  {name, line, want} = c;
+  {name, line, want, ?ctx = ""} = c;
   n = npcs[name];
   opts = n:intent_options(who);
+  maphaskey(opts, "context") && (opts = mapdelete(opts, "context"));
+  ctx && (opts["context"] = ["intent" -> ctx]);
   maphaskey(last, name) && (opts["last_order"] = last[name]);
   r = this:match(line, n:intent_profiles_for(), {}, opts);
   got = r["status"] == "MATCH" ? r["intent"] | r["status"];
@@ -997,7 +1021,8 @@ for id in ({"compliment", "insult"})
     sc[id] = v;
   endif
 endfor
-return sc;=== verb entity_labels_all {"this", "none", "this"}
+return sc;
+=== verb entity_labels_all {"this", "none", "this"}
 ":entity_labels_all(LIST objs) => LIST of LIST of STR, one :entity_labels list per object, in order. The native matcher (moor_nlp) calls this once per line instead of :entity_labels once per object.";
 {objs} = args;
 out = {};
@@ -1006,3 +1031,14 @@ for o in (objs)
   out = {@out, this:entity_labels(o)};
 endfor
 return out;
+=== verb words_only {"this", "none", "this"}
+":words_only(LIST words, MAP set) => BOOL: every word is a key of <set> and at least one has a true value (a marked word). Used by :match's context rules with .ack_words and .back_ref_words.";
+{words, set} = args;
+marked = 0;
+for t in (words)
+  if (!maphaskey(set, t))
+    return 0;
+  endif
+  set[t] && (marked = 1);
+endfor
+return marked;

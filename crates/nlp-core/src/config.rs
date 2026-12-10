@@ -91,6 +91,24 @@ pub struct Config {
     pub unknown_weight: f64,
     pub max_fixes: i64,
     pub cache_max: usize,
+    /// rev 18 context rules: word -> marked (a line of these words, one marked, is an
+    /// acknowledgement just after the NPC answered)
+    pub ack_words: HashMap<String, bool>,
+    /// word -> marked: a price question of these words alone asks about the last order
+    pub back_ref_words: HashMap<String, bool>,
+}
+
+/// `[word -> truthy]` (a MOO map); a missing property is an empty map, so the rule never fires.
+fn marked_words(m: &VMap, k: &str) -> HashMap<String, bool> {
+    let mut out = HashMap::new();
+    if let Some(Val::Map(s)) = m.get_str(k) {
+        for (w, v) in s.iter() {
+            if let Some(w) = w.as_str() {
+                out.insert(lc(w), v.truthy());
+            }
+        }
+    }
+    out
 }
 
 fn need<'a>(m: &'a VMap, k: &str) -> Result<&'a Val> {
@@ -245,6 +263,8 @@ impl Config {
             unknown_weight: num(m, "unknown_weight")?,
             max_fixes: int(m, "max_fixes")?,
             cache_max: m.get_str("cache_max").and_then(Val::as_int).unwrap_or(40).max(1) as usize,
+            ack_words: marked_words(m, "ack_words"),
+            back_ref_words: marked_words(m, "back_ref_words"),
         })
     }
 
@@ -264,8 +284,20 @@ impl Config {
         "item_stopwords", "measure_words", "drop_phrases", "cardinals", "extra_phrases",
         "transaction_verbs", "intent_families", "exact_lines", "one_word_ok", "guard_intents",
         "threshold", "beta", "slot_weight", "ambiguity_ratio", "clarify_floor", "unknown_weight",
-        "max_fixes", "cache_max",
+        "max_fixes", "cache_max", "ack_words", "back_ref_words",
     ];
+
+    /// `:words_only(words, set)`: every word is in <set> and at least one is marked.
+    pub fn words_only<S: AsRef<str>>(words: &[S], set: &HashMap<String, bool>) -> bool {
+        let mut marked = false;
+        for w in words {
+            match set.get(&lc(w.as_ref())) {
+                None => return false,
+                Some(m) => marked |= *m,
+            }
+        }
+        marked
+    }
 
     pub fn is_cardinal(&self, w: &str) -> bool {
         self.cardinals.contains_key(&lc(w))

@@ -130,3 +130,21 @@ stage's real output, for 1837 lines (probe, every 2nd log line, every 10th phras
 please", "more of them" and "same as before" repeat the last order. Three lines were added to `probe_set` (91). The cases
 here were not re-recorded: all 14245 give the same result at rev 17. The new behaviour is covered by `../repeat17.json`
 (80 lines recorded from the live matcher, run by `crates/nlp-core/tests/repeat_rule.rs`).
+
+## Rev 18 (conversation context)
+
+`../config.json` was updated to live rev 18: new `ack_words`, `back_ref_words` (word -> 0/1; 1 marks a word that
+carries the meaning) and `context_window` (180 s), and eleven `probe_set` rows (102), some with a 4th element, the
+context intent run_probe sets. Two rules were added to `:match`:
+
+* acknowledgement: with `options.context` (`#383:intent_options` gives it while the speaker's dialogue state is under
+  `context_window` old), a line made only of `ack_words` and filler, with at least one marked word and no "you", is
+  status NONE, reason `acknowledgement`, clarify 0, unless the word scores already found a non-social request.
+  `#383:answer_unmatched` answers it with a wordless nod (`#383:acknowledge_nod`).
+* price of the last order: with a menu and `last_order`, a price question made only of `back_ref_words` ("how much
+  was that", "what do i owe you") is `price_query` with the last order as its items.
+
+The cases here were not re-recorded. None has `options.context`, and the second rule needs a last order. The new
+behaviour is covered by `../context18.json`: 644 results recorded from the live matcher (Harry, Phlox and Artem with
+their live profile sets and options; 48 short replies, plus 17 price questions for Artem; each with and without context
+and a last order), run by `crates/nlp-core/tests/context_rules.rs`.

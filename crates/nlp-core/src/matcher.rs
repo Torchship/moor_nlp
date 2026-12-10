@@ -315,6 +315,18 @@ impl Matcher {
                 forced = "-buy".into();
                 reason = "nothing to repeat".into();
             }
+        } else if items.is_empty()
+            && !negated
+            && has_menu
+            && full.has_str("price_query")
+            && (price_cue || in_strs("owe", &tk) > 0)
+            && options.get_str("last_order").is_some_and(Val::truthy)
+            && Config::words_only(&content, &cfg.back_ref_words)
+        {
+            // rev 18: "how much was that?" names nothing but the last order
+            order = Some(moo_iter(options.get_str("last_order").unwrap())?.into_iter().cloned().collect());
+            forced = "price_query".into();
+            reason = "price of the last order".into();
         } else if !items.is_empty() && price_cue && full.has_str("price_query") {
             forced = "price_query".into();
             reason = "price of a named item".into();
@@ -334,6 +346,21 @@ impl Matcher {
             {
                 forced = "buy".into();
                 reason = if rest.is_empty() { "bare menu item" } else { "menu item with a request" }.into();
+            }
+        }
+        // rev 18: just after the NPC answered (options.context), a line of acknowledgement
+        // words is an acknowledgement, unless the word scores already found a request
+        if forced.is_empty()
+            && items.is_empty()
+            && matches!(options.get_str("context"), Some(Val::Map(c)) if !c.is_empty())
+            && !tk.is_empty()
+            && !has_you
+            && (if content.is_empty() { Config::words_only(&tk, &cfg.ack_words) } else { Config::words_only(&content, &cfg.ack_words) })
+        {
+            let (top, tops) = sc.top().map(|(a, b)| (a.to_string(), b)).unwrap_or((String::new(), -1.0));
+            if !(tops >= threshold && !eq_ci(&top, "NONE") && !cfg.is_social(&top)) {
+                forced = "-ack".into();
+                reason = "acknowledgement".into();
             }
         }
         if forced.is_empty() && full.has_str("insult") && full.has_str("compliment") && (pos > 0 || neg > 0) {
@@ -414,6 +441,9 @@ impl Matcher {
                 row("buy", threshold - 0.01, &format!("(rule) {reason}"), Val::str("request"), Val::str("commerce")),
             );
             best = rows[0].clone();
+        } else if forced == "-ack" {
+            status = "NONE";
+            clarify = 0;
         } else if rows.is_empty() || eq_ci(&get_s(&best, "intent"), "NONE") {
             status = "NONE";
             if reason.is_empty() {
@@ -497,7 +527,7 @@ impl Matcher {
             result.set("semantic", Val::Map(m));
         }
         result.set("version", cfg.version.as_str());
-        if forced == "repeat" {
+        if forced == "repeat" || reason == "price of the last order" {
             result.set("items", Val::List(order.unwrap_or_default()));
         }
         if !fixes.is_empty() {
