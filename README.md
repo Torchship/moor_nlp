@@ -88,6 +88,22 @@ Labels of the objects in scope, when a slot needs them, are fetched with one cal
 
 The library reads the matcher's tables and dials from `this` (`Config::PROPERTIES`). It rebuilds them whenever one of those properties is replaced, so bumping `.rev` or editing a word list takes effect on the next call. `this:native_status()` shows the versions, the model state (`off`, `loading`, `ready`, `failed` plus the error), the provider and the rescue counters.
 
+## Near misses and staff review
+
+Lines the matcher nearly understood are kept for staff, in MOO (the library needs nothing for this). `$intent_matcher:record` calls `:note_near_miss` for every heard line. That keeps AMBIGUOUS lines, NONE "below threshold" lines scoring at least `.clarify_floor`, and lines where the native model guessed an intent but did not accept it (`result["semantic"]`). They go in `.near_misses`, one entry per lower-cased line with a count and the speakers' `character_id`s, at most `.near_miss_max` (200).
+
+Staff review them with `@nearmiss` (on the builder class, staff only):
+
+| command | effect |
+|---|---|
+| `@nearmiss` / `@nearmiss <n>` | list (most heard first) / one in full: the best guess, the runner-up, the model's guess |
+| `@nearmiss/confirm <n> [= <intent>[: <phrase>]]` | add the line (or `<phrase>`) to `.extra_phrases[<intent>]`, so every NPC whose set has that intent hears it |
+| `@nearmiss/none <n>` | add it to `.extra_phrases["NONE"]`: the junk class every set has, which is also the semantic NONE sink |
+| `@nearmiss/drop <n>` | discard it; that line is not kept again |
+| `@nearmiss/undo <review>` / `@nearmiss/reviews` | take a confirm/none back out / the last reviews |
+
+`:review_near_miss` does the work. Confirm and none bump `.rev` and run `:run_probe()` before and after; a change that makes the probe set worse is reverted and the lines it broke are shown. Both copies of the matcher pick the new phrase up on the next line: the MOO index is keyed by `.rev`, and the library rebuilds its config when `extra_phrases` changes and keys its phrase tables by content. `tests/reviewed_phrases.rs` checks that the port hears reviewed phrases (including NONE ones) as the MOO does.
+
 ## Tests
 
 ```sh

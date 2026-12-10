@@ -834,6 +834,7 @@ log = this.log;
 log = {@log, e};
 length(log) > this.log_max && (log = log[$ - this.log_max + 1..$]);
 this.log = log;
+`this:note_near_miss(npc, who, text, result) ! ANY';
 === verb note_failure {"this", "none", "this"}
 ":note_failure(OBJ npc, OBJ who, STR text, LIST error) => NONE. The v2 matcher raised and the old one answered: keep the last 50 failures in .failures (staff only) as {time, speaker character_id, npc, text, error code, message, first traceback lines}.";
 isa(caller, #383) || caller == this || caller_perms().wizard || raise(E_PERM);
@@ -1042,6 +1043,136 @@ for t in (words)
   set[t] && (marked = 1);
 endfor
 return marked;
+=== verb note_near_miss {"this", "none", "this"}
+":note_near_miss(OBJ npc, OBJ who, STR text, MAP result) => INT entry id, or 0. Called by :record for every heard line; keeps the lines the matcher nearly understood in .near_misses (staff only) for review with @nearmiss.";
+"  A near miss: AMBIGUOUS; NONE 'below threshold' with a best score of at least .clarify_floor; or a semantic guess (native library) that was not accepted. Lines are kept once each, by lower-cased text: a repeat raises count and adds the speaker. Speakers are kept by .character_id. Lines staff dropped (.near_miss_dropped) are not kept again. Capped at .near_miss_max, oldest first out.";
+caller == this || caller_perms().wizard || raise(E_PERM);
+{npc, who, text, result} = args;
+typeof(result) == TYPE_MAP || return 0;
+status = `result["status"] ! ANY => ""';
+reason = `result["reason"] ! ANY => ""';
+score = `result["score"] ! ANY => 0.0';
+sem = `result["semantic"] ! ANY => []';
+typeof(sem) == TYPE_MAP || (sem = []);
+semi = sem && !(`sem["accepted"] ! ANY => 0') && `sem["intent"] ! ANY => "NONE"' != "NONE";
+if (!(status == "AMBIGUOUS" || (status == "NONE" && reason == "below threshold" && score >= this.clarify_floor) || (status != "MATCH" && semi)))
+  return 0;
+endif
+key = $su:trim($su:lowercase(text));
+key = key[1..min(200, $)];
+!key || maphaskey(this.near_miss_dropped, key) && return 0;
+ranked = `result["ranked"] ! ANY => {}';
+top = ranked ? ranked[1] | [];
+two = length(ranked) > 1 ? ranked[2] | `result["runner_up"] ! ANY => []';
+cid = `who.character_id ! ANY => 0';
+list = this.near_misses;
+for i in [1..length(list)]
+  e = list[i];
+  if (e["key"] == key)
+    e["count"] = e["count"] + 1;
+    e["last"] = time();
+    e["npc"] = npc;
+    cid in e["cids"] || (e["cids"] = {@e["cids"], cid}[max(1, $ - 9)..$]);
+    this.near_misses = {@listdelete(list, i), e};
+    return e["id"];
+  endif
+endfor
+this.near_miss_next = this.near_miss_next + 1;
+e = ["id" -> this.near_miss_next, "key" -> key, "text" -> text[1..min(200, $)], "first" -> time(), "last" -> time(), "count" -> 1, "cids" -> {cid}, "npc" -> npc, "status" -> status, "reason" -> reason, "score" -> score, "guess" -> `top["intent"] ! ANY => "NONE"', "phrase" -> `top["phrase"] ! ANY => ""', "second" -> `two["intent"] ! ANY => ""', "second_score" -> `two["score"] ! ANY => 0.0', "sem" -> sem ? ["intent" -> `sem["intent"] ! ANY => ""', "score" -> `sem["score"] ! ANY => 0.0', "phrase" -> `sem["phrase"] ! ANY => ""', "reason" -> `sem["reason"] ! ANY => ""'] | []];
+list = {@list, e};
+length(list) > this.near_miss_max && (list = list[$ - this.near_miss_max + 1..$]);
+this.near_misses = list;
+return e["id"];
+=== verb review_near_miss {"this", "none", "this"}
+":review_near_miss(STR action, INT id, STR intent, STR phrase, OBJ staff) => MAP outcome. The staff side of @nearmiss. Wizard callers only.";
+"  action confirm: add <phrase> (default: the line as heard) to .extra_phrases[<intent>] (default: the matcher's guess), so every NPC whose profile set has that intent hears it. action none: add it to .extra_phrases[\"NONE\"], the junk class every NPC set has and the semantic NONE sink reads. action drop: discard it and never keep that line again. action undo: <id> is a review number; take that review's phrase back out.";
+"  confirm/none/undo bump .rev (cached indexes rebuild; the native library's phrase tables are keyed by content) and re-run :run_probe. If the probe gets worse the change is reverted and the outcome says so.";
+"  Each review is kept in .near_miss_reviews as [n, time, by (character_id), action, text, intent, phrase]. Outcome keys: ok, msg, and for confirm/none: probe {right, total}, check (how the NPC now hears the phrase).";
+caller_perms().wizard || caller_perms() == this.owner || raise(E_PERM);
+{action, id, ?intent = "", ?phrase = "", ?staff = player} = args;
+by = `staff.character_id ! ANY => 0';
+if (action == "undo")
+  revs = this.near_miss_reviews;
+  r = 0;
+  for x in (revs)
+    x["n"] == id && (r = x);
+  endfor
+  if (!r || !(r["action"] in {"confirm", "none"}) || `r["undone"] ! ANY => 0')
+    return ["ok" -> 0, "msg" -> tostr("No review ", id, " to undo.")];
+  endif
+  ep = this.extra_phrases;
+  list = `ep[r["intent"]] ! ANY => {}';
+  if (!(r["phrase"] in list))
+    return ["ok" -> 0, "msg" -> tostr("\"", r["phrase"], "\" is no longer in ", r["intent"], ".")];
+  endif
+  list = setremove(list, r["phrase"]);
+  list ? (ep[r["intent"]] = list) | (ep = mapdelete(ep, r["intent"]));
+  this.extra_phrases = ep;
+  this.rev = this.rev + 1;
+  for i in [1..length(revs)]
+    revs[i]["n"] == id && (revs[i]["undone"] = time());
+  endfor
+  this.near_miss_reviews = revs;
+  p = this:run_probe();
+  return ["ok" -> 1, "msg" -> tostr("Took \"", r["phrase"], "\" back out of ", r["intent"], "."), "probe" -> {p[1], p[2]}];
+endif
+e = 0;
+at = 0;
+for i in [1..length(this.near_misses)]
+  this.near_misses[i]["id"] == id && ((e = this.near_misses[i]) || 1) && (at = i);
+endfor
+e || return ["ok" -> 0, "msg" -> tostr("No near miss ", id, ".")];
+if (!(action in {"confirm", "none", "drop"}))
+  return ["ok" -> 0, "msg" -> "Unknown action."];
+endif
+npc = e["npc"];
+if (action == "drop")
+  d = this.near_miss_dropped;
+  d[e["key"]] = time();
+  this.near_miss_dropped = d;
+  intent = "";
+  phrase = "";
+else
+  intent = action == "none" ? "NONE" | intent || e["guess"];
+  phrase = $su:trim($su:lowercase(phrase || e["text"]));
+  while (phrase && phrase[$] in {".", "!", "?", ","})
+    phrase = phrase[1..$ - 1];
+  endwhile
+  phrase || return ["ok" -> 0, "msg" -> "Nothing left of that line to add."];
+  action == "confirm" && (!intent || intent == "NONE") && return ["ok" -> 0, "msg" -> "Name the intent: @nearmiss/confirm <n> = <intent>. To keep it unmatched use @nearmiss/none."];
+  known = {"NONE", @mapkeys(this.extra_phrases), @mapkeys(this.move_profiles)};
+  if ($recycler:valid(npc))
+    known = {@known, @mapkeys(`npc:intent_profiles_for() ! ANY => []')};
+  endif
+  intent in known || return ["ok" -> 0, "msg" -> tostr("\"", intent, "\" is not an intent ", $recycler:valid(npc) ? npc.name + " has" | "anyone has", ".")];
+  ep = this.extra_phrases;
+  list = `ep[intent] ! ANY => {}';
+  phrase in list && return ["ok" -> 0, "msg" -> tostr("\"", phrase, "\" is already a phrase of ", intent, ".")];
+  before = this:run_probe();
+  old_rev = this.rev;
+  ep[intent] = {@list, phrase};
+  this.extra_phrases = ep;
+  this.rev = old_rev + 1;
+  after = this:run_probe();
+  if (after[1] < before[1])
+    list ? (ep[intent] = list) | (ep = mapdelete(ep, intent));
+    this.extra_phrases = ep;
+    this.rev = old_rev + 2;
+    bad = { tostr(r[2], ": \"", r[3], "\" -> ", r[4] == "MATCH" ? r[5] | r[4]) for r in (after[3]) };
+    return ["ok" -> 0, "msg" -> tostr("Not added: the probe set got worse (", after[1], "/", after[2], " against ", before[1], "/", before[2], "). Edit the phrase and try again."), "fails" -> bad[1..min(5, $)]];
+  endif
+endif
+nm = this.near_misses;
+this.near_misses = listdelete(nm, at);
+n = length(this.near_miss_reviews) ? this.near_miss_reviews[$]["n"] + 1 | 1;
+this.near_miss_reviews = {@this.near_miss_reviews, ["n" -> n, "time" -> time(), "by" -> by, "action" -> action, "text" -> e["text"], "intent" -> intent, "phrase" -> phrase]}[max(1, $ - 199)..$];
+action == "drop" && return ["ok" -> 1, "n" -> n, "msg" -> tostr("Dropped \"", e["text"], "\". That line will not be kept again.")];
+out = ["ok" -> 1, "n" -> n, "probe" -> {after[1], after[2]}, "msg" -> tostr("Added \"", phrase, "\" to ", intent, " (review ", n, ").")];
+if ($recycler:valid(npc))
+  r = `this:match(e["text"], npc:intent_profiles_for(), {}, npc:intent_options($nothing)) ! ANY => []';
+  r && (out["check"] = tostr(npc.name, " now hears \"", e["text"], "\" as ", r["status"] == "MATCH" ? r["intent"] | r["status"], " (", r["reason"], ", ", floatstr(r["score"], 2), ")."));
+endif
+return out;
 === #383:intent_scope
 ":intent_scope(OBJ who) => LIST; return objects eligible for this NPC's enabled intent matcher.";
 {who} = args;
@@ -1567,3 +1698,68 @@ except e (ANY)
 endtry
 this:say_lines(npc, who, line);
 return $true;
+=== #4:@nearmiss (owner #2; also @nearmiss/confirm /none /drop /undo /reviews)
+"@nearmiss: list the lines NPCs nearly understood (most heard first). @nearmiss <n>: one in full.";
+"@nearmiss/confirm <n> [= <intent>[: <phrase>]]: teach every NPC with that intent the line (default intent: the matcher's guess; default phrase: the line as heard). @nearmiss/none <n>: teach them it means nothing (junk class). @nearmiss/drop <n>: discard it. @nearmiss/undo <review>: take a confirm/none back out. @nearmiss/reviews: the last reviews.";
+"  Staff only. Data and rules are on $intent_matcher (:note_near_miss, :review_near_miss); confirm and none re-run the probe set and refuse a change that makes it worse.";
+m = $intent_matcher;
+act = index(verb, "/") ? verb[index(verb, "/") + 1..$] | "list";
+if (!$wiz_utils:is_staff(player))
+  return player:tell($ansi:bryellow("This command is for staff only."));
+endif
+e = index(argstr, "=");
+lhs = $su:trim(e ? argstr[1..e - 1] | argstr);
+rhs = e ? $su:trim(argstr[e + 1..$]) | "";
+n = toint(lhs);
+nm = m.near_misses;
+if (act == "list" && !lhs)
+  if (!nm)
+    return player:tell("No near misses waiting.");
+  endif
+  rows = sort(nm, { -(x["count"] * 10000000000 + x["last"]) for x in (nm) });
+  out = {$ansi:brcyan(tostr(length(nm), " near miss", length(nm) == 1 ? "" | "es", ", most heard first. @nearmiss <n> for one in full."))};
+  for x in (rows[1..min(25, $)])
+    g = x["status"] == "AMBIGUOUS" ? tostr(x["guess"], " or ", x["second"]) | x["guess"];
+    sem = x["sem"] ? tostr("; model: ", x["sem"]["intent"], " ", floatstr(x["sem"]["score"], 2)) | "";
+    out = {@out, tostr($su:right(tostr(x["id"]), 4), "  ", $su:left(tostr(x["count"], "x"), 4), " \"", x["text"], "\"  ", $recycler:valid(x["npc"]) ? x["npc"].name | "(gone)", ": ", g, " ", floatstr(x["score"], 2), sem)};
+  endfor
+  length(rows) > 25 && (out = {@out, tostr("... and ", length(rows) - 25, " more.")});
+  return player:tell_lines(out);
+elseif (act == "reviews")
+  rv = m.near_miss_reviews;
+  rv || return player:tell("No reviews yet.");
+  out = {$ansi:brcyan("Last reviews (@nearmiss/undo <n> takes a confirm or none back out):")};
+  for r in (rv[max(1, $ - 14)..$])
+    out = {@out, tostr($su:right(tostr(r["n"]), 4), "  ", ctime(r["time"])[5..16], "  ", r["action"], r["intent"] ? " " + r["intent"] | "", " \"", r["phrase"] || r["text"], "\"", `r["undone"] ! ANY => 0' ? " (undone)" | "")};
+  endfor
+  return player:tell_lines(out);
+elseif (!n)
+  return player:tell("Usage: ", $ansi:brcyan(tostr(verb, act == "list" ? " [<n>]" | act == "confirm" ? " <n> [= <intent>[: <phrase>]]" | act == "undo" ? " <review n>" | " <n>")));
+elseif (act == "list")
+  x = 0;
+  for y in (nm)
+    y["id"] == n && (x = y);
+  endfor
+  x || return player:tell($ansi:bryellow(tostr("No near miss ", n, ".")));
+  out = {$ansi:brcyan(tostr("Near miss ", n, ": \"", x["text"], "\"")), tostr("  Heard ", x["count"], " time", x["count"] == 1 ? "" | "s", " from ", length(x["cids"]), " character", length(x["cids"]) == 1 ? "" | "s", ", first ", ctime(x["first"])[5..16], ", last ", ctime(x["last"])[5..16], ", last by ", $recycler:valid(x["npc"]) ? x["npc"].name | "(gone)", "."), tostr("  Result: ", x["status"], " (", x["reason"], ")."), tostr("  Best guess: ", x["guess"], " ", floatstr(x["score"], 2), " from \"", x["phrase"], "\".")};
+  x["second"] && (out = {@out, tostr("  Next: ", x["second"], " ", floatstr(x["second_score"], 2), ".")});
+  x["sem"] && (out = {@out, tostr("  Model: ", x["sem"]["intent"], " ", floatstr(x["sem"]["score"], 2), " from \"", x["sem"]["phrase"], "\" (", x["sem"]["reason"], ").")});
+  out = {@out, tostr("  @nearmiss/confirm ", n, " adds it to ", x["guess"], "; @nearmiss/confirm ", n, " = <intent> for another; @nearmiss/none ", n, " if it should mean nothing; @nearmiss/drop ", n, " discards it.")};
+  return player:tell_lines(out);
+endif
+intent = "";
+phrase = "";
+if (act == "confirm" && rhs)
+  c = index(rhs, ":");
+  intent = $su:trim(c ? rhs[1..c - 1] | rhs);
+  phrase = c ? $su:trim(rhs[c + 1..$]) | "";
+endif
+act in {"confirm", "none"} && player:tell("Checking the probe set...");
+r = m:review_near_miss(act, n, intent, phrase, player);
+out = {r["ok"] ? $ansi:brgreen(r["msg"]) | $ansi:bryellow(r["msg"])};
+maphaskey(r, "check") && (out = {@out, "  " + r["check"]});
+maphaskey(r, "probe") && (out = {@out, tostr("  Probe set: ", r["probe"][1], "/", r["probe"][2], ".")});
+for f in (`r["fails"] ! ANY => {}')
+  out = {@out, "  now wrong: " + f};
+endfor
+player:tell_lines(out);
