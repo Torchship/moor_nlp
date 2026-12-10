@@ -1,53 +1,70 @@
 # Deploying moor_nlp on Torchship
 
-The library runs inside the daemon, so the daemon container changes: it gets a new image, the nvidia runtime and one
-more flag. The other moor containers stay as they are.
+The mooR image stays as you build it (`docker build . -t moor:latest ...` in the moor checkout). moor_nlp is
+built separately into a Docker volume. The daemon mounts that volume and loads the library from it with
+`--native-library`.
 
-## 1. Build the image on the game host
+## 1. Build into the volume (on the game host)
 
 ```sh
-git clone https://github.com/Torchship/moor_nlp.git && cd moor_nlp   # or git pull
-deploy/build.sh                    # FROM moor:latest; tags moor-nlp:<commit> and moor-nlp:latest
+git clone https://github.com/Torchship/moor_nlp.git && cd moor_nlp     # later: git pull
+deploy/build.sh --jobs 32
 ```
 
-`build.sh` stamps the library with `git describe` of the checkout (`-dirty` if it has uncommitted changes). It also
-checks that every shared library resolves inside the image and that `moor-daemon` takes `--native-library`. The image
-holds:
+This builds the library with mooR's toolchain (`rust:1.98.1-bookworm`) and installs it into the volume
+`torchship-moor-nlp`:
 
-| path | what |
-|---|---|
-| `/opt/moor-nlp/lib/libmoor_nlp.so` | the library, GPU build (falls back to CPU) |
-| `/opt/moor-nlp/lib/` | the ONNX Runtime CUDA provider, CUDA 12.4 runtime, cuBLAS, cuFFT and cuDNN 9.1 |
-| `/opt/moor-nlp/compat/` | NVIDIA `cuda-compat-12-8`: the host driver (535) is CUDA 12.2, the provider needs 12.4+ |
-| `/opt/moor-nlp/model/` | e5-small-v2 at its pinned revision, sha256-checked against `models/e5-small-v2/manifest.json` |
+```
+<volume>/current -> 0c0f95af7b71              the build the daemon loads at its next start
+<volume>/0c0f95af7b71/COMMIT
+                     lib/libmoor_nlp.so        the library (GPU build, falls back to CPU)
+                     lib/...                   ONNX Runtime CUDA provider, CUDA 12.4, cuBLAS, cuFFT, cuDNN 9.1
+                     compat/                   NVIDIA cuda-compat-12-8: the 535 driver is CUDA 12.2, the provider needs 12.4+
+                     model/                    e5-small-v2 at its pinned revision, sha256-checked
+```
 
-`LD_LIBRARY_PATH`, `MOOR_NLP_MODEL`, `MOOR_NLP_DEVICE=auto` and `NVIDIA_DRIVER_CAPABILITIES` are set in the image.
+Each build gets its own directory, and `current` switches over only once the copy is complete. A rebuild never
+changes files the running daemon has open; the daemon loads the new build at its next start. The two builds before
+the new one are kept for rollback (`--keep N`). The script then checks that every library resolves inside
+`moor:latest` and that `moor-daemon` takes `--native-library`. It needs about 570 MB per build.
 
-## 2. The stack (Portainer stack 13), `daemon` service only
+## 2. Compose (Portainer stack 13): the `daemon` service and the volume list
 
 ```diff
    daemon:
--    image: moor:latest
-+    image: moor-nlp:<commit>            # the tag build.sh printed; a commit tag says which build runs
-+    pull_policy: never                  # built on the host, not in a registry
+     image: moor:latest
 +    runtime: nvidia
      container_name: "torchship-daemon"
      environment:
        - RUST_BACKTRACE=1
        - HOME=/db
 +      - NVIDIA_VISIBLE_DEVICES=all
++      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
++      - LD_LIBRARY_PATH=/opt/moor-nlp/current/compat:/opt/moor-nlp/current/lib
++      - MOOR_NLP_MODEL=/opt/moor-nlp/current/model
      ...
+     volumes:
+       - torchship-db:/db
+       - torchship-ipc:/var/run/moor
+       - torchship-config:/root/.config/moor
++      - torchship-moor-nlp:/opt/moor-nlp:ro
      command: >
         ./moor-daemon /db/development.db
          ...
          --lexical-scopes false
-+        --native-library /opt/moor-nlp/lib/libmoor_nlp.so
++        --native-library /opt/moor-nlp/current/lib/libmoor_nlp.so
+ ...
+ volumes:
+   ...
++  torchship-moor-nlp:
++    external: true
 ```
 
-Use `runtime: nvidia` without `deploy.resources...devices` or `--gpus`. On this host `--gpus all` fails with
-"AMD CDI spec not found"; Frigate runs the same way.
+`external: true` keeps the name `torchship-moor-nlp` as is; without it Compose would look for
+`torchship_torchship-moor-nlp`. Use `runtime: nvidia` and no `--gpus`: on this host `--gpus all` fails with "AMD
+CDI spec not found". Frigate runs the same way.
 
-Recreate only the daemon, then restart the hosts so they drop their old RPC link:
+Recreate only the daemon (not Portainer's "Update the stack"), then restart the hosts so they drop the old RPC link:
 
 ```sh
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
@@ -56,10 +73,6 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
   --env-file /data/compose/13/stack.env up -d --no-deps daemon
 docker restart torchship-telnet-host torchship-web-host
 ```
-
-`moor:latest` is mooR eb5b9f3, 10 commits past the 28e34c5 the daemon runs now. Those commits are compiler fixes and
-"keep RPC threads alive after a panic", with no change to the native ABI. The library is pinned to 28e34c5's
-`moor-native-verb`. The other containers keep their image until they are recreated.
 
 If the library fails to load (missing file, ABI or glibc mismatch), the daemon refuses to start. A model or GPU
 problem does not stop it: the model loads on a background thread after startup, and if it fails, the matcher stays
@@ -76,15 +89,21 @@ Bind the verbs, then make `:match` call the library with the MOO matcher as its 
 
 | key | expect |
 |---|---|
-| `commit` | the tag in `image:` (the build you meant to load) |
+| `commit` | what `build.sh` printed (`done: torchship-moor-nlp/current = …`) |
 | `gpu_build` | 1 |
 | `matcher_rev` | `$intent_matcher.rev` (it read the live tables) |
 | `semantic` | `state "ready"`, `provider "cuda"`, `model "e5-small-v2"`; `"loading"` for the first seconds |
 
 `;$intent_matcher:run_probe()` should give the same score as before the switch.
 
+## Updating
+
+`git pull && deploy/build.sh --jobs 32`, then `docker restart torchship-daemon torchship-telnet-host
+torchship-web-host`. The compose file does not change again.
+
 ## Rollback
 
-Put `image: moor:latest` back, remove `runtime`, `NVIDIA_VISIBLE_DEVICES` and `--native-library`, and recreate the
-daemon the same way. The MOO wrapper falls back to `:match_moo` when the native verb raises, so nothing in the
-database needs undoing.
+- **To an older build:** point the link back, then restart the daemon:
+  `docker run --rm -v torchship-moor-nlp:/v alpine ln -sfn <commit> /v/current`
+- **Off entirely:** remove the `--native-library` line and recreate the daemon. The MOO wrapper falls back to
+  `:match_moo` when the native verb raises, so nothing in the database needs undoing.
