@@ -127,6 +127,11 @@ fn tokens_and_status() {
     let s = w.call("native_status", &[]).unwrap();
     eprintln!("status = {s:?}");
     assert_eq!(str_of(&s, "matcher_version"), "v2.0");
+    // the build stamp: the commit the .so was built from (12-hex abbrev, maybe "-dirty"), never empty
+    let commit = str_of(&s, "commit");
+    assert!(commit != "unknown" && commit.len() >= 12, "commit stamp {commit:?}");
+    assert!(commit.trim_end_matches("-dirty").chars().all(|c| c.is_ascii_hexdigit()), "commit stamp {commit:?}");
+    assert_eq!(str_of(&s, "library"), env!("CARGO_PKG_VERSION"));
     let sem = get_of(&s, "semantic").unwrap();
     assert_eq!(str_of(&sem, "state"), "off");
     // embed needs the model, and says so

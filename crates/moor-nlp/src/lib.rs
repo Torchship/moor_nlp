@@ -40,6 +40,10 @@ use nlp_core::{Config, Env, Matcher, Outcome, Rescue, Rescuer, Scoped, VMap, Val
 use parking_lot::Mutex;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+/// The commit the library was built from (`git describe`, "-dirty" for uncommitted changes), set by build.rs.
+pub const COMMIT: &str = env!("MOOR_NLP_COMMIT");
+/// That commit's date (ISO 8601), or "" when unknown.
+pub const COMMIT_DATE: &str = env!("MOOR_NLP_COMMIT_DATE");
 
 native_verb_library! {
     name: "moor_nlp",
@@ -273,6 +277,11 @@ impl LazySemantic {
     /// Start loading the model, once; returns at once.
     pub fn start(&'static self) {
         if self.started.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        // no model configured: settled at once, so status() never shows a "loading" that cannot finish
+        if std::env::var_os("MOOR_NLP_MODEL").is_none() {
+            let _ = self.cell.set(Err("MOOR_NLP_MODEL is not set".to_string()));
             return;
         }
         let spawned = std::thread::Builder::new().name("moor-nlp-load".into()).spawn(move || {
@@ -614,6 +623,9 @@ fn nlp_status(call: &Call) -> Result<Done> {
     let (ver, rev) = built.unwrap_or_default();
     let entries = vec![
         (k("library"), k(VERSION)),
+        (k("commit"), k(COMMIT)),
+        (k("commit_date"), k(COMMIT_DATE)),
+        (k("gpu_build"), Value::Int(i64::from(cfg!(feature = "gpu")))),
         (k("matcher_version"), k(&ver)),
         (k("matcher_rev"), Value::Int(rev)),
         (k("builds"), Value::Int(BUILDS.load(Ordering::Relaxed) as i64)),

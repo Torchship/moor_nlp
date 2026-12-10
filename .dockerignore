@@ -1,0 +1,10 @@
+target
+eval
+fixtures
+ref
+.git
+.github
+models/*/model.onnx
+models/*/onnx
+vendor
+**/__pycache__

@@ -21,6 +21,8 @@ mooR revision: built against `moor-native-verb` at 28e34c5 (v2.0-release). The n
 
 ## Install in the game
 
+For Torchship's stack (image, compose change, checks, rollback) see [`deploy/README.md`](deploy/README.md).
+
 ```sh
 moor-daemon ... --native-library /opt/moor-nlp/lib/libmoor_nlp.so
 ```
@@ -86,7 +88,7 @@ It returns at once; the tables are built on a background thread once the model i
 
 Labels of the objects in scope, when a slot needs them, are fetched with one call to `this:entity_labels_all(objs)` (one `:entity_labels` list per object, in order) if the matcher has that verb, else with one `this:entity_labels(o)` per object. Torchship's `$intent_matcher` has `:entity_labels_all`.
 
-The library reads the matcher's tables and dials from `this` (`Config::PROPERTIES`). It rebuilds them whenever one of those properties is replaced, so bumping `.rev` or editing a word list takes effect on the next call. `this:native_status()` shows the versions, the model state (`off`, `loading`, `ready`, `failed` plus the error), the provider and the rescue counters.
+The library reads the matcher's tables and dials from `this` (`Config::PROPERTIES`). It rebuilds them whenever one of those properties is replaced, so bumping `.rev` or editing a word list takes effect on the next call. `this:native_status()` shows the versions (`library`, and `commit`: the `git describe` the `.so` was built from, `-dirty` for uncommitted changes; `gpu_build`), the model state (`off`, `loading`, `ready`, `failed` plus the error), the provider and the rescue counters.
 
 ## Near misses and staff review
 
