@@ -1,0 +1,725 @@
+{
+"note": "Recorded from live $intent_matcher rev 17 (repeat_vocab + those/these/them/as/before). last_order = run_probe's (Phlox bottle of beer 182, Artem coffee 103); quantity 0 = key absent.",
+"cases": [
+{
+"npc": "Phlox",
+"last": 1,
+"line": "another one of those, please",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "actually, another one of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "one more of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "another of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "more of them",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "i'll have another one of these",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "same as before",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "two more of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 2
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "another 3 of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 3
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "no more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "not another one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "maybe another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "junk class",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "what are those",
+"status": "AMBIGUOUS",
+"intent": "NONE",
+"reason": "top candidates too close",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "i like those",
+"status": "MATCH",
+"intent": "compliment",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "i dont want another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "request turned down",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "another of them beers",
+"status": "MATCH",
+"intent": "buy",
+"reason": "menu item with a request",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 1,
+"line": "same as before but bigger",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "another one of those, please",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "actually, another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "one more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "another of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "more of them",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "i'll have another one of these",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "same as before",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "two more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "another 3 of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "no more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "not another one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "maybe another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "junk class",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "what are those",
+"status": "AMBIGUOUS",
+"intent": "NONE",
+"reason": "top candidates too close",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "i like those",
+"status": "MATCH",
+"intent": "compliment",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "i dont want another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "request turned down",
+"quantity": 0
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "another of them beers",
+"status": "MATCH",
+"intent": "buy",
+"reason": "menu item with a request",
+"quantity": 1
+},
+{
+"npc": "Phlox",
+"last": 0,
+"line": "same as before but bigger",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "another one of those, please",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "actually, another one of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "one more of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "another of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "more of them",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "i'll have another one of these",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "same as before",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "two more of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 2
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "another 3 of those",
+"status": "MATCH",
+"intent": "repeat",
+"reason": "repeat of the last order",
+"quantity": 3
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "no more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "not another one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "maybe another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "junk class",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "what are those",
+"status": "AMBIGUOUS",
+"intent": "NONE",
+"reason": "top candidates too close",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "i like those",
+"status": "MATCH",
+"intent": "compliment",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "i dont want another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "request turned down",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "another of them beers",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 1,
+"line": "same as before but bigger",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "another one of those, please",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "actually, another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "one more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "another of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "more of them",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "i'll have another one of these",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "same as before",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "two more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "another 3 of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "nothing to repeat",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "no more of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "not another one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "maybe another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "another time",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "junk class",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "one of those",
+"status": "MATCH",
+"intent": "buy",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "what are those",
+"status": "AMBIGUOUS",
+"intent": "NONE",
+"reason": "top candidates too close",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "i like those",
+"status": "MATCH",
+"intent": "compliment",
+"reason": "matched",
+"quantity": 1
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "i dont want another one of those",
+"status": "NONE",
+"intent": "NONE",
+"reason": "request turned down",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "another of them beers",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+},
+{
+"npc": "Artem",
+"last": 0,
+"line": "same as before but bigger",
+"status": "NONE",
+"intent": "NONE",
+"reason": "below threshold",
+"quantity": 0
+}
+]
+}

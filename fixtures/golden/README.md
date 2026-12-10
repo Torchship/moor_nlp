@@ -123,3 +123,10 @@ stage's real output, for 1837 lines (probe, every 2nd log line, every 10th phras
    pipeline trace; part3: same_family/lexicon/build_index/resolve_entity). Their source is in this conversation's transcript only.
 2. `svc 'docker exec torchship-file-worker tar -C /sandbox/zero-tmp/golden -cf - .' | tar -xf - -C raw`
 3. `python3 build.py`
+
+## Rev 17 (repeat with a pronoun)
+
+`../config.json` was updated to live rev 17: `repeat_vocab` gained `those these them as before`, so "another one of those,
+please", "more of them" and "same as before" repeat the last order. Three lines were added to `probe_set` (91). The cases
+here were not re-recorded: all 14245 give the same result at rev 17. The new behaviour is covered by `../repeat17.json`
+(80 lines recorded from the live matcher, run by `crates/nlp-core/tests/repeat_rule.rs`).
