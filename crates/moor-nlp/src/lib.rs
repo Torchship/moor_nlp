@@ -52,6 +52,7 @@ native_verb_library! {
     },
 }
 
+
 // ---------------------------------------------------------------------------------------------
 // Values across the boundary
 
@@ -400,6 +401,12 @@ fn run_match<'c>(call: &Call<'c>, labels: Option<&[Value<'c>]>) -> Result<Option
     let m = matcher(call)?;
     let mut conv = Conv::new(call);
     let speech = conv.to_val(args[0])?;
+    // A test-hooks build (the harness's; never the daemon's: `status` says test_hooks) panics on this line, to
+    // prove a panic in the library reaches MOO as an error and so the `:match_moo` fallback.
+    #[cfg(feature = "test-hooks")]
+    if matches!(&speech, Val::Str(s) if s.as_str() == "moor_nlp test panic") {
+        panic!("moor_nlp test hook");
+    }
     let profiles = conv.to_val(args[1])?;
     let scoped = match args.get(2) {
         Some(v) => read_scoped(call, &mut conv, *v, labels)?,
@@ -561,6 +568,7 @@ fn nlp_status(call: &Call) -> Result<Done> {
         (k("matcher_rev"), Value::Int(rev)),
         (k("builds"), Value::Int(BUILDS.load(Ordering::Relaxed) as i64)),
         (k("semantic"), call.map(&sem)?),
+        (k("test_hooks"), Value::Int(i64::from(cfg!(feature = "test-hooks")))),
     ];
     Ok(call.ret(call.map(&entries)?))
 }

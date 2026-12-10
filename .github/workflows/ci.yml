@@ -14,4 +14,7 @@ jobs:
       - name: nlp-embed
         run: cargo test --release -p nlp-embed
       - name: native library in a mooR kernel
-        run: cargo build --release -p moor-nlp && cargo test --release -p harness
+        run: |
+          cargo build --release -p moor-nlp
+          cargo build --release -p moor-nlp --features test-hooks --target-dir target/hooks
+          MOOR_NLP_REQUIRE_HOOKS=1 cargo test --release -p harness

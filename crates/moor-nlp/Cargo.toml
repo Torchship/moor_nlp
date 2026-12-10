@@ -17,6 +17,8 @@ default = ["cpu"]
 cpu = ["nlp-embed/download-binaries"]
 # ONNX Runtime with the CUDA provider (CUDA 12, cuDNN 9; the provider .so files sit beside the library); falls back to CPU
 gpu = ["nlp-embed/download-binaries", "nlp-embed/cuda"]
+# the harness build: also export `panic` (see tests/native.rs); never for the daemon
+test-hooks = []
 
 [dependencies]
 nlp-core = { path = "../nlp-core" }

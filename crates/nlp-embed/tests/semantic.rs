@@ -267,3 +267,21 @@ fn a_tampered_model_is_refused() {
     let msg = e.err().expect("should refuse").to_string();
     assert!(msg.contains("sha256"), "{msg}");
 }
+
+/// A pasted wall of text is truncated to the model's 128 tokens and embeds in bounded time.
+#[test]
+fn long_lines_are_truncated() {
+    let Some(s) = semantic() else { return };
+    let unit = "can i get a beer and a slice for my friend, rough day at the docks ";
+    for n in [600usize, 20_000, 100_000] {
+        let line = unit.repeat(n / unit.len() + 1)[..n].to_string();
+        let t = std::time::Instant::now();
+        let ids = s.enc.ids(&line).unwrap();
+        let v = s.enc.embed(&[line.as_str()], None).unwrap();
+        let el = t.elapsed();
+        eprintln!("{n} chars: {} ids, {el:?}", ids.len());
+        assert!(ids.len() <= 128);
+        assert!(v[0].iter().all(|x| x.is_finite()));
+        assert!(el.as_secs_f64() < 5.0, "{n} chars took {el:?}");
+    }
+}

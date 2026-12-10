@@ -60,11 +60,12 @@ The library reads the matcher's tables and dials from `this` (`Config::PROPERTIE
 ```sh
 cargo test --release -p nlp-core          # golden parity with the MOO matcher, unit tables, fuzz
 cargo build --release -p moor-nlp && cargo test --release -p harness   # inside a mooR kernel
+cargo build --release -p moor-nlp --features test-hooks --target-dir target/hooks   # for tests/panic.rs; never install this one
 cargo test --release -p nlp-embed         # needs the model (scripts/fetch-model.sh); skips without it
 ```
 
-* `nlp-core/tests/golden_match.rs` covers 14,245 recorded MOO results: the speech log, every profile phrase, the probe set, scoped-entity cases and generated variants. `golden_units.rs` covers each stage (tokens, lev, correct, find_items, negated, slots_for, resolve_entity...). `fuzz.rs` checks properties on random input (no panics, determinism, a lexical MATCH is kept).
-* `harness/tests/native.rs` puts every golden case through `moor_kernel` with the library bound as a native verb, including the `entity_labels` callbacks, raised errors, opaque values and many threads. `rebuild.rs`: a changed table is read again. `semantic.rs`: the model is loaded inside the kernel and rescues lines.
-* `nlp-embed/tests/semantic.rs` checks token ids and vectors against the Python reference (cos > 0.9999), the calibrated rescue metrics on the held-out split, the decision rule, the busy and cold-table paths, and that a tampered model is refused.
+* `nlp-core/tests/golden_match.rs` covers 14,245 recorded MOO results: the speech log, every profile phrase, the probe set, scoped-entity cases and generated variants. `golden_units.rs` covers each stage (tokens, lev, correct, find_items, negated, slots_for, resolve_entity...). `fuzz.rs` checks properties on random input (no panics, determinism, a lexical MATCH is kept) and that lines up to 100,000 characters answer in milliseconds. `repeat_rule.rs`: "another one of those" and the other pronoun repeats (rev 17).
+* `harness/tests/native.rs` puts every golden case through `moor_kernel` with the library bound as a native verb, including the `entity_labels` callbacks, raised errors, opaque values and many threads. `rebuild.rs`: a changed table is read again. `semantic.rs`: the model is loaded inside the kernel and rescues lines. `panic.rs`: a panic in the library is an E_INVARG in the calling verb, the `:match_moo` fallback answers, and the library keeps working; the release library has no hook.
+* `nlp-embed/tests/semantic.rs` checks token ids and vectors against the Python reference (cos > 0.9999), the calibrated rescue metrics on the held-out split, the decision rule, the busy and cold-table paths, that long lines are cut to the model's 128 tokens, and that a tampered model is refused.
 
 Regenerate the golden fixtures from a live game with `fixtures/golden/runner.moo` and `fixtures/golden/build.py` (see `fixtures/golden/README.md`). The calibration of the semantic stage is in `eval/REPORT.md`.

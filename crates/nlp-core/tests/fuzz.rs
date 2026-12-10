@@ -186,3 +186,30 @@ fn moo_quirks_kept() {
     let r = run(matcher(), "beer 20 bear", PROFILE_KEYS[0], Some("6716ADE289DE"), &[]);
     assert_eq!(r.get_str("quantity").and_then(Val::as_int), Some(21));
 }
+
+/// Very long lines (a pasted wall of text) answer in bounded time and keep the result shape.
+/// Times are printed; the bound is loose so a slow CI box passes.
+#[test]
+fn long_lines_stay_fast() {
+    let m = matcher();
+    let prof = lines("cases.jsonl").into_iter().find(|c| c["group"] == "probe").unwrap();
+    let pk = prof["profiles"].as_str().unwrap().to_string();
+    let mk = prof["options"]["menu"].as_str().map(str::to_string);
+    let unit = "can i get a beer and a slice for my friend, rough day at the docks ";
+    for n in [600usize, 4_000, 20_000, 100_000] {
+        let line: String = unit.repeat(n / unit.len() + 1)[..n].to_string();
+        let t = std::time::Instant::now();
+        let r = run(m, &line, &pk, mk.as_deref(), &scoped_list());
+        let el = t.elapsed();
+        shape(&r);
+        eprintln!("{n} chars: {:?} -> {:?}", el, r.get(&Val::str("status")));
+        assert!(el.as_secs_f64() < 5.0, "{n} chars took {el:?}");
+    }
+    // one enormous word and a line of only punctuation
+    for line in ["x".repeat(50_000), "!?.,".repeat(10_000)] {
+        let t = std::time::Instant::now();
+        let r = run(m, &line, &pk, mk.as_deref(), &scoped_list());
+        shape(&r);
+        assert!(t.elapsed().as_secs_f64() < 5.0);
+    }
+}
