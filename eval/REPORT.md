@@ -256,3 +256,30 @@ Adding the lexical score makes no setting better than the semantic score alone a
 lexical matcher's near misses lean the same way as the model on both right and wrong lines ("i need a mortgage" →
 work, "give me a ride" → buy both have lexical support), so agreement adds false accepts as fast as rescues.
 **Not integrated.** The only gain in the table comes from re-tuning the shipped margin, which is a separate decision.
+
+## 8. Reranking the top candidates with a cross-encoder (`rerank.py`, 2026-12-10)
+
+e5's top 3 intents per lexical-miss row, each shown to the cross-encoder by its 3 nearest phrases (intent score = the
+best pair). Same splits; rules calibrated on dev at FA caps of 1% and 2%. CPU timings: 16 threads, batch 64.
+
+| reranker | ms/pair | top-1 on test misses (e5: 179/268) | best rule on test (rescued / wrong / FA of 363) |
+|---|---|---|---|
+| cross-encoder/quora-distilroberta-base | 7.9 | 137 | gate: 68 / 4 / 6 (FA doubles) |
+| BAAI/bge-reranker-base | 15.8 | 149 | gate: 85 / 4 / 12 (side-effect FA ×4) |
+| mixedbread-ai/mxbai-rerank-xsmall-v1 | 26.6 | 154 | nothing better than the shipped rule |
+| mixedbread-ai/mxbai-rerank-base-v1 | 72.7 | 172 | see below |
+| (shipped e5 rule, no reranker) | – | – | 65 / 4 / 3 |
+
+None of them ranks intents better than e5 does: on these short lines, the best phrase's cosine is a stronger signal
+than a cross-encoder trained on search queries or Quora questions. Using the reranker to pick the intent, or to rescue
+lines e5 rejected ("gate"), gains a few rescues only by adding false accepts.
+
+The only useful effect is a veto on **side-effect** accepts. With mxbai-rerank-base, an e5 accept of a side-effect
+intent stands only when the reranker also puts that intent first. Over all rows this keeps all 161 correct rescues and
+removes all 3 side-effect false accepts (FA 9 → 6 of 1312). All 3 are one string, "i got a job for you actually"
+(→ work), said to three NPCs. A veto on every accept costs 15 rescues.
+
+**Not integrated.** The gain is one distinct line. The context rule (rev 18) is the cheaper fix for that kind of line.
+mxbai-rerank-base is a 184M-parameter DeBERTa-v3 (about 740 MB fp32), and 29 of the 765 rescue rows would need the
+check, at 9 pairs each. Revisit with real side-effect false accepts from `@nearmiss`, or with a reranker fine-tuned on
+the game's own phrases (fine-tuning is on hold).

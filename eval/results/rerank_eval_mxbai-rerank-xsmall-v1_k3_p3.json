@@ -1,0 +1,120 @@
+{
+ "top1": {
+  "e5": 179,
+  "ce": 154,
+  "n": 268
+ },
+ "veto": {
+  "ins": 268,
+  "ok": 57,
+  "wrong": 4,
+  "none": 363,
+  "fa": 3,
+  "side_fa": 3,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ]
+  ]
+ },
+ "ce|0.01": {
+  "params": [
+   0.3,
+   0.3,
+   0.05
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 27,
+   "wrong": 0,
+   "none": 363,
+   "fa": 0,
+   "side_fa": 0,
+   "fa_lines": [],
+   "wrong_lines": []
+  }
+ },
+ "gate|0.01": {
+  "params": [
+   0.8,
+   0.3,
+   0.3,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 70,
+   "wrong": 4,
+   "none": 363,
+   "fa": 3,
+   "side_fa": 3,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ]
+   ]
+  }
+ },
+ "ce|0.02": {
+  "params": [
+   0.3,
+   0.3,
+   0.05
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 27,
+   "wrong": 0,
+   "none": 363,
+   "fa": 0,
+   "side_fa": 0,
+   "fa_lines": [],
+   "wrong_lines": []
+  }
+ },
+ "gate|0.02": {
+  "params": [
+   0.8,
+   0.3,
+   0.3,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 70,
+   "wrong": 4,
+   "none": 363,
+   "fa": 3,
+   "side_fa": 3,
+   "fa_lines": [
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ]
+   ]
+  }
+ }
+}

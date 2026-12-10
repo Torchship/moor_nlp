@@ -1,0 +1,112 @@
+{
+ "top1": {
+  "e5": 179,
+  "ce": 149,
+  "n": 268
+ },
+ "veto": {
+  "ins": 268,
+  "ok": 53,
+  "wrong": 4,
+  "none": 363,
+  "fa": 3,
+  "side_fa": 3,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ]
+  ]
+ },
+ "gate|0.01": {
+  "params": [
+   0.89,
+   0.94,
+   0.94,
+   0.05
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 85,
+   "wrong": 4,
+   "none": 363,
+   "fa": 12,
+   "side_fa": 12,
+   "fa_lines": [
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ],
+    [
+     "i need a mortgage",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ]
+   ]
+  }
+ },
+ "gate|0.02": {
+  "params": [
+   0.8,
+   0.96,
+   0.98,
+   0.05
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 101,
+   "wrong": 8,
+   "none": 363,
+   "fa": 15,
+   "side_fa": 12,
+   "fa_lines": [
+    [
+     "give me a ride",
+     "buy"
+    ],
+    [
+     "i don't know anyone here",
+     "contacts"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "interested in some scrap",
+     "sell",
+     "buy"
+    ],
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "who are you really, like, deep down",
+     "self_query",
+     "identity_query"
+    ]
+   ]
+  }
+ }
+}

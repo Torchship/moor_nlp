@@ -1,0 +1,131 @@
+{
+ "top1": {
+  "e5": 179,
+  "ce": 137,
+  "n": 268
+ },
+ "veto": {
+  "ins": 268,
+  "ok": 58,
+  "wrong": 4,
+  "none": 363,
+  "fa": 3,
+  "side_fa": 3,
+  "fa_lines": [
+   [
+    "i got a job for you actually",
+    "work"
+   ]
+  ],
+  "wrong_lines": [
+   [
+    "say who you are",
+    "identity_request",
+    "identity_query"
+   ]
+  ]
+ },
+ "gate|0.01": {
+  "params": [
+   0.8,
+   0.98,
+   0.98,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 68,
+   "wrong": 4,
+   "none": 363,
+   "fa": 6,
+   "side_fa": 6,
+   "fa_lines": [
+    [
+     "can i cash a cheque",
+     "job_pay"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ]
+   ]
+  }
+ },
+ "ce|0.02": {
+  "params": [
+   0.92,
+   0.92,
+   0.2
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 27,
+   "wrong": 1,
+   "none": 363,
+   "fa": 5,
+   "side_fa": 3,
+   "fa_lines": [
+    [
+     "?",
+     "farewell"
+    ],
+    [
+     "can i cash a cheque",
+     "job_pay"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "who are you really, like, deep down",
+     "self_query",
+     "identity_query"
+    ]
+   ]
+  }
+ },
+ "gate|0.02": {
+  "params": [
+   0.8,
+   0.3,
+   0.92,
+   0.0
+  ],
+  "test": {
+   "ins": 268,
+   "ok": 74,
+   "wrong": 8,
+   "none": 363,
+   "fa": 6,
+   "side_fa": 6,
+   "fa_lines": [
+    [
+     "can i cash a cheque",
+     "job_pay"
+    ],
+    [
+     "i got a job for you actually",
+     "work"
+    ]
+   ],
+   "wrong_lines": [
+    [
+     "say who you are",
+     "identity_request",
+     "identity_query"
+    ],
+    [
+     "who are you really, like, deep down",
+     "self_query",
+     "identity_query"
+    ]
+   ]
+  }
+ }
+}
