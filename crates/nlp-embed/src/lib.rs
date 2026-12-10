@@ -413,9 +413,32 @@ impl Semantic {
         self.tables.read().len()
     }
 
+    /// The cache key of a table: its content, i.e. the merged profile set and the
+    /// `.drop_phrases` that leave phrases out of it. An edited phrase or dropped phrase gives
+    /// a new key, so a table is never served for content it was not built from.
+    pub fn table_key(cfg: &Config, full: &VMap) -> u64 {
+        let mut drop: Vec<&String> = cfg.drop_phrases.iter().collect();
+        drop.sort();
+        let drop = Val::List(drop.into_iter().map(|d| Val::str(d.as_str())).collect());
+        hash_val(&Val::List(vec![Val::Map(full.clone()), drop]))
+    }
+
+    /// Build the tables of these merged profile sets that are not cached yet, in this thread
+    /// (warm-up at startup). Returns how many were built.
+    pub fn warm(&self, cfg: &Config, fulls: &[VMap]) -> Result<usize> {
+        let mut n = 0;
+        for full in fulls {
+            if !self.tables.read().contains_key(&Self::table_key(cfg, full)) {
+                self.table_now(cfg, full)?;
+                n += 1;
+            }
+        }
+        Ok(n)
+    }
+
     /// The phrase table of a profile set, now (building it if needed).
     pub fn table_now(&self, cfg: &Config, full: &VMap) -> Result<Arc<PhraseTable>> {
-        let k = hash_val(&Val::Map(full.clone()));
+        let k = Self::table_key(cfg, full);
         if let Some(t) = self.tables.read().get(&k) {
             return Ok(t.clone());
         }
@@ -438,7 +461,7 @@ impl Semantic {
     }
 
     fn table(&self, cfg: &Config, full: &VMap) -> Option<Arc<PhraseTable>> {
-        let k = hash_val(&Val::Map(full.clone()));
+        let k = Self::table_key(cfg, full);
         if let Some(t) = self.tables.read().get(&k) {
             return Some(t.clone());
         }

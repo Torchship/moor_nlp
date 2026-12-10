@@ -43,8 +43,21 @@ fn rescue_inside_the_kernel() {
             ("native_embed", native("embed")),
             ("native_similarity", native("similarity")),
             ("call_match", moo("return this:native_match(@args);")),
+            ("native_warm", native("warm")),
         ],
     );
+    // warm-up queued before the model is even ready: Harry's set (no menu) is built in the
+    // background and his first line is already rescued
+    let harry = {
+        let j = read_json("fixtures/semantic/profiles/harry.json");
+        let mut p = j["profiles"].clone();
+        for (_, v) in p.as_object_mut().unwrap() {
+            v.as_object_mut().unwrap().remove("source");
+        }
+        to_var(&p, false)
+    };
+    let queued = w.call("native_warm", &[v_list(&[v_list(&[harry.clone(), v_int(0)])])]).unwrap();
+    assert_eq!(queued.as_integer(), Some(1));
     let state = |w: &World| str_of(&get_of(&w.call("native_status", &[]).unwrap(), "semantic").unwrap(), "state");
     let t = Instant::now();
     while state(&w) != "ready" {
@@ -54,6 +67,27 @@ fn rescue_inside_the_kernel() {
     }
     let status = w.call("native_status", &[]).unwrap();
     eprintln!("loaded in {:?}: {status:?}", t.elapsed());
+
+    let sem_of = |w: &World| get_of(&w.call("native_status", &[]).unwrap(), "semantic").unwrap();
+    let t = Instant::now();
+    while get_of(&sem_of(&w), "tables").and_then(|v| v.as_integer()) != Some(1) {
+        assert!(t.elapsed() < Duration::from_secs(120), "warm-up never built Harry's table");
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    let cold0 = get_of(&sem_of(&w), "cold").and_then(|v| v.as_integer()).unwrap();
+    let harry_rows: Vec<_> = jsonl("fixtures/semantic/paraphrases.jsonl")
+        .into_iter()
+        .filter(|r| r["npc"] == "harry" && r["lexical"]["status"] != "MATCH" && r["expect"] != "NONE")
+        .collect();
+    let mut warm_rescued = 0;
+    for r in harry_rows.iter().take(20) {
+        let got = w.call("call_match", &[v_str(r["line"].as_str().unwrap()), harry.clone()]).unwrap();
+        warm_rescued += usize::from(str_of(&got, "matcher") == "v2+semantic");
+    }
+    let cold1 = get_of(&sem_of(&w), "cold").and_then(|v| v.as_integer()).unwrap();
+    eprintln!("harry after warm-up: {warm_rescued} of {} rescued, cold misses {cold0} -> {cold1}", harry_rows.len().min(20));
+    assert_eq!(cold1, cold0, "a warmed set never misses cold");
+    assert!(warm_rescued > 0);
 
     let profiles = phlox();
     // paraphrases the lexical matcher leaves NONE and the evaluation rescues for Phlox
@@ -68,7 +102,7 @@ fn rescue_inside_the_kernel() {
     let t = Instant::now();
     loop {
         let s = get_of(&w.call("native_status", &[]).unwrap(), "semantic").unwrap();
-        if get_of(&s, "tables").and_then(|v| v.as_integer()) == Some(1) {
+        if get_of(&s, "tables").and_then(|v| v.as_integer()) == Some(2) {
             break;
         }
         assert!(t.elapsed() < Duration::from_secs(120), "table never built");

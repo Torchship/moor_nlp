@@ -285,3 +285,43 @@ fn long_lines_are_truncated() {
         assert!(el.as_secs_f64() < 5.0, "{n} chars took {el:?}");
     }
 }
+
+/// Warm-up builds a set's table ahead of its first line, and the cache is keyed by content: an
+/// edited phrase, or a change to `.drop_phrases`, is a different table, never the old one.
+#[test]
+fn warm_up_and_content_keys() {
+    let Some(d) = model_dir() else { return };
+    use nlp_core::Rescuer;
+    let sem = Semantic::load(&d, Options { device: device(), ..Options::default() }).unwrap();
+    let cfg = config();
+    let full = npc("artem").full;
+    assert_eq!(sem.warm(cfg, &[full.clone(), full.clone()]).unwrap(), 1);
+    assert_eq!(sem.warm(cfg, std::slice::from_ref(&full)).unwrap(), 0, "already warm");
+    // the first line is rescued at once: no cold miss
+    let line = "could you sort me out with something hot";
+    assert!(sem.rescue(line, &full, false, cfg).is_some());
+    assert_eq!(sem.stats.cold.load(std::sync::atomic::Ordering::Relaxed), 0);
+
+    // edit one phrase: a new key, a new table, with the new phrase in it
+    let mut edited = full.clone();
+    let id = Val::str("buy");
+    let Some(Val::Map(mut p)) = edited.get(&id).cloned() else { panic!("artem has buy") };
+    let Some(Val::List(mut ph)) = p.get_str("phrases").cloned() else { panic!() };
+    ph.push(Val::str("sort me out with a hot drink"));
+    p.set("phrases", Val::List(ph));
+    edited.insert(id, Val::Map(p));
+    assert_ne!(Semantic::table_key(cfg, &full), Semantic::table_key(cfg, &edited));
+    let t = sem.table_now(cfg, &edited).unwrap();
+    assert!(t.intents.iter().any(|(i, ps)| i == "buy" && ps.iter().any(|(s, _)| s == "sort me out with a hot drink")));
+    assert_eq!(sem.table_count(), 2);
+
+    // a changed drop_phrases is a different key for the same profile set
+    let mut cj: J = serde_json::from_str(&std::fs::read_to_string(root().join("fixtures/config.json")).unwrap()).unwrap();
+    cj["drop_phrases"].as_array_mut().unwrap().push(J::String("what do you have".into()));
+    let cfg2 = nlp_core::Config::from_json(&cj).unwrap();
+    assert_ne!(Semantic::table_key(cfg, &full), Semantic::table_key(&cfg2, &full));
+    let t1 = sem.table_now(cfg, &full).unwrap();
+    assert!(t1.intents.iter().any(|(_, ps)| ps.iter().any(|(s, _)| s == "what do you have")), "the phrase is there before");
+    let t2 = sem.table_now(&cfg2, &full).unwrap();
+    assert!(!t2.intents.iter().any(|(_, ps)| ps.iter().any(|(s, _)| s == "what do you have")));
+}

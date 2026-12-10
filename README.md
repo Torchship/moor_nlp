@@ -53,6 +53,37 @@ except e (ANY)
 endtry
 ```
 
+To build the phrase tables at startup instead of on each set's first line, bind `warm` too and call it from an `on_server_started` hook (`#0:register_server_started_hook($intent_matcher)`):
+
+```moo
+add_verb($intent_matcher, {#36, "rxd", "native_warm"}, {"this", "none", "this"});
+set_verb_native($intent_matcher, "native_warm", "moor_nlp", "warm");
+```
+
+```moo
+":on_server_started() => queue every speaking NPC's profile set for the native phrase tables.";
+sets = [];
+for o in ($ou:descendants(#383))
+  ticks_left() < 50000 && suspend(0);
+  if (is_player(o) || !`o:speaks_to_players() ! ANY => 0')
+    continue;
+  endif
+  p = `o:intent_profiles_for() ! ANY => 0';
+  if (typeof(p) != TYPE_MAP)
+    continue;
+  endif
+  shop = `o.shop ! ANY => $nothing';
+  m = 0;
+  if (typeof(shop) == TYPE_OBJ && $recycler:valid(shop) && $ou:has_callable_verb(shop, "menu_match_pool"))
+    m = `shop:menu_match_pool() ! ANY => {}' ? 1 | 0;
+  endif
+  sets[tostr(m, value_hash(p))] = {p, m};
+endfor
+`this:native_warm(mapvalues(sets)) ! ANY => 0';
+```
+
+It returns at once; the tables are built on a background thread once the model is loaded (18 sets for 148 NPCs in 2026-12). A table is cached under a hash of its content (the merged phrases and `.drop_phrases`), so a set edited after warm-up is a new table built on its first line, never the old one. Warming is an optimisation only: a set that was not warmed works as before.
+
 Labels of the objects in scope, when a slot needs them, are fetched with one call to `this:entity_labels_all(objs)` (one `:entity_labels` list per object, in order) if the matcher has that verb, else with one `this:entity_labels(o)` per object. Torchship's `$intent_matcher` has `:entity_labels_all`.
 
 The library reads the matcher's tables and dials from `this` (`Config::PROPERTIES`). It rebuilds them whenever one of those properties is replaced, so bumping `.rev` or editing a word list takes effect on the next call. `this:native_status()` shows the versions, the model state (`off`, `loading`, `ready`, `failed` plus the error), the provider and the rescue counters.

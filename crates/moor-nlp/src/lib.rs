@@ -17,6 +17,7 @@
 //! | `similarity` | `this:native_similarity(a, b)` | the cosine of two lines' embeddings |
 //! | `status` | `this:native_status()` | a map: versions, the model's state and counters |
 //! | `reload` | `this:native_reload()` | drops the built matcher; the next call re-reads `this` |
+//! | `warm` | `this:native_warm(sets)` | builds the phrase tables of `sets` (`{profiles, has_menu}` pairs) in the background once the model is ready; returns how many sets were queued |
 //!
 //! `this` is the matcher object: its properties (`Config::PROPERTIES`) are the tables and
 //! dials, re-read whenever one of them is replaced. When a slot of the matched phrase must be
@@ -50,6 +51,7 @@ native_verb_library! {
         "similarity" => nlp_similarity,
         "status" => nlp_status,
         "reload" => nlp_reload,
+        "warm" => nlp_warm,
     },
 }
 
@@ -619,6 +621,43 @@ fn nlp_status(call: &Call) -> Result<Done> {
         (k("test_hooks"), Value::Int(i64::from(cfg!(feature = "test-hooks")))),
     ];
     Ok(call.ret(call.map(&entries)?))
+}
+
+/// `warm({{profiles, has_menu}, ...})`: merge each set as `match` would and build its phrase
+/// table on a background thread once the model is ready, so the first line an NPC hears can
+/// be rescued. Tables are keyed by their content, so a set edited later is simply a new key.
+fn nlp_warm(call: &Call) -> Result<Done> {
+    let m = matcher(call)?;
+    let list = match call.arg(0)?.as_ref().filter(|r| r.type_of() == Type::List) {
+        Some(r) => r.items()?,
+        None => return Err(call.raise("E_TYPE", "moor_nlp: warm({{profiles, has_menu}, ...})")),
+    };
+    let mut conv = Conv::new(call);
+    let mut fulls = Vec::new();
+    for e in list {
+        let Some(pair) = e.as_ref().filter(|r| r.type_of() == Type::List) else { continue };
+        let items = pair.items()?;
+        let Some(Val::Map(p)) = items.first().map(|v| conv.to_val(*v)).transpose()? else { continue };
+        let has_menu = items.get(1).and_then(|v| v.as_int()).unwrap_or(0) != 0;
+        fulls.push(nlp_core::index::merge_profiles(&m.cfg, &p, has_menu).map_err(|e| raise(call, &e))?);
+        // the lexical index too: built here, it is a cache read on the first line
+        let _ = m.index_for(fulls.last().unwrap());
+    }
+    let n = fulls.len() as i64;
+    let cfg = (*m.cfg).clone();
+    let lazy: &'static LazySemantic = semantic();
+    lazy.start();
+    std::thread::Builder::new()
+        .name("moor-nlp-warm".into())
+        .spawn(move || {
+            if lazy.wait_ready(Duration::from_secs(600)) {
+                if let Some(s) = lazy.ready() {
+                    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| s.warm(&cfg, &fulls)));
+                }
+            }
+        })
+        .map_err(|_| call.raise("E_QUOTA", "moor_nlp: could not start the warm-up thread"))?;
+    Ok(call.ret(Value::Int(n)))
 }
 
 fn nlp_reload(call: &Call) -> Result<Done> {

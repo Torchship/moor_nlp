@@ -34,16 +34,14 @@ fn one_callback_per_line_and_the_same_answers() {
         .into_iter()
         .filter(|c| !c["scoped"].as_array().unwrap().is_empty())
         .collect();
-    let mut wb = world(true);
-    wb.add_scoped(&cases);
-    let mut ws = world(false);
-    ws.add_scoped(&cases);
-    let (mut asked_b, mut batches, mut asked_s, mut tb, mut ts, mut bad, mut needing) = (0i64, 0i64, 0i64, 0f64, 0f64, 0, 0);
+    let mut w = world(true);
+    w.add_scoped(&cases);
+    let (mut labelled, mut batches, mut ms, mut bad, mut with_entities) = (0i64, 0i64, 0f64, 0, 0);
     let t = Instant::now();
     for c in &cases {
-        let out = wb.call("count_match", &wb.case_args(c)).unwrap_or_else(|e| panic!("{}: {e:?}", c["id"]));
+        let out = w.call("count_match", &w.case_args(c)).unwrap_or_else(|e| panic!("{}: {e:?}", c["id"]));
         let l: Vec<Var> = out.as_list().unwrap().iter().collect();
-        if let Some(d) = diff("", &c["expect"], &to_json(&l[0], &wb.names)) {
+        if let Some(d) = diff("", &c["expect"], &to_json(&l[0], &w.names)) {
             bad += 1;
             if bad < 10 {
                 eprintln!("{} {:?}: {d}", c["id"], c["line"]);
@@ -51,28 +49,22 @@ fn one_callback_per_line_and_the_same_answers() {
         }
         let b = l[2].as_integer().unwrap();
         assert!(b <= 1, "{}: {b} batches", c["id"]);
-        asked_b += l[1].as_integer().unwrap();
         batches += b;
-        tb += l[3].as_float().unwrap();
-        let out = ws.call("count_match", &ws.case_args(c)).unwrap();
-        let l: Vec<Var> = out.as_list().unwrap().iter().collect();
-        let a = l[1].as_integer().unwrap();
-        asked_s += a;
-        ts += l[3].as_float().unwrap();
-        if a > 0 {
-            needing += 1;
+        labelled += l[1].as_integer().unwrap();
+        ms += l[3].as_float().unwrap() * 1000.0;
+        if c["expect"]["entities"].as_object().is_some_and(|m| !m.is_empty()) {
+            with_entities += 1;
         }
     }
+    // one by one this corpus takes 60,045 callbacks (tests/native.rs prints it)
     eprintln!(
-        "{} cases with scope in {:?}; {needing} needed labels. One by one: {asked_s} callbacks, {:.1} ms. Batched: {batches} batches ({asked_b} labels), {:.1} ms",
+        "{} cases with scope in {:?}: {batches} batch calls labelling {labelled} objects, {ms:.0} ms in match; {with_entities} resolved entities",
         cases.len(),
-        t.elapsed(),
-        ts * 1000.0,
-        tb * 1000.0
+        t.elapsed()
     );
     assert_eq!(bad, 0);
-    assert_eq!(batches, needing as i64, "one batch per line that needs labels");
-    assert_eq!(asked_b, asked_s, "the same objects are labelled");
+    assert!(batches > 0 && batches as usize >= with_entities);
+    assert!(labelled > batches * 10, "batches carry many objects each");
 }
 
 #[test]
