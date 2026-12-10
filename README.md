@@ -53,6 +53,8 @@ except e (ANY)
 endtry
 ```
 
+Labels of the objects in scope, when a slot needs them, are fetched with one call to `this:entity_labels_all(objs)` (one `:entity_labels` list per object, in order) if the matcher has that verb, else with one `this:entity_labels(o)` per object. Torchship's `$intent_matcher` has `:entity_labels_all`.
+
 The library reads the matcher's tables and dials from `this` (`Config::PROPERTIES`). It rebuilds them whenever one of those properties is replaced, so bumping `.rev` or editing a word list takes effect on the next call. `this:native_status()` shows the versions, the model state (`off`, `loading`, `ready`, `failed` plus the error), the provider and the rescue counters.
 
 ## Tests
@@ -65,7 +67,7 @@ cargo test --release -p nlp-embed         # needs the model (scripts/fetch-model
 ```
 
 * `nlp-core/tests/golden_match.rs` covers 14,245 recorded MOO results: the speech log, every profile phrase, the probe set, scoped-entity cases and generated variants. `golden_units.rs` covers each stage (tokens, lev, correct, find_items, negated, slots_for, resolve_entity...). `fuzz.rs` checks properties on random input (no panics, determinism, a lexical MATCH is kept) and that lines up to 100,000 characters answer in milliseconds. `repeat_rule.rs`: "another one of those" and the other pronoun repeats (rev 17).
-* `harness/tests/native.rs` puts every golden case through `moor_kernel` with the library bound as a native verb, including the `entity_labels` callbacks, raised errors, opaque values and many threads. `rebuild.rs`: a changed table is read again. `semantic.rs`: the model is loaded inside the kernel and rescues lines. `panic.rs`: a panic in the library is an E_INVARG in the calling verb, the `:match_moo` fallback answers, and the library keeps working; the release library has no hook.
+* `harness/tests/native.rs` puts every golden case through `moor_kernel` with the library bound as a native verb, including the `entity_labels` callbacks, raised errors, opaque values and many threads. `batch_labels.rs`: with `entity_labels_all` defined, one label callback per line (1,694 instead of 60,045 over the corpus) and the same answers; a bad batch answer raises. `rebuild.rs`: a changed table is read again. `semantic.rs`: the model is loaded inside the kernel and rescues lines. `panic.rs`: a panic in the library is an E_INVARG in the calling verb, the `:match_moo` fallback answers, and the library keeps working; the release library has no hook.
 * `nlp-embed/tests/semantic.rs` checks token ids and vectors against the Python reference (cos > 0.9999), the calibrated rescue metrics on the held-out split, the decision rule, the busy and cold-table paths, that long lines are cut to the model's 128 tokens, and that a tampered model is refused.
 
 Regenerate the golden fixtures from a live game with `fixtures/golden/runner.moo` and `fixtures/golden/build.py` (see `fixtures/golden/README.md`). The calibration of the semantic stage is in `eval/REPORT.md`.

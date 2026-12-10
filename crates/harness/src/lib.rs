@@ -180,6 +180,7 @@ impl World {
         let mut props: Vec<(String, Var)> = cfg.as_object().unwrap().iter().map(|(k, v)| (k.clone(), to_var(v, false))).collect();
         props.push(("garbage".into(), v_obj(garbage)));
         props.push(("labels_asked".into(), v_int(0)));
+        props.push(("batches".into(), v_int(0)));
         for (k, v) in props {
             tx.define_property(&perms, &sys, &sys, Symbol::mk(&k), &sys, rw(), Some(v)).unwrap();
         }

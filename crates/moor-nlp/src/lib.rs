@@ -20,8 +20,9 @@
 //!
 //! `this` is the matcher object: its properties (`Config::PROPERTIES`) are the tables and
 //! dials, re-read whenever one of them is replaced. When a slot of the matched phrase must be
-//! resolved to an object in scope, `match` calls back `this:entity_labels(o)` for each valid
-//! object, as `:resolve_entity` does.
+//! resolved to an object in scope, `match` calls back `this:entity_labels_all(objs)` once with
+//! every valid one, or, when `this` has no such verb, `this:entity_labels(o)` for each, as
+//! `:resolve_entity` does.
 //!
 //! The semantic stage loads the model directory named by `MOOR_NLP_MODEL` on a background
 //! thread at the first call, on `MOOR_NLP_DEVICE` (auto, cpu or cuda). Until it is ready, when
@@ -436,9 +437,14 @@ fn next_to_label(call: &Call, scoped: &[Value<'_>], mut i: usize) -> Result<Opti
     Ok(None)
 }
 
-/// Step 0 matches. When a slot needs the scoped objects' labels, each valid one is asked
-/// `this:entity_labels(o)` in turn (step 1, carrying `{index asked, labels so far}`), and the
-/// line is matched again with them.
+/// Step 0 matches. When a slot needs the scoped objects' labels:
+///
+/// * if `this` has `entity_labels_all`, it is called once with every valid scoped object
+///   (step 2, carrying their indexes) and must return one label list per object;
+/// * else each valid one is asked `this:entity_labels(o)` in turn (step 1, carrying
+///   `{index asked, labels so far}`), as `:resolve_entity` does.
+///
+/// Then the line is matched again with the labels.
 fn nlp_match(call: &Call) -> Result<Done> {
     let scoped: Vec<Value> = if call.arg_count() >= 3 {
         match call.arg(2)?.as_ref().filter(|r| r.type_of() == Type::List) {
@@ -448,27 +454,65 @@ fn nlp_match(call: &Call) -> Result<Done> {
     } else {
         Vec::new()
     };
-    let (mut acc, from): (Vec<Value>, usize) = if call.step() == 0 {
-        if let Some(done) = run_match(call, None)? {
-            return Ok(done);
+    match call.step() {
+        0 => {
+            if let Some(done) = run_match(call, None)? {
+                return Ok(done);
+            }
+            let this = this_obj(call)?;
+            if call.responds_to(this, call.str("entity_labels_all"))? {
+                let g = garbage(call)?;
+                let mut idx = Vec::new();
+                let mut objs = Vec::new();
+                for (i, o) in scoped.iter().enumerate() {
+                    if recycler_valid(call, *o, g)? {
+                        idx.push(i as i64);
+                        objs.push(*o);
+                    }
+                }
+                let state = call.list_ints(&idx);
+                return call.call_verb(call.this(), call.str("entity_labels_all"), call.list(&[call.list(&objs)]), 2, Some(state));
+            }
+            label_one(call, &scoped, Vec::new(), 0)
         }
-        (Vec::new(), 0)
-    } else {
-        let state = call
-            .state()
-            .and_then(|s| s.as_ref())
-            .ok_or_else(|| call.raise("E_INVARG", "moor_nlp: match lost its state"))?;
-        let st = state.items()?;
-        let asked = st.first().and_then(|v| v.as_int()).unwrap_or(0) as usize;
-        let mut acc = match st.get(1).and_then(|v| v.as_ref()) {
-            Some(r) => r.items()?,
-            None => Vec::new(),
-        };
-        acc.resize(asked, call.list(&[]));
-        acc.push(call.result().unwrap_or_else(|| call.list(&[])));
-        (acc, asked + 1)
-    };
-    match next_to_label(call, &scoped, from)? {
+        1 => {
+            let state = call
+                .state()
+                .and_then(|s| s.as_ref())
+                .ok_or_else(|| call.raise("E_INVARG", "moor_nlp: match lost its state"))?;
+            let st = state.items()?;
+            let asked = st.first().and_then(|v| v.as_int()).unwrap_or(0) as usize;
+            let mut acc = match st.get(1).and_then(|v| v.as_ref()) {
+                Some(r) => r.items()?,
+                None => Vec::new(),
+            };
+            acc.resize(asked, call.list(&[]));
+            acc.push(call.result().unwrap_or_else(|| call.list(&[])));
+            label_one(call, &scoped, acc, asked + 1)
+        }
+        _ => {
+            let idx = call.state().and_then(|s| s.as_ref()).map(|r| r.ints()).transpose()?.unwrap_or_default();
+            let got = match call.result().and_then(|v| v.as_ref()).filter(|r| r.type_of() == Type::List) {
+                Some(r) => r.items()?,
+                None => return Err(call.raise("E_TYPE", "moor_nlp: entity_labels_all must return a list")),
+            };
+            if got.len() != idx.len() {
+                return Err(call.raise("E_INVARG", "moor_nlp: entity_labels_all returned the wrong number of label lists"));
+            }
+            let mut acc = vec![call.list(&[]); scoped.len()];
+            for (i, l) in idx.iter().zip(got) {
+                if let Some(slot) = acc.get_mut(*i as usize) {
+                    *slot = l;
+                }
+            }
+            finish_labelled(call, &acc)
+        }
+    }
+}
+
+/// Ask the next valid object from `from` for its labels, or match when none is left.
+fn label_one<'c>(call: &Call<'c>, scoped: &[Value<'c>], mut acc: Vec<Value<'c>>, from: usize) -> Result<Done> {
+    match next_to_label(call, scoped, from)? {
         Some(i) => {
             acc.resize(i, call.list(&[]));
             let state = call.list(&[Value::Int(i as i64), call.list(&acc)]);
@@ -476,11 +520,15 @@ fn nlp_match(call: &Call) -> Result<Done> {
         }
         None => {
             acc.resize(scoped.len(), call.list(&[]));
-            match run_match(call, Some(&acc))? {
-                Some(done) => Ok(done),
-                None => Err(call.raise("E_INVARG", "moor_nlp: labels were fetched and are still missing")),
-            }
+            finish_labelled(call, &acc)
         }
+    }
+}
+
+fn finish_labelled<'c>(call: &Call<'c>, labels: &[Value<'c>]) -> Result<Done> {
+    match run_match(call, Some(labels))? {
+        Some(done) => Ok(done),
+        None => Err(call.raise("E_INVARG", "moor_nlp: labels were fetched and are still missing")),
     }
 }
 

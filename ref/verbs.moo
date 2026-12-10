@@ -997,4 +997,12 @@ for id in ({"compliment", "insult"})
     sc[id] = v;
   endif
 endfor
-return sc;
+return sc;=== verb entity_labels_all {"this", "none", "this"}
+":entity_labels_all(LIST objs) => LIST of LIST of STR, one :entity_labels list per object, in order. The native matcher (moor_nlp) calls this once per line instead of :entity_labels once per object.";
+{objs} = args;
+out = {};
+for o in (objs)
+  ticks_left() < 20000 && suspend(0);
+  out = {@out, this:entity_labels(o)};
+endfor
+return out;
